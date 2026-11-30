@@ -100,12 +100,12 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "Do you offer a free trial?",
         answer:
-          "Not a traditional free trial. Instead, Ripplewatch comes with a 30-day money-back guarantee, so you can actually use Ripplewatch for real, against your real competitors, before deciding it's for you.",
+          "Yes. Every person gets $10 of free credit once, with no card. It pays for competitor monitoring and answers, so you use the real product against your real competitors. When it runs out, subscribing is $29 a month plus a $50 usage balance, and that comes with a 30-day money-back guarantee.",
       },
       {
-        question: "Why don't you offer a free tier?",
+        question: "Why isn't there a permanent free tier?",
         answer:
-          "Because the value you're getting isn't a static dashboard, it's a live AI model reading and scoring every signal against your specific business context. Every pricing change, job posting, and news mention we surface has actually been analyzed by Claude in real time, not pulled from a cache and shown to everyone the same way. That analysis has a real, per-signal cost to us on every account, whether or not that account is paying. A free tier would mean covering that cost indefinitely for accounts that never convert, which isn't something we can sustain at our size. Instead we put that money into the 30-day guarantee, so you can use the real product risk-free without us subsidizing free usage forever.",
+          "Because the value you're getting isn't a static dashboard, it's a live AI model reading and scoring every signal against your specific business context. Every pricing change, job posting, and news mention we surface has actually been analyzed by Claude in real time, and that analysis has a real cost to us on every account. So the free part is a one-time $10 credit that covers a real trial, and after that the product pays for itself, with a 30-day money-back guarantee on the subscription.",
       },
       {
         question: "Do you have a referral program?",

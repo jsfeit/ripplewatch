@@ -49,6 +49,7 @@ export function ConnectPanel({
   balanceUsd,
   hasSubscription,
   isActive,
+  onTrial,
   slackNotice,
   ledger,
   autoReload,
@@ -73,6 +74,8 @@ export function ConnectPanel({
   // Active without a Stripe subscription (an account switched on by hand, or a
   // demo): it still has the product, so it sees the same cards a paying one does.
   isActive: boolean;
+  // Running on the one-time free trial credit, with no subscription yet.
+  onTrial: boolean;
   // What happened on the way back from Slack, decided on the server from the
   // return URL (see slackNoticeFrom in the settings page).
   slackNotice: { ok: boolean; text: string } | null;
@@ -588,12 +591,16 @@ export function ConnectPanel({
         />
       ) : null}
 
-      {!hasAccess ? (
+      {!hasAccess || onTrial ? (
         <div className="rounded-xl border border-border bg-card p-6">
-          <h2 className="text-lg font-semibold">Start {CONNECT_NAME}</h2>
+          <h2 className="text-lg font-semibold">{onTrial ? "Keep going after your free trial" : `Start ${CONNECT_NAME}`}</h2>
+          {onTrial ? (
+            <p className="mt-1 text-sm font-medium">Trial credit left: {money(balanceUsd)}</p>
+          ) : null}
           <p className="mt-1 text-sm text-muted-foreground">
             ${CONNECT_BASE_FEE_USD}/month for the platform, plus a prepaid balance that answers and competitor
             monitoring draw from. Pick your opening balance.
+            {onTrial ? " Subscribe before the credit runs out and monitoring never pauses." : ""}
           </p>
           <div className="mt-4 max-w-md">
             <ConnectFundingPicker value={picker} onChange={setPicker} custom={custom} onCustomChange={setCustom} />

@@ -20,6 +20,11 @@ export const CONNECT_USAGE_MARKUP = 0.5;
 // monitoring. A placeholder until that cost is measured properly.
 export const CONNECT_MONITORING_FEE_PER_COMPETITOR_DAY_USD = 0.02;
 
+// The one-time trial: a wallet credit with no card, once per person (see connect-trial.ts). It is not a
+// subscription, so the $29 platform fee starts only when they subscribe, and from then on funding is the normal $50
+// minimum below.
+export const CONNECT_TRIAL_CREDIT_USD = 10;
+
 // Wallet funding. Reloads start at $50: smaller amounts make card fees a
 // noticeable share of what's bought.
 export const CONNECT_FUNDING_OPTIONS_USD = [50, 100, 250] as const;
