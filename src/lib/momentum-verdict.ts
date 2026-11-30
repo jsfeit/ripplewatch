@@ -25,7 +25,9 @@ export function momentumVerdict(all: VerdictCompetitor[]): Verdict {
   const top = byPriority[0];
   const early = !real.some((c) => c.confidence === "full");
   const heating = real.filter((c) => c.label === "Heating up" && c.confidence === "full");
-  const why = (c: VerdictCompetitor) => c.reasons.slice(0, 2).join("; ");
+  // Reasons can quote a long market headline; keep the verdict to a line.
+  const short = (r: string) => (r.length > 110 ? `${r.slice(0, 107).trimEnd()}...` : r);
+  const why = (c: VerdictCompetitor) => c.reasons.slice(0, 2).map(short).join("; ");
 
   if (heating.length > 0) {
     const names = heating.map((c) => c.name);
