@@ -85,6 +85,22 @@ export async function discoverCompetitorUrls(
 // the plain guess) and the public snapshot tool (which fetches the homepage
 // itself so it can also read the title from the same request). Returns null
 // for anything not found rather than a guess — callers decide the fallback.
+// A link to a social network or job aggregator is not the competitor's own careers or pricing page. Their homepage
+// often links to LinkedIn "Careers", which is behind a login wall and can never be read (it was being saved as the
+// careers page, then reported as unreachable every day).
+const NOT_THEIR_OWN_PAGE = /(^|\.)(linkedin|facebook|instagram|twitter|x|youtube|tiktok|glassdoor|indeed|crunchbase|wellfound|angel)\.(com|co)$/i;
+function isOwnPage(href: string, baseUrl: string): boolean {
+  try {
+    const host = new URL(href, baseUrl).hostname.replace(/^www\./, "");
+    const base = new URL(baseUrl).hostname.replace(/^www\./, "");
+    // A competitor that IS one of these sites (a recruiting or social product) still owns its own pages.
+    if (host === base || host.endsWith(`.${base}`) || base.endsWith(`.${host}`)) return true;
+    return !NOT_THEIR_OWN_PAGE.test(host);
+  } catch {
+    return false;
+  }
+}
+
 export function extractDiscoveredUrls(
   html: string,
   baseUrl: string
@@ -98,6 +114,8 @@ export function extractDiscoveredUrls(
     const href = $(el).attr("href");
     if (!href) return;
     const haystack = `${$(el).text()} ${href}`.toLowerCase();
+
+    if (!isOwnPage(href, baseUrl)) return;
 
     if (!pricingUrl && PRICING_LINK_PATTERN.test(haystack)) {
       try {

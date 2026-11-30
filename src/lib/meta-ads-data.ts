@@ -90,7 +90,15 @@ export async function fetchActiveAdCount(companyName: string): Promise<AdActivit
   try {
     const res = await fetch(`${AD_LIBRARY_BASE}?${params.toString()}`, { signal: AbortSignal.timeout(15_000) });
     if (!res.ok) {
-      console.error(`Meta Ad Library fetch failed (${res.status}) for ${companyName}`);
+      // The body says why (bad or expired token, missing permission, bad parameter). Without it a 400 on every
+      // competitor, every day, looks the same whatever the cause.
+      const body = await res.text().catch(() => "");
+      let why = body.slice(0, 200);
+      try {
+        const e = (JSON.parse(body) as { error?: { message?: string; code?: number; error_subcode?: number } }).error;
+        if (e) why = `${e.message ?? ""} (code ${e.code ?? "?"}${e.error_subcode ? `/${e.error_subcode}` : ""})`;
+      } catch {}
+      console.error(`Meta Ad Library fetch failed (${res.status}) for ${companyName}: ${why}`);
       return null;
     }
     const data = (await res.json()) as { data?: unknown[]; paging?: { next?: string } };
