@@ -5,6 +5,7 @@ import { chargeUsage, hasMinimumBalance } from "@/lib/connect-wallet";
 import { CONNECT_MIN_BALANCE_TO_RUN_USD } from "@/lib/connect-pricing";
 import { maybeAutoReload } from "@/lib/connect-billing";
 import { notifyIfLowBalance } from "@/lib/connect-notifications";
+import { lowBalanceMessage } from "@/lib/connect-trial";
 
 // LLM functions charged at the moment they run (see runMetered below) rather
 // than folded into the daily usage charge, so one call is never charged twice.
@@ -26,11 +27,7 @@ export async function meteredForConnect<T>(
   const supabase = createAdminClient();
   const funds = await hasMinimumBalance(supabase, input.accountId);
   if (!funds.ok) {
-    const base = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.ripplewatch.ai";
-    return {
-      ok: false,
-      message: `Your Ripplewatch balance is $${funds.balanceUsd.toFixed(2)}, below the $${CONNECT_MIN_BALANCE_TO_RUN_USD.toFixed(2)} needed to run this. Add funds at ${base}/app/settings?tab=manage to keep going.`,
-    };
+    return { ok: false, message: await lowBalanceMessage(supabase, input.accountId, funds.balanceUsd, CONNECT_MIN_BALANCE_TO_RUN_USD) };
   }
 
   const { result: value, costUsd } = await runMetered(work);

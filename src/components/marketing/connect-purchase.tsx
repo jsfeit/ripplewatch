@@ -10,8 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 import { trackEvent } from "@/lib/analytics";
 import { readStoredUtm } from "@/components/utm-capture";
 import { GoogleButton, OrDivider } from "@/components/auth/google-button";
-import { CONNECT_BASE_FEE_USD, CONNECT_DEFAULT_RELOAD_USD } from "@/lib/connect-pricing";
-import { CONNECT_NAME } from "@/lib/connect";
+import { CONNECT_BASE_FEE_USD, CONNECT_DEFAULT_RELOAD_USD, CONNECT_TRIAL_CREDIT_USD } from "@/lib/connect-pricing";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DRAFT_KEY = "ripplewatch-connect-draft";
@@ -122,6 +121,36 @@ export function ConnectPurchase({
     setCheckout(fundingUsd);
   }
 
+  // The free trial: make the account, then claim the one-time credit. No card. Goes straight to setup on success.
+  async function startTrial(name: string) {
+    const created = await fetch("/api/connect/account", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ companyName: name }),
+    });
+    const createdData = await created.json().catch(() => ({}));
+    if (!created.ok) {
+      setError(createdData.error ?? "Something went wrong. Try again.");
+      setStatus("idle");
+      return;
+    }
+    const res = await fetch("/api/connect/trial", { method: "POST" });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setError(data.error ?? "Could not start the trial. Try again.");
+      setStatus(initiallySignedIn ? "ready" : "idle");
+      return;
+    }
+    try {
+      localStorage.removeItem(FUNNEL_DRAFT_KEY);
+    } catch {
+      // ignore
+    }
+    trackEvent("sign_up", { method: "email", product: "connect", plan: "trial" });
+    trackEvent("trial_started", { value: CONNECT_TRIAL_CREDIT_USD, currency: "USD" });
+    window.location.href = "/app/get-started";
+  }
+
   // Coming back from the email-confirmation link: signed in, no account yet,
   // and a name to confirm — from the same-tab sessionStorage draft when
   // available, else from pendingCompanyName (the cross-tab case). Show a
@@ -146,8 +175,8 @@ export function ConnectPurchase({
     setStatus("ready");
   }, [initiallySignedIn, pendingCompanyName]);
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
+  // `intent` is which button was pressed: the free trial (default, also what Enter does) or paying now.
+  async function begin(intent: "trial" | "paid") {
     if (!canSubmit || status === "working") return;
     setStatus("working");
     setError("");
@@ -188,7 +217,12 @@ export function ConnectPurchase({
       }
       sessionStorage.removeItem(DRAFT_KEY);
     }
-    await createAccountAndPay(OPENING_BALANCE_USD, companyName.trim());
+    if (intent === "trial") await startTrial(companyName.trim());
+    else await createAccountAndPay(OPENING_BALANCE_USD, companyName.trim());
+  }
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    void begin("trial");
   }
 
   useEffect(() => {
@@ -221,7 +255,7 @@ export function ConnectPurchase({
         <CheckCircle2 className="size-8 text-primary" />
         <p className="font-medium">Check your email</p>
         <p className="text-sm text-muted-foreground">
-          We sent a confirmation link to {email}. Follow it and you&apos;ll land back here to finish paying.
+          We sent a confirmation link to {email}. Follow it and you&apos;ll land back here to start.
         </p>
         <Button type="button" variant="outline" size="sm" onClick={() => void resendConfirmation()} disabled={resendWait > 0}>
           {resendWait > 0 ? `Resend email (${resendWait}s)` : "Resend email"}
@@ -246,31 +280,33 @@ export function ConnectPurchase({
         <CheckCircle2 className="size-8 text-primary" />
         <div>
           <p className="font-medium">Email confirmed. You&apos;re in, {companyName}.</p>
-          <p className="mt-1 text-sm text-muted-foreground">One payment step and {CONNECT_NAME} is live.</p>
-        </div>
-        <div className="w-full rounded-lg border border-border bg-secondary/40 p-3 text-sm">
-          <div className="flex justify-between">
-            <span className="text-muted-foreground">{CONNECT_NAME} platform fee</span>
-            <span>${CONNECT_BASE_FEE_USD}/month</span>
-          </div>
-          <div className="mt-1 flex justify-between">
-            <span className="text-muted-foreground">Opening balance</span>
-            <span>${OPENING_BALANCE_USD}</span>
-          </div>
-          <div className="mt-2 flex justify-between border-t border-border pt-2 font-medium">
-            <span>Due today</span>
-            <span>${CONNECT_BASE_FEE_USD + OPENING_BALANCE_USD}</span>
-          </div>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Start with ${CONNECT_TRIAL_CREDIT_USD} of free credit and no card, or subscribe now.
+          </p>
         </div>
         {error ? <p className="text-sm text-destructive">{error}</p> : null}
         <Button
           className="w-full"
           onClick={() => {
             setStatus("working");
+            setError("");
+            void startTrial(companyName);
+          }}
+        >
+          Start free with ${CONNECT_TRIAL_CREDIT_USD} credit
+        </Button>
+        <p className="text-xs text-muted-foreground">
+          One free trial per person. To keep going afterward: ${CONNECT_BASE_FEE_USD}/month plus a ${OPENING_BALANCE_USD} usage balance.
+        </p>
+        <Button
+          variant="outline"
+          className="w-full"
+          onClick={() => {
+            setStatus("working");
             void createAccountAndPay(OPENING_BALANCE_USD, companyName);
           }}
         >
-          Continue to payment
+          Subscribe now: ${CONNECT_BASE_FEE_USD + OPENING_BALANCE_USD} today
         </Button>
       </div>
     );
@@ -322,34 +358,35 @@ export function ConnectPurchase({
         ) : null}
 
         <div className="rounded-lg border border-border bg-secondary/40 p-3 text-sm">
-          <div className="flex justify-between">
-            <span className="text-muted-foreground">{CONNECT_NAME} platform fee</span>
-            <span>${CONNECT_BASE_FEE_USD}/month</span>
-          </div>
-          <div className="mt-1 flex justify-between">
-            <span className="text-muted-foreground">Opening balance</span>
-            <span>${OPENING_BALANCE_USD}</span>
-          </div>
-          <div className="mt-2 flex justify-between border-t border-border pt-2 font-medium">
-            <span>Due today</span>
-            <span>${CONNECT_BASE_FEE_USD + OPENING_BALANCE_USD}</span>
+          <div className="flex justify-between font-medium">
+            <span>Free trial</span>
+            <span>${CONNECT_TRIAL_CREDIT_USD} credit, no card</span>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            Answers and competitor monitoring draw from this balance, so you only ever pay for what you use. Add more
-            anytime from Settings. Tax is added at checkout. The platform fee is refundable within 30 days; balance
-            already used is not.
+            The credit pays for competitor monitoring and answers, so you try the real thing. One trial per person. To keep
+            going, subscribe for ${CONNECT_BASE_FEE_USD}/month plus a ${OPENING_BALANCE_USD} usage balance. The platform
+            fee is refundable within 30 days; balance already used is not.
           </p>
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="connectPromo">Promo code (optional)</Label>
+          <Label htmlFor="connectPromo">Promo code (optional, used if you subscribe)</Label>
           <Input id="connectPromo" value={promo} onChange={(e) => setPromo(e.target.value)} autoComplete="off" />
         </div>
 
         {error ? <p className="text-sm text-destructive">{error}</p> : null}
         <Button type="submit" className="w-full" disabled={!canSubmit || status === "working"}>
           {status === "working" ? <Loader2 className="size-4 animate-spin" /> : null}
-          Continue to payment
+          Start free with ${CONNECT_TRIAL_CREDIT_USD} credit
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full"
+          disabled={!canSubmit || status === "working"}
+          onClick={() => void begin("paid")}
+        >
+          Subscribe now: ${CONNECT_BASE_FEE_USD + OPENING_BALANCE_USD} today
         </Button>
       </form>
     </>

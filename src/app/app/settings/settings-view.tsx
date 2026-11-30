@@ -105,6 +105,7 @@ export function SettingsView({
     balanceUsd: number;
     hasSubscription: boolean;
     isActive: boolean;
+    onTrial: boolean;
     slackNotice: { ok: boolean; text: string } | null;
     ledger: ConnectLedgerRow[];
     autoReload: { enabled: boolean; amountUsd: number; thresholdUsd: number; failed: boolean };
@@ -303,6 +304,7 @@ export function SettingsView({
             balanceUsd={connect.balanceUsd}
             hasSubscription={connect.hasSubscription}
             isActive={connect.isActive}
+            onTrial={connect.onTrial}
             slackNotice={connect.slackNotice}
             ledger={connect.ledger}
             autoReload={connect.autoReload}
@@ -331,6 +333,7 @@ export function SettingsView({
             balanceUsd={connect.balanceUsd}
             hasSubscription={connect.hasSubscription}
             isActive={connect.isActive}
+            onTrial={connect.onTrial}
             slackNotice={connect.slackNotice}
             ledger={connect.ledger}
             autoReload={connect.autoReload}

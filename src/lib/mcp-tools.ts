@@ -34,6 +34,8 @@ import { loadChurnInsight } from "@/lib/churn-insight";
 import { loadMomentumBoard } from "@/lib/momentum-board";
 import { cleanPeriods } from "@/lib/customer-metrics-llm";
 import { hasMinimumBalance } from "@/lib/connect-wallet";
+import { lowBalanceMessage } from "@/lib/connect-trial";
+import { CONNECT_MIN_BALANCE_TO_RUN_USD } from "@/lib/connect-pricing";
 import { assistantLabel, recordAudit, type AuditAction } from "@/lib/audit";
 import { GUIDE_TOPICS, getGuideTopic, guideTopicText, type GuideTopicId } from "@/lib/connect-guide";
 
@@ -1119,7 +1121,7 @@ export function registerRipplewatchTools(server: McpServer) {
         if (tierFrom(ctx as Ctx) === "connect") {
           const funds = await hasMinimumBalance(supabase, accountId);
           if (!funds.ok) {
-            return failure("Your usage balance is too low to import right now. Check it in your Ripplewatch settings.");
+            return failure(await lowBalanceMessage(supabase, accountId, funds.balanceUsd, CONNECT_MIN_BALANCE_TO_RUN_USD, "import"));
           }
         }
         const imported = await importWinLossText(supabase, accountId, null, text, 20, source ?? "assistant");

@@ -47,8 +47,8 @@ export default function PricingPage() {
         <h1 className="text-4xl font-semibold tracking-tight">Simple pricing</h1>
         <p className="mt-4 text-muted-foreground">
           No dedicated CI analyst to hire, Ripplewatch is the AI one. Connect it to Claude, ChatGPT or Cursor and pay only
-          for what you use. Try it risk free: if it&apos;s not for you, you get your ${CONNECT_BASE_FEE_USD} back
-          within 30 days.
+          for what you use. Start with $10 of free credit, no card. Subscribe later and if it&apos;s not for you, you get your
+          ${CONNECT_BASE_FEE_USD} back within 30 days.
         </p>
       </div>
 

@@ -108,7 +108,7 @@ export default function HomePage() {
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href="/onboarding?path=connect" className={buttonVariants({ size: "lg" })}>
-              Try it risk free
+              Start free with $10
               <ArrowRight className="size-4" />
             </Link>
             <Link href="/connect" className={buttonVariants({ size: "lg", variant: "outline" })}>
@@ -117,7 +117,7 @@ export default function HomePage() {
           </div>
           <p className="mt-5 text-sm text-muted-foreground">
             {/* One string, so a line break can't swallow the space after a price. */}
-            {`$${CONNECT_BASE_FEE_USD}/month plus a $${CONNECT_DEFAULT_RELOAD_USD} starting balance ($${CONNECT_BASE_FEE_USD + CONNECT_DEFAULT_RELOAD_USD} up front). If it's not for you, email us within 30 days and we'll refund the $${CONNECT_BASE_FEE_USD} and any balance you haven't used. Only usage you've already spent isn't refundable.`}{" "}
+            {`$10 of free credit, no card. To keep going: $${CONNECT_BASE_FEE_USD}/month plus a $${CONNECT_DEFAULT_RELOAD_USD} starting balance, and if it's not for you, email us within 30 days and we'll refund the $${CONNECT_BASE_FEE_USD} and any balance you haven't used.`}{" "}
             <Link href="/pricing" className="font-medium text-primary hover:underline">
               See pricing
             </Link>
@@ -311,12 +311,12 @@ export default function HomePage() {
       <section className="mx-auto max-w-3xl px-6 py-20 text-center">
         <h2 className="text-3xl font-semibold tracking-tight">Ready to stop guessing what matters?</h2>
         <p className="mt-3 text-muted-foreground">
-          Connect Ripplewatch to Claude, ChatGPT or Cursor and ask your first question. If it&apos;s not useful in the first
-          30 days, you get your ${CONNECT_BASE_FEE_USD} back, plus any balance you haven&apos;t used.
+          Connect Ripplewatch to Claude, ChatGPT or Cursor and ask your first question, on us: $10 of credit, no card. If you
+          subscribe and it&apos;s not useful in the first 30 days, you get your ${CONNECT_BASE_FEE_USD} back, plus any balance you haven&apos;t used.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link href="/onboarding?path=connect" className={buttonVariants({ size: "lg" })}>
-            Try it risk free
+            Start free with $10
             <ArrowRight className="size-4" />
           </Link>
           <Link href="/pricing" className={buttonVariants({ size: "lg", variant: "outline" })}>

@@ -1384,6 +1384,22 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["connect_wallets"]["Insert"]>;
         Relationships: [];
       };
+      connect_trials: {
+        Row: {
+          email_key: string;
+          account_id: string;
+          credit_micros: number;
+          granted_at: string;
+        };
+        Insert: {
+          email_key: string;
+          account_id: string;
+          credit_micros: number;
+          granted_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["connect_trials"]["Insert"]>;
+        Relationships: [];
+      };
       connect_wallet_ledger: {
         Row: {
           id: string;

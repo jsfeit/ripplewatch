@@ -12,6 +12,7 @@ import { winLossInboxAddress } from "@/lib/win-loss-inbox";
 import type { ConnectLedgerRow } from "@/components/app/connect-panel";
 import { FeedbackButton } from "@/components/app/feedback-button";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { isOnTrial } from "@/lib/connect-trial";
 import { loadFirstLook, type FirstLook } from "@/lib/first-look";
 
 export const metadata = { title: "Settings" };
@@ -156,6 +157,7 @@ export default async function SettingsPage({
     balanceUsd: number;
     hasSubscription: boolean;
     isActive: boolean;
+    onTrial: boolean;
     slackNotice: { ok: boolean; text: string } | null;
     ledger: ConnectLedgerRow[];
     autoReload: { enabled: boolean; amountUsd: number; thresholdUsd: number; failed: boolean };
@@ -204,6 +206,7 @@ export default async function SettingsPage({
       balanceUsd: Number(wallet?.balance_micros ?? 0) / 1_000_000,
       hasSubscription: Boolean(account.stripe_subscription_id) && account.subscription_status !== "canceled",
       isActive: account.status === "active",
+      onTrial: await isOnTrial(createAdminClient(), accountId, Boolean(account.stripe_subscription_id) && account.subscription_status !== "canceled"),
       slackNotice: slackNoticeFrom(params),
       autoReload: {
         enabled: wallet?.auto_reload_enabled ?? true,
