@@ -418,6 +418,29 @@ const WORKER_BATCH_SIZE = 24;
 // previous COMPETITOR_CONCURRENCY (4) is safe.
 const JOB_CONCURRENCY = 8;
 
+// A worker invocation killed at Vercel's 300s limit used to leave every job it had claimed as 'running' forever. A run
+// only gets scored once none of its jobs are pending or running, so one orphan blocked that account's scoring for good,
+// and because finalizing looks at the oldest unscored runs first, enough orphans would block scoring for everyone.
+// These two guards make that impossible: stale 'running' jobs are closed out, and a batch stops waiting before the
+// platform would kill it.
+const STALE_RUNNING_MS = 10 * 60_000;
+const BATCH_BUDGET_MS = 240_000;
+
+async function releaseStaleJobs(supabase: AdminSupabase): Promise<number> {
+  const { data, error } = await supabase
+    .from("crawl_jobs")
+    .update({ status: "error", error: "worker was cut off before this job finished", completed_at: new Date().toISOString() })
+    .eq("status", "running")
+    .lt("started_at", new Date(Date.now() - STALE_RUNNING_MS).toISOString())
+    .select("id");
+  if (error) {
+    console.error("failed to release stale crawl jobs:", error.message);
+    return 0;
+  }
+  if (data && data.length > 0) console.warn(`released ${data.length} stale crawl job(s) that were cut off`);
+  return data?.length ?? 0;
+}
+
 export type WorkerBatchSummary = { processed: number; done: number; error: number; claimFailed?: boolean };
 
 // Claims and processes one bounded batch of pending crawl_jobs — called by
@@ -428,6 +451,7 @@ export type WorkerBatchSummary = { processed: number; done: number; error: numbe
 // competitor queued behind it the way one slow one used to inside a
 // shared per-account invocation.
 export async function processCrawlJobBatch(supabase: AdminSupabase): Promise<WorkerBatchSummary> {
+  await releaseStaleJobs(supabase);
   const { data: jobs, error } = await supabase.rpc("claim_crawl_jobs", { batch_size: WORKER_BATCH_SIZE });
   if (error) {
     console.error("failed to claim crawl jobs:", error);
@@ -458,8 +482,11 @@ export async function processCrawlJobBatch(supabase: AdminSupabase): Promise<Wor
 
   let done = 0;
   let errorCount = 0;
+  // Jobs whose final status has been written. Anything not in here when the time budget runs out is closed out as an
+  // error so its run can still finish.
+  const finished = new Set<string>();
 
-  await mapWithConcurrency(jobs, JOB_CONCURRENCY, async (job) => {
+  const work = mapWithConcurrency(jobs, JOB_CONCURRENCY, async (job) => {
     const account = accountById.get(job.account_id);
     const rawCompetitor = competitorById.get(job.competitor_id);
 
@@ -472,6 +499,7 @@ export async function processCrawlJobBatch(supabase: AdminSupabase): Promise<Wor
           completed_at: new Date().toISOString(),
         })
         .eq("id", job.id);
+      finished.add(job.id);
       errorCount++;
       return;
     }
@@ -487,6 +515,7 @@ export async function processCrawlJobBatch(supabase: AdminSupabase): Promise<Wor
         .from("crawl_jobs")
         .update({ status: "done", completed_at: new Date().toISOString() })
         .eq("id", job.id);
+      finished.add(job.id);
       done++;
     } catch (err) {
       console.error(`crawl job failed for competitor ${rawCompetitor.name}:`, err);
@@ -498,9 +527,31 @@ export async function processCrawlJobBatch(supabase: AdminSupabase): Promise<Wor
           completed_at: new Date().toISOString(),
         })
         .eq("id", job.id);
+      finished.add(job.id);
       errorCount++;
     }
   });
+
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const budget = new Promise<"budget">((resolve) => {
+    timer = setTimeout(() => resolve("budget"), BATCH_BUDGET_MS);
+  });
+  const outcome = await Promise.race([work.then(() => "done" as const), budget]);
+  if (timer) clearTimeout(timer);
+
+  if (outcome === "budget") {
+    const unfinished = jobs.filter((j) => !finished.has(j.id));
+    const names = unfinished.map((j) => competitorById.get(j.competitor_id)?.name ?? j.competitor_id);
+    console.error(`crawl batch hit its ${BATCH_BUDGET_MS / 1000}s budget; closing out ${unfinished.length} unfinished job(s): ${names.join(", ")}`);
+    if (unfinished.length > 0) {
+      await supabase
+        .from("crawl_jobs")
+        .update({ status: "error", error: `did not finish within ${BATCH_BUDGET_MS / 1000}s; retried at the next daily crawl`, completed_at: new Date().toISOString() })
+        .in("id", unfinished.map((j) => j.id))
+        .eq("status", "running");
+      errorCount += unfinished.length;
+    }
+  }
 
   return { processed: jobs.length, done, error: errorCount };
 }

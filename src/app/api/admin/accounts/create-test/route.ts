@@ -81,6 +81,19 @@ export async function POST(request: Request) {
       .from("connect_wallets")
       .insert({ account_id: accountId, balance_micros: TEST_WALLET_STARTING_USD * 1_000_000, auto_reload_enabled: false });
     if (walletError) console.error("test account wallet seed failed:", walletError.message);
+    // Without this row the seeded balance has nothing behind it in the ledger, so the ledger can never reconcile with the
+    // wallet for any test account.
+    else {
+      const { error: ledgerError } = await admin.from("connect_wallet_ledger").insert({
+        account_id: accountId,
+        kind: "adjustment",
+        amount_micros: TEST_WALLET_STARTING_USD * 1_000_000,
+        balance_after_micros: TEST_WALLET_STARTING_USD * 1_000_000,
+        ref: `test-seed:${accountId}`,
+        description: "Test account starting balance",
+      });
+      if (ledgerError) console.error("test account ledger seed failed:", ledgerError.message);
+    }
   }
 
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? new URL(request.url).origin;

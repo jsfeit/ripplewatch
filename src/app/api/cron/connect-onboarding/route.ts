@@ -34,6 +34,8 @@ export async function GET(request: Request) {
 
   const summary = await mapWithConcurrency(accounts ?? [], ACCOUNT_CONCURRENCY, async (account) => {
     if (!account.contact_email) return null;
+    // Reserved example domains (test accounts) can never receive mail; the send fails every day and never records as sent.
+    if (/@(([^@]+\.)?example\.(com|org|net)|[^@]+\.(test|invalid|localhost|example))$/i.test(account.contact_email.trim())) return null;
     const ageDays = (Date.now() - new Date(account.created_at).getTime()) / DAY_MS;
     const stage: OnboardingStage | null =
       ageDays >= 2 && ageDays < 7 && !account.onboarding_email_day2_sent_at
