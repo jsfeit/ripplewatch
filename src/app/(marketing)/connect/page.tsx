@@ -140,7 +140,7 @@ export default function ConnectPage() {
               <dt className="font-medium">Usage comes from a balance you prepay</dt>
               <dd className="mt-1 text-muted-foreground">
                 Each answer and each competitor you watch draws from your balance at our actual AI cost plus a small
-                margin. Typically a few cents an answer and a dollar or two a month per competitor. Start with $
+                margin. Typically a few cents an answer and about $2 to $4 a month per competitor. Start with $
                 {CONNECT_MIN_FUNDING_USD} or more.
               </dd>
             </div>
