@@ -5,7 +5,7 @@ import { estimateCostUsd } from "@/lib/llm-pricing";
 import { INLINE_CHARGED_FUNCTIONS } from "@/lib/connect-metering";
 import { applyToWallet } from "@/lib/wallet-ledger";
 import { chargeMicrosForCost, microsToUsd } from "@/lib/connect-pricing";
-import { aiUnavailableKey, monitoringFeeMicros } from "@/lib/ai-outage";
+import { CREDIT_ALERT_KEY, aiUnavailableKey, aiWasUnavailable, monitoringFeeMicros } from "@/lib/ai-outage";
 
 type Admin = SupabaseClient<Database>;
 
@@ -38,7 +38,7 @@ export async function chargeDailyUsage(
       .lt("created_at", day.end)
       .not("function_name", "in", `(${INLINE_CHARGED_FUNCTIONS.map((f) => `"${f}"`).join(",")})`),
     supabase.from("competitors").select("id", { count: "exact", head: true }).eq("account_id", accountId),
-    supabase.from("system_alerts").select("key").eq("key", aiUnavailableKey(day.key)).maybeSingle(),
+    supabase.from("system_alerts").select("key, last_sent_at").in("key", [aiUnavailableKey(day.key), CREDIT_ALERT_KEY]),
   ]);
 
   const llmCostUsd = (usage ?? []).reduce(
@@ -60,7 +60,7 @@ export async function chargeDailyUsage(
 
   // On a day our AI provider rejected calls, the flat fee is waived: the customer's competitors were stored but not
   // analyzed, and that is our outage.
-  const feeWaived = Boolean(outage);
+  const feeWaived = aiWasUnavailable(outage ?? [], day);
   const chargeMicros = chargeMicrosForCost(llmCostUsd) + monitoringFeeMicros(watched, feeWaived);
   if (chargeMicros === 0) return { charged: false, chargeUsd: 0, llmCostUsd, competitors: watched, feeWaived };
 

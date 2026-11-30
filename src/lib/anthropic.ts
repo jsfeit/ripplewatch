@@ -5,7 +5,7 @@ import type { BillingModel, MarketDynamic, MarketGrowthDirection, MarketMaturity
 import { recordLlmUsage } from "@/lib/usage";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendAnthropicCreditAlertEmail } from "@/lib/resend";
-import { aiUnavailableKey, isCreditExhaustion, utcDayKey } from "@/lib/ai-outage";
+import { CREDIT_ALERT_KEY, aiUnavailableKey, isCreditExhaustion, utcDayKey } from "@/lib/ai-outage";
 
 let cachedClient: Anthropic | null = null;
 
@@ -21,7 +21,6 @@ function getAnthropic(): Anthropic {
   return cachedClient;
 }
 
-const CREDIT_ALERT_KEY = "anthropic_credit_exhausted";
 // UTC days already marked in this process, so a burst of failed calls writes the marker once, not once per call.
 const markedUnavailableDays = new Set<string>();
 
