@@ -75,7 +75,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "How much does Ripplewatch cost?",
         answer:
-          "$29 a month for the platform, plus usage from a balance you prepay (from $50). Each answer and each competitor you watch draws from that balance at our actual AI cost plus a small margin: typically a few cents an answer and a dollar or two a month per competitor. Teammates are unlimited. Taxes are added at checkout.",
+          "$29 a month for the platform, plus usage from a balance you prepay (from $50). Each answer and each competitor you watch draws from that balance at our actual AI cost plus a small margin: typically a few cents an answer and about $2 to $4 a month per competitor. Teammates are unlimited. Taxes are added at checkout.",
       },
       {
         question: "What happens when my Connect balance runs out?",
@@ -115,7 +115,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "How many competitors can I track?",
         answer:
-          "As many as you like. Each competitor you watch draws a small amount from your prepaid balance each month, typically a dollar or two."
+          "As many as you like. Each competitor you watch draws a small amount from your prepaid balance each month, typically $2 to $4."
       },
       {
         question: "Is there a setup fee?",
