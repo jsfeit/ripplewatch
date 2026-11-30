@@ -30,10 +30,10 @@ export function PricingCards() {
         </div>
         <p className="text-sm text-muted-foreground">{CONNECT_TAGLINE}</p>
         <Link href="/onboarding?path=connect" className={buttonVariants({ size: "lg", className: "mt-2 w-full" })}>
-          Get {CONNECT_NAME}
+          Start free with $10
         </Link>
         <p className="text-xs leading-relaxed text-muted-foreground">
-          First charge ${CONNECT_BASE_FEE_USD + CONNECT_DEFAULT_RELOAD_USD}: the ${CONNECT_BASE_FEE_USD} platform fee
+          $10 of free credit first, no card, one trial per person. To keep going, the first charge is ${CONNECT_BASE_FEE_USD + CONNECT_DEFAULT_RELOAD_USD}: the ${CONNECT_BASE_FEE_USD} platform fee
           plus a ${CONNECT_DEFAULT_RELOAD_USD} starting balance, tax extra. Unused balance and the platform fee are
           refundable within 30 days. No seat fee.{" "}
           <Link href="/connect" className="underline underline-offset-2 hover:text-foreground">
