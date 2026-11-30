@@ -778,7 +778,6 @@ export function registerRipplewatchTools(server: McpServer) {
         reply_style: CARD_REPLY_STYLE,
         ...(gaps.length ? { gaps } : {}),
         ...(unscored ? { momentum_note: MOMENTUM_TIMING } : {}),
-        ...(unscored || dealsLogged < 5 ? { sharpen_asks: sharpenAsks(dealsLogged, sellsTo, suspectCompetitorNames(momentum.map((c) => c.competitor.name))) } : {}),
         log_action: logAction(sellsTo),
         ...(momentum.some((c) => c.history.movement) ? { what_moved_this_week: momentum.filter((c) => c.history.movement).map((c) => movementSentence(c.competitor.name, c.history.movement!)) } : {}),
         ...(market && market.trends.length > 0 ? { market_context: { note: MARKET_NOTE, ...market } } : {}),
