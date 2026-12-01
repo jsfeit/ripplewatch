@@ -27,7 +27,7 @@ export const metadata = { alternates: { canonical: "/" } };
 const PRICE_HIKE_TITLE = "Northlane raised its Growth plan from $149 to $199/mo";
 
 // The three things a chat on its own can't do, in plain terms. Cadence matches the crawler: pricing
-// pages and job boards are checked daily, the slower sources (news searches, reviews, buzz, ads) weekly.
+// pages and job boards are checked daily, the slower sources (news searches, reviews, buzz) weekly.
 const WHAT_KEEPS_RUNNING = [
   {
     icon: Brain,
@@ -41,7 +41,7 @@ const WHAT_KEEPS_RUNNING = [
     title: "It watches",
     chat: "Only looks when you ask, so a price cut on Tuesday waits until you think to check.",
     ripplewatch:
-      "Checks pricing pages and job boards every day, and news, reviews, buzz and ads every week, then flags what's worth your attention.",
+      "Checks pricing pages and job boards every day, and news, reviews and buzz every week, then flags what's worth your attention.",
   },
   {
     icon: Gauge,

@@ -12,7 +12,7 @@ Momentum compares the last 30 days with the 30 before. A competitor added today 
 | GitHub commits | Yes. `stats/commit_activity` returns 52 weeks. | Already fetched; only the last 4 weeks are used. |
 | Pricing page | Partly. Wayback snapshots exist for large sites. | upstart.com and earnin.com have snapshots near 30/60/90 days ago; brigit.com/pricing has none. |
 | Review ratings | Partly. App Store review feeds are dated; G2/Capterra are not reliably. | Not spiked yet. |
-| Ads (Meta Ad Library) | Yes in principle (ad start dates), needs a token. | Not spiked. |
+| Ads (Meta Ad Library) | Removed 2026-12-01: every reading hit the API's 100-ad cap, so it never moved a score. | n/a |
 | Our own first-check signals | No. Everything lands "this month". | Upstart 10 signals in 0-30 days, 0 in 30-60. A trend from this would call every competitor "surging". |
 
 Caveat on hiring: posted dates only cover roles still open, so older windows are undercounted (survivorship). It is good for "are they hiring faster", not for exact headcount history.

@@ -20,7 +20,6 @@ import {
   checkGithubActivity,
   checkReviewSentiment,
   checkBuzzMentions,
-  checkAdActivity,
   recordStateHistory,
 } from "@/lib/scraping";
 import {
@@ -385,13 +384,12 @@ export async function crawlOneCompetitor(
     competitor.github_repo ? checkGithubActivity(supabase, competitor).then(() => []) : null,
     // Same "no signal, state-history only" shape as GitHub above — not
     // tier-gated, each is either free (G2/Capterra scrape, HN/Reddit) or
-    // self-gates on a missing credential (Meta Ad Library), so there's no
+    // self-gates on a missing setting, so there's no
     // per-tier cost to restrict.
     checkReviewSentiment(supabase, competitor).then(() => []),
     // Which side (business or consumer) this competitor serves, for accounts that sell to both. Self-gates.
     classifyCompetitorSide(supabase, competitor).then(() => []),
     checkBuzzMentions(supabase, competitor).then(() => []),
-    checkAdActivity(supabase, competitor).then(() => []),
   ].filter((p): p is Promise<Signal[]> => p !== null);
 
   const results = await Promise.allSettled(checks);

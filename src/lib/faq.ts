@@ -30,7 +30,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "What data sources does it monitor?",
         answer:
-          "Competitor pricing pages and job postings every day. News coverage, funding announcements, customer reviews, social buzz and ads every week. If you tell your assistant about lost deals, churn, sales calls or customer feedback, it remembers them and uses them to judge which moves actually matter to you.",
+          "Competitor pricing pages and job postings every day. News coverage, funding announcements, customer reviews and social buzz every week. If you tell your assistant about lost deals, churn, sales calls or customer feedback, it remembers them and uses them to judge which moves actually matter to you.",
       },
       {
         question: "Does it use my sales calls or deal data?",

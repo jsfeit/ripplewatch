@@ -1015,24 +1015,6 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["competitor_reviews"]["Insert"]>;
         Relationships: [];
       };
-      competitor_ads: {
-        Row: {
-          id: string;
-          competitor_id: string;
-          active_ad_count: number;
-          last_checked_at: string;
-          created_at: string;
-        };
-        Insert: {
-          id?: string;
-          competitor_id: string;
-          active_ad_count: number;
-          last_checked_at?: string;
-          created_at?: string;
-        };
-        Update: Partial<Database["public"]["Tables"]["competitor_ads"]["Insert"]>;
-        Relationships: [];
-      };
       competitor_buzz: {
         Row: {
           id: string;
@@ -1118,7 +1100,6 @@ export interface Database {
             | "lowest_price"
             | "github_commit_velocity"
             | "review_rating"
-            | "ad_count"
             | "buzz_mentions"
             | "call_mention_count";
           value: number;
@@ -1132,7 +1113,6 @@ export interface Database {
             | "lowest_price"
             | "github_commit_velocity"
             | "review_rating"
-            | "ad_count"
             | "buzz_mentions"
             | "call_mention_count";
           value: number;

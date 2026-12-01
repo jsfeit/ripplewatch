@@ -21,7 +21,6 @@ import { normalizeDomain, guessPricingUrl, guessCareersUrl, isBlockedUrl, isBloc
 import { fetchProductHuntLaunches } from "@/lib/producthunt-data";
 import { fetchGithubCommitVelocity } from "@/lib/github-data";
 import { fetchBuzzMentions, countHNMentions } from "@/lib/reddit-hn-data";
-import { fetchActiveAdCount } from "@/lib/meta-ads-data";
 import { captureScreenshot } from "@/lib/screenshot";
 import { MANUAL_NOTE_PREFIX } from "@/lib/manual-data";
 
@@ -859,7 +858,6 @@ export async function recordStateHistory(
     | "lowest_price"
     | "github_commit_velocity"
     | "review_rating"
-    | "ad_count"
     | "buzz_mentions"
     | "call_mention_count",
   value: number
@@ -2082,49 +2080,11 @@ export async function checkBuzzMentions(supabase: AdminClient, competitor: Compe
   }
 }
 
-// --- Ad activity (Meta Ad Library) -----------------------------------------
-
-const AD_CHECK_INTERVAL_DAYS = 7;
-
-// Entirely skipped when META_AD_LIBRARY_ACCESS_TOKEN isn't configured (see
-// fetchActiveAdCount) — no crawl error, just no reading, same pattern as
-// ENABLE_WEB_SEARCH_NEWS. A small, deliberately optional part of momentum:
-// most competitors won't have this populated until that token is set up,
-// and computeReliability's per-component weighting already handles an
-// always-absent component correctly (zero weight, same treatment as
-// GitHub activity for a competitor with no repo set).
-export async function checkAdActivity(supabase: AdminClient, competitor: Competitor): Promise<void> {
-  const { data: existing } = await supabase
-    .from("competitor_ads")
-    .select("last_checked_at")
-    .eq("competitor_id", competitor.id)
-    .maybeSingle();
-  if (existing) {
-    const daysSinceCheck = (Date.now() - new Date(existing.last_checked_at).getTime()) / (1000 * 60 * 60 * 24);
-    if (daysSinceCheck < AD_CHECK_INTERVAL_DAYS) return;
-  }
-
-  const result = await fetchActiveAdCount(competitor.name);
-  if (result === null) return;
-
-  await supabase.from("competitor_ads").upsert(
-    {
-      competitor_id: competitor.id,
-      active_ad_count: result.count,
-      last_checked_at: new Date().toISOString(),
-    },
-    { onConflict: "competitor_id" }
-  );
-
-  await recordStateHistory(supabase, competitor.id, "ad_count", result.count);
-}
-
 const VISUAL_CHECK_INTERVAL_DAYS = 7;
 const SCREENSHOT_BUCKET = "competitor-screenshots";
 
 // Entirely skipped when SCREENSHOTONE_ACCESS_KEY isn't configured (see
-// captureScreenshot) — same dormant-until-configured pattern as
-// checkAdActivity above. Gated to Plus in crawl.ts
+// captureScreenshot) — dormant until configured. Gated to Plus in crawl.ts
 // (VISUAL_DIFF_ALLOWED) since unlike everything else here this is a paid
 // API call per competitor per week, not free scraping.
 //

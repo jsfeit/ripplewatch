@@ -8,8 +8,7 @@ import "server-only";
 // have. ScreenshotOne is a hosted screenshot API instead: give it a URL, get
 // a PNG back, no browser to run ourselves. Requires
 // SCREENSHOTONE_ACCESS_KEY; captureScreenshot returns null when it's unset,
-// same dormant-until-configured pattern as fetchActiveAdCount
-// (meta-ads-data.ts) for Meta Ad Library.
+// dormant until configured.
 const SCREENSHOTONE_BASE = "https://api.screenshotone.com/take";
 
 export async function captureScreenshot(url: string): Promise<Buffer | null> {
