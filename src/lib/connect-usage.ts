@@ -5,7 +5,7 @@ import { estimateCostUsd } from "@/lib/llm-pricing";
 import { INLINE_CHARGED_FUNCTIONS } from "@/lib/connect-metering";
 import { applyToWallet } from "@/lib/wallet-ledger";
 import { chargeMicrosForCost, microsToUsd } from "@/lib/connect-pricing";
-import { CREDIT_ALERT_KEY, aiUnavailableKey, aiWasUnavailable, monitoringFeeMicros } from "@/lib/ai-outage";
+import { aiWasUnavailable, monitoringFeeMicros } from "@/lib/ai-outage";
 
 type Admin = SupabaseClient<Database>;
 
@@ -29,7 +29,7 @@ export async function chargeDailyUsage(
   accountId: string,
   day: { key: string; start: string; end: string }
 ): Promise<DailyChargeResult> {
-  const [{ data: usage }, { count: competitors }, { data: outage }] = await Promise.all([
+  const [{ data: usage }, { count: competitors }, { count: llmCallsThatDay, error: llmCountError }, { count: crawlJobsThatDay }] = await Promise.all([
     supabase
       .from("llm_usage")
       .select("function_name, model, input_tokens, output_tokens, cache_creation_tokens, cache_read_tokens, created_at")
@@ -38,7 +38,8 @@ export async function chargeDailyUsage(
       .lt("created_at", day.end)
       .not("function_name", "in", `(${INLINE_CHARGED_FUNCTIONS.map((f) => `"${f}"`).join(",")})`),
     supabase.from("competitors").select("id", { count: "exact", head: true }).eq("account_id", accountId),
-    supabase.from("system_alerts").select("key, last_sent_at").in("key", [aiUnavailableKey(day.key), CREDIT_ALERT_KEY]),
+    supabase.from("llm_usage").select("id", { count: "exact", head: true }).gte("created_at", day.start).lt("created_at", day.end),
+    supabase.from("crawl_jobs").select("id", { count: "exact", head: true }).eq("status", "done").gte("completed_at", day.start).lt("completed_at", day.end),
   ]);
 
   const llmCostUsd = (usage ?? []).reduce(
@@ -60,7 +61,7 @@ export async function chargeDailyUsage(
 
   // On a day our AI provider rejected calls, the flat fee is waived: the customer's competitors were stored but not
   // analyzed, and that is our outage.
-  const feeWaived = aiWasUnavailable(outage ?? [], day);
+  const feeWaived = aiWasUnavailable({ llmCalls: llmCountError ? 1 : (llmCallsThatDay ?? 0), crawlJobsDone: crawlJobsThatDay ?? 0 });
   const chargeMicros = chargeMicrosForCost(llmCostUsd) + monitoringFeeMicros(watched, feeWaived);
   if (chargeMicros === 0) return { charged: false, chargeUsd: 0, llmCostUsd, competitors: watched, feeWaived };
 

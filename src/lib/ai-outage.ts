@@ -1,25 +1,31 @@
-// Days on which Ripplewatch's own AI provider rejected calls (the prepaid Anthropic balance ran out).
+// Days on which Ripplewatch's own AI provider was unavailable (the prepaid Anthropic balance ran out).
 //
 // A Connect customer pays a flat monitoring fee per competitor per day on top of usage. On a day the AI side is down,
 // competitors are still crawled and stored, but nothing gets scored, summarized or extracted, so the customer is getting a
-// weaker product. That is our outage, not theirs, so the flat fee is waived for the day. The marker is a row in
-// system_alerts keyed by day, written the first time a call is rejected for credit on that UTC day.
+// weaker product. That is our outage, not theirs, so the flat fee is waived for the day.
+//
+// The rule reads what actually happened that UTC day instead of a marker someone has to remember to write: the crawl ran
+// (jobs completed) but the platform made no successful AI calls at all. It cannot be overwritten, it covers an outage that
+// began on an earlier day with no failed call on this one, and a single rejected call on a day the AI otherwise worked
+// (a test, a brief blip) does not waive the day.
 import { CONNECT_MONITORING_FEE_PER_COMPETITOR_DAY_USD, usdToMicros } from "@/lib/connect-pricing";
 
-export const AI_UNAVAILABLE_PREFIX = "ai_unavailable:";
-// The email alert's own row. Its last_sent_at is the last time a credit rejection was seen, so it also tells us the AI was
-// down on that day, which covers an outage the per-day marker missed (for example one that began before the marker existed).
+// The email alert's own row, used only for its cooldown (see lib/anthropic.ts).
 export const CREDIT_ALERT_KEY = "anthropic_credit_exhausted";
 
-export const aiUnavailableKey = (dayKey: string): string => `${AI_UNAVAILABLE_PREFIX}${dayKey}`;
 export const utcDayKey = (d: Date = new Date()): string => d.toISOString().slice(0, 10);
 export const isCreditExhaustion = (message: string): boolean => /credit balance is too low/i.test(message);
 
-// Whether the AI provider was down on a UTC day, from the system_alerts rows for that day's marker and the credit alert.
-export function aiWasUnavailable(rows: { key: string; last_sent_at: string }[], day: { key: string; start: string; end: string }): boolean {
-  return rows.some(
-    (r) => r.key === aiUnavailableKey(day.key) || (r.key === CREDIT_ALERT_KEY && r.last_sent_at >= day.start && r.last_sent_at < day.end)
-  );
+export type DayActivity = {
+  // Successful AI calls recorded anywhere on the platform that day (llm_usage rows).
+  llmCalls: number;
+  // Crawl jobs that finished that day, to tell "the AI was down" from "nothing ran at all".
+  crawlJobsDone: number;
+};
+
+// Whether the AI provider was unavailable on a UTC day.
+export function aiWasUnavailable(activity: DayActivity): boolean {
+  return activity.crawlJobsDone > 0 && activity.llmCalls === 0;
 }
 
 // The flat part of a day's charge. Zero on a day the AI was unavailable.
