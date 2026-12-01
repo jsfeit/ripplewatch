@@ -1,6 +1,6 @@
 # Relaunch v4: costing you deals (A) vs who's heating up (B), free read as the sneak peek
 
-Replaces v3 copy in "Relaunch v3 - free read, no icebreaker (A question vs B time)". NOT yet pasted into Instantly. Same mechanics as v3: 3 steps, wait 3 days then 4, HTML sending on, open and link tracking off, variables `{{firstName}}` and `{{companyName}}`, same footer.
+DEPLOYED 2026-12-01 as variant A only (plus a $10 free trial mention in step 2, no company-name variable in the body) in the Instantly campaign "ICP v1 - first GTM hire, free read (Dec 1)", sent to 14 leads from Apollo (list kept local and in Instantly, not committed). Variant B was not run: 14 leads cannot support an A/B comparison. Tracking off, text-only on; UTM campaign `icp-first-gtm`. Originally written to replace v3 copy in "Relaunch v3 - free read, no icebreaker (A question vs B time)". Same mechanics as v3: 3 steps, wait 3 days then 4, HTML sending on, open and link tracking off, variables `{{firstName}}` and `{{companyName}}`, same footer.
 
 ## The test
 
