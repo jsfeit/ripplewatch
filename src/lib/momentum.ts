@@ -76,15 +76,15 @@ const SENTIMENT_FULL_CONFIDENCE_COUNT = 3;
 // LOW_CONFIDENCE_THRESHOLD cutoff for the confidence flag, and as the
 // equal-weight fallback denominator on the rare edge case where every
 // component's reliability weight comes back zero (see the score computation
-// below). GitHub activity, ad activity, and call mentions are included here
+// below). GitHub activity and call mentions are included here
 // even though they're structurally inapplicable for most competitors/
-// accounts (no github_repo set; no META_AD_LIBRARY_ACCESS_TOKEN configured;
+// accounts (no github_repo set;
 // no Gong/Zoom connected on a Call Intelligence-allowed tier) — that's fine:
 // computeReliability naturally gives an always-absent component zero
 // weight, which drops it out of both the numerator and denominator of the
 // real weighted-average score entirely, rather than shrinking the score the
 // way a normally-reliable-but-temporarily-missing component would.
-const TOTAL_COMPONENTS = 11;
+const TOTAL_COMPONENTS = 10;
 
 // Press/funding sentiment is weighted by recency (not a flat window
 // average) so a big story right when it breaks dominates the score, then
@@ -150,15 +150,15 @@ export type MomentumComponent = {
   topSignal: { title: string; url: string | null; sentiment: Signal["sentiment"] } | null;
 };
 
-// Below this many populated components (out of the 11 computeMomentum can
+// Below this many populated components (out of the 10 computeMomentum can
 // ever populate), the averaged score is one or two
 // signals doing all the work — real, but fragile enough that a UI showing
 // it should say so rather than presenting it with the same confidence as a
-// fully-populated score. 7, not 8, since GitHub activity, ad activity, and
+// fully-populated score. 7, not 8, since GitHub activity and
 // call mentions are opt-in/credential-gated and structurally absent for
 // most competitors/accounts — requiring them (alongside the other 8) to
 // reach "full" confidence would wrongly mark every competitor without a
-// github_repo, a configured Meta token, or a connected Gong/Zoom as
+// github_repo or a connected Gong/Zoom as
 // permanently low-confidence.
 const LOW_CONFIDENCE_THRESHOLD = 7;
 
@@ -189,7 +189,6 @@ export type MomentumResult = {
     productActivity: MomentumComponent;
     reviewSentiment: MomentumComponent;
     buzz: MomentumComponent;
-    adActivity: MomentumComponent;
     callMentions: MomentumComponent;
   };
 };
@@ -502,20 +501,10 @@ export function computeMomentum(
   const buzzHasData = buzzRecentValue !== null && buzzPriorValue !== null;
   const buzzScore = buzzHasData ? valueDelta(buzzRecentValue!, buzzPriorValue!) : null;
 
-  // Ad activity (Meta Ad Library active-ad count, see checkAdActivity) —
-  // opt-in the same way GitHub is: null for every competitor until
-  // META_AD_LIBRARY_ACCESS_TOKEN is configured, and computeReliability
-  // below correctly zero-weights it until then rather than dragging the
-  // score down.
-  const adRecentValue = latestValueInWindow(stateHistory, "ad_count", recentStart, now);
-  const adPriorValue = latestValueInWindow(stateHistory, "ad_count", priorStart, recentStart);
-  const adHasData = adRecentValue !== null && adPriorValue !== null;
-  const adActivityScore = adHasData ? valueDelta(adRecentValue!, adPriorValue!) : null;
-
   // Call mentions (Gong/Zoom, see buildCallMentions in crawl.ts) — same
   // magnitude-mode shape as buzz above: how many sales calls mentioned this
   // competitor, trending up or down between the two windows. Opt-in the
-  // same way GitHub/ad activity are: null (and zero-weighted, see
+  // same way GitHub activity is: null (and zero-weighted, see
   // callMentionsWeight below) for every account without a connected Gong or
   // Zoom integration on a Call Intelligence-allowed tier, since state
   // history simply never has a "call_mention_count" reading for them.
@@ -565,9 +554,6 @@ export function computeMomentum(
   );
   const buzzWeight = computeReliability(now, (start, end) =>
     stateHistory.some((e) => e.metric === "buzz_mentions" && inWindow(e.recorded_at, start, end))
-  );
-  const adActivityWeight = computeReliability(now, (start, end) =>
-    stateHistory.some((e) => e.metric === "ad_count" && inWindow(e.recorded_at, start, end))
   );
   const callMentionsWeight = computeReliability(now, (start, end) =>
     stateHistory.some((e) => e.metric === "call_mention_count" && inWindow(e.recorded_at, start, end))
@@ -687,16 +673,6 @@ export function computeMomentum(
       priorCount: buzzPriorValue ?? 0,
       detail: !buzzHasData ? "no data" : `${buzzRecentValue} mentions vs ${buzzPriorValue} last period`,
       weight: buzzWeight,
-      wellSupported: true,
-      topSignal: null,
-    },
-    adActivity: {
-      label: "Ad activity (Meta)",
-      score: adActivityScore,
-      recentCount: adRecentValue ?? 0,
-      priorCount: adPriorValue ?? 0,
-      detail: !adHasData ? "no data" : `${adRecentValue} active ads vs ${adPriorValue} last period`,
-      weight: adActivityWeight,
       wellSupported: true,
       topSignal: null,
     },

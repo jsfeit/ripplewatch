@@ -17,7 +17,6 @@ import {
   GitBranch,
   Star,
   MessageSquare,
-  Megaphone,
   Phone,
   type LucideIcon,
 } from "lucide-react";
@@ -71,7 +70,6 @@ const DRIVER_ICONS: Record<string, LucideIcon> = {
   "Product activity (GitHub)": GitBranch,
   "Review sentiment": Star,
   "Buzz (Reddit/Hacker News)": MessageSquare,
-  "Ad activity (Meta)": Megaphone,
   "Call mentions (Gong/Zoom)": Phone,
 };
 

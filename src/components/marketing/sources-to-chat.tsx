@@ -5,7 +5,6 @@ import {
   Boxes,
   Briefcase,
   GitBranch,
-  Megaphone,
   MessageCircle,
   Newspaper,
   SlidersHorizontal,
@@ -37,7 +36,6 @@ const INPUTS: { icon: typeof Tag; label: string; value: number | null }[] = [
   { icon: Star, label: "Review sentiment", value: -22 },
   { icon: MessageCircle, label: "Buzz (Reddit, HN)", value: -14 },
   { icon: GitBranch, label: "GitHub activity", value: null },
-  { icon: Megaphone, label: "Ad activity", value: null },
 ];
 
 const SCORE = 31;
@@ -111,7 +109,7 @@ export function SourcesToChat() {
                 That compares their last 30 days with the 30 before, across the
                 eight inputs that have real data. Hiring, how often you lose to
                 them, and their pricing moves are pulling it up most. Reviews
-                and Reddit buzz are pulling it down. GitHub and ad activity are
+                and Reddit buzz are pulling it down. GitHub activity is
                 opt-in and not connected.
               </p>
               <div

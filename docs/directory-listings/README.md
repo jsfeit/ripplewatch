@@ -55,7 +55,7 @@ Connect it once, then just ask: "Is Northlane heating up?", "What changed this w
 
 - Momentum score per competitor, from ten inputs (hiring, pricing activity, product
   changes, press and funding, relevance trend, win rate against you, review sentiment,
-  Reddit/HN buzz, plus opt-in GitHub and ad activity).
+  Reddit/HN buzz, plus opt-in GitHub activity).
 - Signals are scored against your own positioning, buyer and win/loss history, so answers
   get more specific the more you tell it.
 - Tell it how a deal went, import a CSV, or log competitor mentions from sales calls.
