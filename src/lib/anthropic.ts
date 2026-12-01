@@ -5,7 +5,7 @@ import type { BillingModel, MarketDynamic, MarketGrowthDirection, MarketMaturity
 import { recordLlmUsage } from "@/lib/usage";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendAnthropicCreditAlertEmail } from "@/lib/resend";
-import { CREDIT_ALERT_KEY, aiUnavailableKey, isCreditExhaustion, utcDayKey } from "@/lib/ai-outage";
+import { CREDIT_ALERT_KEY, isCreditExhaustion } from "@/lib/ai-outage";
 
 let cachedClient: Anthropic | null = null;
 
@@ -21,20 +21,6 @@ function getAnthropic(): Anthropic {
   return cachedClient;
 }
 
-// UTC days already marked in this process, so a burst of failed calls writes the marker once, not once per call.
-const markedUnavailableDays = new Set<string>();
-
-// Records that the AI provider was unavailable today, which waives that day's flat Connect monitoring fee (see
-// lib/ai-outage.ts). Separate from the email alert and its cooldown: the marker must be written even when the alert is
-// suppressed.
-async function markAiUnavailableToday(): Promise<void> {
-  const day = utcDayKey();
-  if (markedUnavailableDays.has(day)) return;
-  const supabase = createAdminClient();
-  const { error } = await supabase.from("system_alerts").upsert({ key: aiUnavailableKey(day), last_sent_at: new Date().toISOString() }, { onConflict: "key" });
-  if (error) console.error("failed to record AI unavailable day:", error.message);
-  else markedUnavailableDays.add(day);
-}
 // A real outage produces a burst of failures — every scoring/scraping call
 // in flight hits it within minutes (50+ in practice) — so this only re-
 // sends after a cooldown rather than once per failed call.
@@ -51,7 +37,6 @@ async function maybeAlertCreditExhaustion(err: unknown): Promise<void> {
   if (!isCreditExhaustion(message)) return;
 
   try {
-    await markAiUnavailableToday();
     const supabase = createAdminClient();
     const { data: existing } = await supabase
       .from("system_alerts")
