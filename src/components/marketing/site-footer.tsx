@@ -22,6 +22,7 @@ const COLUMNS = [
       { href: "/connect", label: "Overview" },
       { href: "/how-it-works", label: "How it works" },
       { href: "/pricing", label: "Pricing" },
+      { href: "/free-read", label: "Free competitor read" },
     ],
   },
   {
