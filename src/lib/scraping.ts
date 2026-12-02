@@ -751,7 +751,9 @@ export async function fetchCompetitorPricingText(competitor: Competitor): Promis
     const text = await fetchPageText(competitor.pricing_url);
     return { text, source: "live" };
   } catch (err) {
-    console.error(`pricing page unreachable for ${competitor.name} (${competitor.pricing_url}), trying Wayback:`, err);
+    // Expected and handled (sites block or move their pricing pages all the time), so this is a warning, not an error,
+    // and carries only the message: an error with a stack trace per competitor per crawl drowned out real failures.
+    console.warn(`pricing page unreachable for ${competitor.name} (${competitor.pricing_url}), trying Wayback: ${err instanceof Error ? err.message : String(err)}`);
     const archived = await fetchLatestWaybackSnapshotText(competitor.pricing_url);
     if (!archived) return null;
     return { text: archived.text, source: "wayback", capturedAt: archived.capturedAt };

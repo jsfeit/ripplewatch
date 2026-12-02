@@ -540,7 +540,7 @@ export async function processCrawlJobBatch(supabase: AdminSupabase): Promise<Wor
   if (outcome === "budget") {
     const unfinished = jobs.filter((j) => !finished.has(j.id));
     const names = unfinished.map((j) => competitorById.get(j.competitor_id)?.name ?? j.competitor_id);
-    console.error(`crawl batch hit its ${BATCH_BUDGET_MS / 1000}s budget; closing out ${unfinished.length} unfinished job(s): ${names.join(", ")}`);
+    console.warn(`crawl batch hit its ${BATCH_BUDGET_MS / 1000}s budget; closing out ${unfinished.length} unfinished job(s): ${names.join(", ")}`);
     if (unfinished.length > 0) {
       await supabase
         .from("crawl_jobs")
