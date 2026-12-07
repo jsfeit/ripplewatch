@@ -3,8 +3,8 @@ action: new-post
 slug: klue-alternatives-for-small-teams
 title: "Klue Alternatives for Small Teams, by What You Need"
 description: "Looking for a Klue alternative? Options by the job you need done, from battlecards to win/loss interviews, with what each costs and what you give up."
-publish_date: 2026-12-11
-status: draft
+publish_date: 2026-12-06
+status: published
 ---
 
 Klue is a serious product, and most people who go looking for an alternative aren't saying it's bad. They're saying it's built for a different size of company than theirs. If you're a small team without someone running a competitive program, that's usually the whole story.

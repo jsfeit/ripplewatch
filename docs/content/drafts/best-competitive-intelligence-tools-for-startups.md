@@ -3,8 +3,8 @@ action: new-post
 slug: best-competitive-intelligence-tools-for-startups
 title: "The Best Competitive Intelligence Tools for Startups, by Job"
 description: "Competitive intelligence tools for startups, grouped by the job each one does, with what each costs and when a small team should skip it."
-publish_date: 2026-12-09
-status: draft
+publish_date: 2026-12-06
+status: published
 ---
 
 Search for the best competitive intelligence tools and you get a list of enterprise platforms, most of them with no price on the page. If you're the first marketer or the first sales hire at a startup, that list was not written for you. The products are fine. They were built for a company with someone whose whole job is competitive intelligence, and you have an afternoon a week and a founder who asks what the competitors are up to every other Monday.
