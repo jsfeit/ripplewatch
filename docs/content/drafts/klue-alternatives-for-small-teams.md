@@ -9,7 +9,7 @@ status: draft
 
 Klue is a serious product, and most people who go looking for an alternative aren't saying it's bad. They're saying it's built for a different size of company than theirs. If you're a small team without someone running a competitive program, that's usually the whole story.
 
-A note up front: we make Ripplewatch, so weigh what we say about it with that in mind. Klue and the other tools below are described from what their own sites say, checked in October 2026. Prices change, so confirm before you commit.
+A note up front: we make Ripplewatch, so weigh what we say about it with that in mind. Klue and the other tools below are described from what their own sites say, checked on December 6, 2026. Prices change, so confirm before you commit.
 
 ## Why small teams look for something else
 
@@ -27,7 +27,7 @@ Be clear about this before you leave. Klue's Win-Loss Suite runs verified buyer 
 
 A group of lighter tools watch competitors and send you what changed, at a price you can see.
 
-[Outmano](/compare/outmano) tracks pricing, launches, SEO, ads, reviews, hiring and news, turns it into a weekly ranked action plan, and attaches sales battlecards. As of October 2026 its Starter plan listed at $49 a month for 5 competitors. [Parano.ai](/compare/parano-ai) sends a weekly AI summary to email, Slack or Teams, with published prices (89 euros a month for Starter and 299 for Pro when we last checked). RivalSense draws on 80-plus sources per competitor and has a free trial with no card, though we couldn't see its tiers without starting it. Seeto promises a full analysis in about five minutes.
+[Outmano](/compare/outmano) tracks pricing, launches, SEO, ads, reviews, hiring and news, turns it into a weekly ranked action plan, and attaches sales battlecards. It lists $79 a month for 5 competitors, $199 for 10 and $399 for 25, with a 14-day trial. [Parano.ai](/compare/parano-ai) sends a weekly AI summary to email, Slack or Teams, with published prices of 79 euros a month for 3 companies and 269 for 10. RivalSense draws on 80-plus sources per competitor, from $44.99 a month plus about $11 for each extra company. Seeto promises a competitor analysis in minutes, with a free plan and paid plans at $29 and $79 a month.
 
 We went through four of these in [a hands-on comparison of tools under $500 a month](/blog/competitor-tracking-tools-under-500-a-month). What you give up versus Klue: the buyer interviews, and a deal-specific push to reps.
 
@@ -45,7 +45,7 @@ You can also start by hand. Write down the reason for every win and loss for a m
 
 This is the shape we chose. Ripplewatch is a connector in Claude or ChatGPT, not a product your team logs into. You tell your assistant how recent deals went, and Ripplewatch checks each competitor move against them: pricing pages and job boards daily, news, reviews and buzz weekly. It costs $29 a month plus usage you prepay for, and you can start with $10 of free credit and no card.
 
-What it doesn't do: verified buyer interviews, battlecard authoring, or SEO and ad tracking. If those are the job, use a tool that does them. Outmano also has a read-only MCP server if you want assistant access to a broader tracker, and Klue itself has assistant integrations now. You can build a rough DIY version with a scheduled prompt, which we wrote up with a prompt you can paste in [why not just ask Claude or ChatGPT](/blog/why-not-just-ask-claude-or-chatgpt-to-research-your-competitors).
+What it doesn't do: verified buyer interviews, battlecard authoring, or SEO and ad tracking. If those are the job, use a tool that does them. You're not limited to us for this. Outmano ships an MCP server on every plan, Parano.ai connects to Claude, ChatGPT and Codex, Competely has a Claude and GPT plugin, and Klue itself lets you analyze win and loss patterns and update content from Claude. You can build a rough DIY version with a scheduled prompt, which we wrote up with a prompt you can paste in [why not just ask Claude or ChatGPT](/blog/why-not-just-ask-claude-or-chatgpt-to-research-your-competitors).
 
 ## If your job is research, not monitoring
 
