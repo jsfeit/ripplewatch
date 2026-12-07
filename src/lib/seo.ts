@@ -45,3 +45,11 @@ export function fitDescription(text: string, max: number = MAX_DESCRIPTION): str
   const wordEnd = head.lastIndexOf(" ", max - 1);
   return `${head.slice(0, wordEnd > 0 ? wordEnd : max - 1).replace(/[,;:\-]+$/, "")}\u2026`;
 }
+
+// "a" or "an" for a product name in running copy ("an Outmano alternative", "a Klue alternative"). Names that start with a
+// vowel letter take "an", except the few that start with a "you" sound (Unique, Uni..., Use..., USA...).
+export function aOrAn(name: string): "a" | "an" {
+  const n = name.trim();
+  if (/^(uni|use|usa|ute|uk|ubi)/i.test(n)) return "a";
+  return /^[aeiou]/i.test(n) ? "an" : "a";
+}

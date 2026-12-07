@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { fitTitle } from "@/lib/seo";
+import { aOrAn, fitTitle } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -25,7 +25,7 @@ export async function generateMetadata({
   if (!entry) return {};
 
   const title = `${entry.name} alternative: self-serve, from $${CONNECT_BASE_FEE_USD}/mo`;
-  const description = `A ${entry.name} alternative that lives in Claude and ChatGPT, scores each change against your deals, and publishes its price: $${CONNECT_BASE_FEE_USD}/month plus usage.`;
+  const description = `${aOrAn(entry.name) === "an" ? "An" : "A"} ${entry.name} alternative that lives in Claude and ChatGPT, scores each change against your deals, and publishes its price: $${CONNECT_BASE_FEE_USD}/month plus usage.`;
 
   return {
     title: fitTitle(title),
@@ -46,7 +46,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
   if (!entry) notFound();
 
   const faqs = [
-    { q: `Why look for a ${entry.name} alternative?`, a: entry.switchGain },
+    { q: `Why look for ${aOrAn(entry.name)} ${entry.name} alternative?`, a: entry.switchGain },
     { q: `What does ${entry.name} do well?`, a: entry.whatTheyDoWell },
     {
       q: `Is Ripplewatch self-serve, and what does it cost?`,
@@ -67,7 +67,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
             name: "Ripplewatch",
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
-            description: `Looking for a ${entry.name} alternative? Ripplewatch watches every competitor every day and scores their Momentum against your deals, with pricing published up front.`,
+            description: `Looking for ${aOrAn(entry.name)} ${entry.name} alternative? Ripplewatch watches every competitor every day and scores their Momentum against your deals, with pricing published up front.`,
             offers: TIERS.map((tier) => ({
               "@type": "Offer",
               name: tier.name,
