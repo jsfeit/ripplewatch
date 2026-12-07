@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LOGO_PATH } from "@/lib/brand";
 import { blogSeoTitle, fitDescription, fitTitle } from "@/lib/seo";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
@@ -219,7 +220,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             publisher: {
               "@type": "Organization",
               name: "Ripplewatch",
-              logo: { "@type": "ImageObject", url: `${APP_URL}/opengraph-image` },
+              logo: { "@type": "ImageObject", url: `${APP_URL}${LOGO_PATH}` },
             },
             mainEntityOfPage: `${APP_URL}/blog/${post.slug}`,
             image: `${APP_URL}/blog/${post.slug}/og`,

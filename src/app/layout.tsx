@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { COMPANY_PROFILES, LOGO_PATH } from "@/lib/brand";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Analytics } from "@vercel/analytics/next";
@@ -80,8 +81,8 @@ export default async function RootLayout({
                 name: "Ripplewatch",
                 url: APP_URL,
                 description: DESCRIPTION,
-                logo: `${APP_URL}/opengraph-image`,
-                sameAs: ["https://www.linkedin.com/company/ripplewatch/", "https://github.com/jsfeit/ripplewatch-mcp"],
+                logo: `${APP_URL}${LOGO_PATH}`,
+                sameAs: COMPANY_PROFILES,
               }),
             }}
           />
