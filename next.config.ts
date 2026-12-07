@@ -33,7 +33,12 @@ const nextConfig: NextConfig = {
     // Vercel domain level) resolves straight to the final www URL in this
     // one hop, instead of landing on /pricing under whichever host the
     // request happened to be on at that point in the chain.
-    return [{ source: "/waitlist", destination: "https://www.ripplewatch.ai/pricing", permanent: true }];
+    return [
+      { source: "/waitlist", destination: "https://www.ripplewatch.ai/pricing", permanent: true },
+      // Next serves the homepage at /index as a duplicate URL (canonical already points home, which is why Search Console
+      // lists it as an "alternate page"). A permanent redirect folds it into the homepage for good.
+      { source: "/index", destination: "https://www.ripplewatch.ai/", permanent: true },
+    ];
   },
 };
 
