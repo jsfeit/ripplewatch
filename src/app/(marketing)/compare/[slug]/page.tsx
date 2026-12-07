@@ -8,6 +8,7 @@ import { AlertCard } from "@/components/app/alert-card";
 import { MOCK_SIGNALS, MOCK_COMPETITORS } from "@/lib/mock-data";
 import { COMPARISONS, getComparison } from "@/lib/comparisons";
 import { QuizCta } from "@/components/marketing/quiz-cta";
+import { GuideLinks } from "@/components/marketing/guide-links";
 import { TIERS } from "@/lib/tiers";
 import { CONNECT_BASE_FEE_USD, CONNECT_MIN_FUNDING_USD } from "@/lib/connect-pricing";
 
@@ -16,6 +17,9 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 const scoredExample = MOCK_SIGNALS.find((s) => s.id === "sig-1")!;
 const rawExample = MOCK_SIGNALS.find((s) => s.id === "sig-4")!;
 const competitorFor = (id: string) => MOCK_COMPETITORS.find((c) => c.id === id)!;
+
+// Re-checked hourly so the buying-guide links appear once those posts are published.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return COMPARISONS.map((c) => ({ slug: c.slug }));
@@ -234,6 +238,8 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           ))}
         </dl>
       </div>
+
+      <GuideLinks className="mx-auto mt-16 max-w-2xl" />
 
       <div className="mt-20 space-y-3 text-center">
         <Link href="/pricing" className={buttonVariants({ size: "lg" })}>
