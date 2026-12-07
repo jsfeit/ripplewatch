@@ -9,7 +9,7 @@ status: draft
 
 Search for the best competitive intelligence tools and you get a list of enterprise platforms, most of them with no price on the page. If you're the first marketer or the first sales hire at a startup, that list was not written for you. The products are fine. They were built for a company with someone whose whole job is competitive intelligence, and you have an afternoon a week and a founder who asks what the competitors are up to every other Monday.
 
-So this is a shorter, more honest map. A note up front: we make Ripplewatch, and it's on the list. We describe every other tool from what its own site says, we say where we don't do something, and the details below were checked in October 2026, so confirm prices before you buy anything.
+So this is a shorter, more honest map. A note up front: we make Ripplewatch, and it's on the list. We describe every other tool from what its own site says, we say where we don't do something, and every price and feature below was checked on each company's own site on December 6, 2026, so confirm before you buy anything.
 
 ## Start with the job, not the tool
 
@@ -25,7 +25,7 @@ So this is a shorter, more honest map. A note up front: we make Ripplewatch, and
 
 This is the cheapest category and the best place for a small team to start. The tools take a list of competitors, watch them, and send you what changed.
 
-[Outmano](/compare/outmano) tracks pricing, launches, SEO, ads, reviews, hiring and news, and turns it into a weekly ranked action plan with sales battlecards attached. As of October 2026 its Starter plan listed at $49 a month for 5 competitors. [Parano.ai](/compare/parano-ai) sends one weekly AI summary to email, Slack or Teams and publishes its prices: Starter at 89 euros a month and Pro at 299 when we last checked. RivalSense pulls from 80-plus sources per competitor and sends weekly updates, with a free trial that needs no card. Seeto leans on speed, claiming a full analysis in about five minutes for up to 15 competitors.
+[Outmano](/compare/outmano) tracks pricing, launches, SEO, ads, reviews, hiring and news, and turns it into a weekly ranked action plan with sales battlecards attached. It lists $79 a month for 5 competitors, $199 for 10 and $399 for 25, with every feature on every plan and a 14-day trial. [Parano.ai](/compare/parano-ai) sends one weekly AI summary to email, Slack or Teams and publishes its prices: 79 euros a month for 3 companies and 269 for 10, with a 14-day trial and no card. RivalSense pulls from 80-plus sources per competitor and sends weekly updates by email or Slack, from $44.99 a month plus about $11 for each extra company. Seeto leans on speed, promising a competitor analysis in minutes, with a free plan and paid plans at $29 and $79 a month.
 
 They all solve the same first problem: you stop hunting. Where they differ is what comes next. Some hand you a feed, and some tell you which items matter to your business. We went through four of them in [a hands-on comparison of tools under $500 a month](/blog/competitor-tracking-tools-under-500-a-month).
 
@@ -33,15 +33,17 @@ They all solve the same first problem: you stop hunting. Where they differ is wh
 
 A newer shape has no separate product to adopt. The tracking is a connector in Claude or ChatGPT, and you ask a question like "did their pricing change, and does it matter for our deals?"
 
+The "agents" are arriving fast. When we read the sites of 17 tools in this market on December 6, 2026, nine described an MCP server or a Claude or ChatGPT connection. Outmano ships an MCP server and a command-line tool on every plan. Parano.ai lets you connect Claude, ChatGPT and Codex with your own login. Competely offers a Claude and GPT plugin from $39 a month. Analook has an API and an MCP server, with reports from $5 or a $19 a month plan. Caelian and Steve both advertise MCP access too. The big platforms are moving the same way: Crayon connects to ChatGPT, Glean and Copilot, and Klue lets you analyze win and loss patterns and update content from Claude.
+
 Ripplewatch works this way. You add it to your assistant, tell it how a few recent deals went, and it checks each competitor move against them, watching pricing pages and job boards daily and news, reviews and buzz weekly. It costs $29 a month plus usage you prepay for, and you can start with $10 of free credit and no card. What it doesn't do: battlecard authoring, verified buyer interviews, or SEO and ad tracking.
 
-It isn't the only one heading this way. Outmano has a read-only MCP server, and both Crayon and Klue have announced assistant integrations. And you can build a rough version yourself with a scheduled prompt, which we wrote up, with a prompt you can paste, in [why not just ask Claude or ChatGPT](/blog/why-not-just-ask-claude-or-chatgpt-to-research-your-competitors). If you track two competitors and enjoy tinkering, that's a fair place to stop.
+So the real question is no longer whether a tool works inside your assistant, but what it hands the assistant to work with. A connector that only reads a feed gives you a faster way to read the feed. One that holds your deal history gives you an answer about your business. And you can build a rough version yourself with a scheduled prompt, which we wrote up, with a prompt you can paste, in [why not just ask Claude or ChatGPT](/blog/why-not-just-ask-claude-or-chatgpt-to-research-your-competitors). If you track two competitors and enjoy tinkering, that's a fair place to stop.
 
 ## Job 3: battlecards for a sales team
 
 Battlecards are the one-page "how to win against Acme" sheets reps keep open on a call. Three platforms are built around them, and none of the three is aimed at a first hire.
 
-Crayon puts battlecards straight into Salesforce and Slack, where reps already work. Kompyte, which Semrush owns, keeps them updated automatically and ties win and loss outcomes back to a competitor through Salesforce and HubSpot. Klue pushes deal-specific insight to reps from its Compete Agent. Crayon and Klue publish no price, so the first real number comes after a sales call.
+Crayon puts battlecards straight into Salesforce and Slack, where reps already work. Kompyte, which Semrush owns, keeps them updated automatically and ties win and loss outcomes back to a competitor through Salesforce and HubSpot. Klue pushes deal-specific insight to reps from its Compete Agent. Crayon, Klue and Kompyte all keep their price off the site, so the first real number comes after a sales call.
 
 These start to make sense when you have a sales team that lives in a CRM and somebody who owns the program. Before that, [a battlecard nobody updates](/blog/the-battlecard-nobody-updates) is usually worse than none.
 

@@ -1,5 +1,7 @@
 // Sourced from a survey of public pricing pages, product marketing, and
-// review aggregators compiled July 2026. Kept separate from marketing copy
+// review aggregators compiled July 2026. PRICES and ASSISTANT ACCESS (below) were
+// re-read from each company's own site on December 6, 2026; the coverage grid and the
+// written summaries are still from July. Kept separate from marketing copy
 // so it can be corrected independently if a competitor's product changes —
 // this is meant to stay factually accurate, not read as a pitch.
 
@@ -44,7 +46,7 @@ export const TOOL_PROFILES: ToolProfile[] = [
     name: "Kompyte",
     domain: "kompyte.com",
     tier: "mid-market",
-    pricing: "~$300–$1,250/mo",
+    pricing: "Not published (sales-led)",
     summary:
       "Centers on a \"Before & After Time Machine\" showing side-by-side website diffs, plus a customizable activity feed of pricing, feature, and messaging changes. Battlecards push directly into Salesforce and HubSpot.",
   },
@@ -60,7 +62,7 @@ export const TOOL_PROFILES: ToolProfile[] = [
     name: "Similarweb",
     domain: "similarweb.com",
     tier: "mid-market",
-    pricing: "Freemium, then $100s–$1,000s/mo",
+    pricing: "No price on its homepage",
     summary:
       "A pure traffic and audience-analytics data terminal: rank, visit volume, traffic-source breakdown, audience overlap. No synthesis or \"why it matters\" layer; interpretation is left entirely to the analyst reading it.",
   },
@@ -68,7 +70,7 @@ export const TOOL_PROFILES: ToolProfile[] = [
     name: "Owler",
     domain: "owler.com",
     tier: "mid-market",
-    pricing: "Freemium, paid ~$35–$100/mo historically",
+    pricing: "No price on its corporate page",
     summary:
       "Company-profile-centric: a snapshot page per competitor with crowd-sourced revenue and headcount estimates, recent news, and a graph of related companies. Real-time alerts on leadership changes and funding are the core sell.",
   },
@@ -76,7 +78,7 @@ export const TOOL_PROFILES: ToolProfile[] = [
     name: "LinkedIn Sales Navigator",
     domain: "linkedin.com/sales",
     tier: "mid-market",
-    pricing: "~$960/yr (Core tier)",
+    pricing: "Core US$119.99/mo; Advanced US$159.99/mo",
     summary:
       "Not a monitoring dashboard by design: an account/lead intelligence tool repurposed for competitive intel via saved searches and alerts on job changes, company updates, and posts from people at tracked accounts.",
   },
@@ -85,7 +87,7 @@ export const TOOL_PROFILES: ToolProfile[] = [
     name: "Parano.ai",
     domain: "parano.ai",
     tier: "ai-native",
-    pricing: "$89/competitor/mo",
+    pricing: "€79/mo (3 companies); €269/mo (10)",
     summary:
       "Weekly digest format: each tracked competitor gets an AI-written summary spanning pricing, product, hiring, and reviews, delivered to Slack or Teams rather than requiring a dashboard login.",
   },
@@ -93,7 +95,7 @@ export const TOOL_PROFILES: ToolProfile[] = [
     name: "Compttr",
     domain: "compttr.com",
     tier: "ai-native",
-    pricing: "Free tier; ~$9–10/report; ~$19–20/mo",
+    pricing: "Free competitor list; reports from $5",
     summary:
       "On-demand only, no continuous monitoring. Paste a competitor's name and get a review-mined report (G2, Capterra, Trustpilot) in about 60 seconds, oriented around sentiment themes rather than day-to-day change detection.",
   },
@@ -101,7 +103,7 @@ export const TOOL_PROFILES: ToolProfile[] = [
     name: "Competely",
     domain: "competely.ai",
     tier: "ai-native",
-    pricing: "Not publicly listed",
+    pricing: "$39–$99/mo",
     summary:
       "A single-input comparison tool: paste a competitor's URL and get a 100+ data-point snapshot against your own product. A comparison engine for a point-in-time decision, not an ongoing monitor.",
   },
@@ -109,7 +111,7 @@ export const TOOL_PROFILES: ToolProfile[] = [
     name: "RivalSense",
     domain: "rivalsense.co",
     tier: "ai-native",
-    pricing: "$44.99–$222.99/mo",
+    pricing: "$44.99–$222.99/mo plus per extra company",
     summary:
       "A weekly curated briefing pulling from 80+ sources, explicitly designed to avoid a \"Google Alerts flood\"; includes a downvote mechanic so the system learns which insight types a given user doesn't want to see again.",
   },
@@ -117,7 +119,7 @@ export const TOOL_PROFILES: ToolProfile[] = [
     name: "Caelian",
     domain: "caelian.ai",
     tier: "ai-native",
-    pricing: "Free during beta",
+    pricing: "Not published",
     summary:
       "Built around a P0/P1/P2 priority framework aimed at CEOs rather than analysts: a live dashboard plus a daily brief that suppresses everything below the priority threshold. Positions itself as predictive, treating hiring and regulatory filings as leading indicators.",
   },
@@ -133,7 +135,7 @@ export const TOOL_PROFILES: ToolProfile[] = [
     name: "Analook",
     domain: "analook.com",
     tier: "ai-native",
-    pricing: "Free (2/mo); $29/mo Pro; $5/report",
+    pricing: "Free (2 reports); $5/report; $19/mo Pro",
     summary:
       "One of the broadest single-report tools: a 60-second teardown spanning SEO, traffic, social, Product Hunt history, GitHub activity, pricing, and Wayback Machine history, capped with an AI \"strategic verdict.\" Offers an MCP integration for use inside Claude Desktop or Cursor.",
   },
@@ -141,7 +143,7 @@ export const TOOL_PROFILES: ToolProfile[] = [
     name: "Outmano",
     domain: "outmano.com",
     tier: "ai-native",
-    pricing: "From $49/mo (founder discount listed)",
+    pricing: "$79–$399/mo (5 to 25 competitors)",
     summary:
       "AI agents monitor ten \"angles\" per competitor (pricing, features, SEO, ads, roadmap, reviews, hiring, news and more), then a weekly digest and ranked action plan summarize them by competitor. Includes sales battlecards and a read-only MCP server for assistants like Claude and Cursor.",
   },
@@ -149,7 +151,7 @@ export const TOOL_PROFILES: ToolProfile[] = [
     name: "Steve",
     domain: "hiresteve.ai",
     tier: "ai-native",
-    pricing: "Not publicly published",
+    pricing: "Not published",
     summary:
       "Pitched explicitly as \"Crayon or Klue, but Slack-native.\" Distinctively, it mines your own sales calls and internal Slack #competitors channel for competitor mentions, not just external web monitoring.",
   },
@@ -167,6 +169,23 @@ export const LEADER_NOTES = {
 
 export const LONG_TAIL_NOTE =
   "Further down the long tail: CompetAI (PDF reports for small businesses), Playwise HQ (positions directly against Crayon's \"bloated dashboards,\" ~$3,000+/yr), WatchMyCompetitor, Competitors App (tracks newsletters and blog updates alongside standard monitoring), IndustryLens (a Monday \"verified summary\" briefing), Valona Intelligence (enterprise financial-benchmarking dashboards), and a self-hosted \"Klue Alternative\" n8n template ($50 one-time plus API costs), all with thinner independent detail than the tools profiled above, but worth noting as demand signals for the category.";
+
+// Which of the tools above describe an MCP server or a Claude or ChatGPT connection, read from each company's own site on
+// December 6, 2026. "Describes" is the bar: this says a connection exists, not how deep it goes, and we have not tested
+// every one. ASSISTANT_NOT_FOUND are the profiled tools whose pages did not describe one. Together the two lists cover
+// every entry in TOOL_PROFILES, so the page's counts cannot drift from the data.
+export const ASSISTANT_ACCESS: { name: string; how: string }[] = [
+  { name: "Outmano", how: "MCP server and command-line tool, included on every plan" },
+  { name: "Parano.ai", how: "Connects to Claude, ChatGPT and Codex with your own login" },
+  { name: "Competely", how: "A Claude and GPT plugin, so you can ask about the competitors you track" },
+  { name: "Caelian", how: "An MCP server for Claude, Cursor and Windsurf, with six tools" },
+  { name: "Analook", how: "An API and an MCP server that works with Claude and Cursor" },
+  { name: "Steve", how: "A page for pointing your AI assistant at its competitive data, alongside Slack battlecards" },
+  { name: "Crayon", how: "Integrations with ChatGPT, Glean and Copilot" },
+  { name: "Klue", how: "Analyze win and loss patterns and update content from Claude" },
+  { name: "AlphaSense", how: "The SuperAnalyst MCP" },
+];
+export const ASSISTANT_NOT_FOUND = ["Kompyte", "Contify", "Similarweb", "Owler", "LinkedIn Sales Navigator", "Compttr", "RivalSense", "Seeto"];
 
 export type CoverageRow = {
   name: string;

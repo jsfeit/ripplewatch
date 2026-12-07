@@ -10,30 +10,32 @@ import {
   LEADER_NOTES,
   LONG_TAIL_NOTE,
   COVERAGE_HEATMAP,
+  ASSISTANT_ACCESS,
+  ASSISTANT_NOT_FOUND,
   type ToolProfile,
 } from "@/lib/ci-market-research";
 
 const description =
-  "A survey of 20+ competitive intelligence tools: what each delivers and what's missing. Answers in your AI assistant, scored against your deals.";
+  "A survey of competitive intelligence tools: what each costs, what each tracks, and which now work inside your AI assistant. Prices and assistant access re-checked December 2026.";
 
 // Search snippet copy. The hero paragraph keeps the shorter `description` above.
 const metaDescription =
-  "We compared 20+ competitive intelligence tools across three tiers, from enterprise leaders to lean AI-native ones. See what each delivers and what's missing.";
+  "We re-checked 17 competitive intelligence tools on December 6, 2026: what each costs and which now work inside Claude or ChatGPT. Prices, MCP access and gaps.";
 
 // Re-checked hourly so the buying-guide links appear once those posts are published.
 export const revalidate = 3600;
 
 export const metadata = {
-  title: fitTitle("Competitive Intelligence Tools 2026: Market Survey of 20+"),
+  title: fitTitle("Competitive Intelligence Tools 2026: Prices and AI Agents"),
   description: metaDescription,
   alternates: { canonical: "/state-of-competitive-intelligence" },
   openGraph: {
-    title: "State of Competitive Intelligence Tools: 20+ compared | Ripplewatch",
+    title: "Competitive Intelligence Tools 2026: Prices and AI Agents | Ripplewatch",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "State of Competitive Intelligence Tools: 20+ compared | Ripplewatch",
+    title: "Competitive Intelligence Tools 2026: Prices and AI Agents | Ripplewatch",
     description,
   },
 };
@@ -54,7 +56,9 @@ function keyFindings() {
     crmDealData: count("crmDealData"),
     seoTraffic: count("seoTraffic"),
     profiled: TOOL_PROFILES.length,
-    quoteOnly: TOOL_PROFILES.filter((tool) => tool.pricing.toLowerCase().startsWith("custom quote")).length,
+    // Tools that show no price on the pages we read (custom quote, not published, or no price on the homepage).
+    quoteOnly: TOOL_PROFILES.filter((tool) => /^(custom quote|not published|no price)/i.test(tool.pricing)).length,
+    withAssistant: ASSISTANT_ACCESS.length,
   };
 }
 
@@ -89,10 +93,10 @@ export default function MarketResearchPage() {
     <div className="mx-auto max-w-4xl px-6 py-20">
       <div className="mx-auto max-w-2xl text-center">
         <span className="inline-flex items-center rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">
-          Market research · July 2026
+          Market research · updated December 2026
         </span>
         <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance">
-          The state of competitive intelligence tools
+          The state of competitive intelligence tools in 2026
         </h1>
         <p className="mt-4 text-muted-foreground">{description}</p>
       </div>
@@ -103,9 +107,10 @@ export default function MarketResearchPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Article",
-            headline: "The state of competitive intelligence tools",
+            headline: "The state of competitive intelligence tools in 2026",
             description,
             datePublished: "2026-07-01",
+            dateModified: "2026-12-06",
             author: { "@type": "Person", name: "Jeremy Feit", url: "https://www.ripplewatch.ai/about" },
             publisher: { "@type": "Organization", name: "Ripplewatch", url: "https://www.ripplewatch.ai" },
             mainEntityOfPage: "https://www.ripplewatch.ai/state-of-competitive-intelligence",
@@ -129,6 +134,10 @@ export default function MarketResearchPage() {
           <Panel className="mx-auto mt-10 max-w-2xl p-6">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Key findings</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+              <li>
+                The interface is moving into the assistant: {f.withAssistant} of the {f.profiled} tools profiled below now describe an MCP server or
+                a Claude or ChatGPT connection, from the cheapest newcomers to Crayon, Klue and AlphaSense.
+              </li>
               <li>The market splits into three tiers: enterprise and category leaders, a mid-market tier, and a newer group of AI-native tools.</li>
               <li>
                 Of the {f.total} other tools in the coverage grid below, {f.pricing} track competitor pricing and {f.hiring} track hiring.
@@ -139,14 +148,71 @@ export default function MarketResearchPage() {
                 actually wins and loses.
               </li>
               <li>
-                {f.quoteOnly} of the {f.profiled} tools profiled below are priced by custom quote only, so a buyer can&apos;t see a price without
+                {f.quoteOnly} of the {f.profiled}{" "}
+                tools profiled below show no price on the pages we read, so a buyer can&apos;t see one without
                 talking to sales.
               </li>
             </ul>
-            <p className="mt-3 text-xs text-muted-foreground">Compiled from public pricing pages, product marketing and review sites, July 2026.</p>
+            <p className="mt-3 text-xs text-muted-foreground">Prices and assistant access re-read from each company&apos;s own site on December 6, 2026. The coverage grid and tool summaries are from July 2026.</p>
           </Panel>
         );
       })()}
+
+      <section className="mx-auto mt-16 max-w-2xl">
+        <h2 className="text-2xl font-semibold tracking-tight">The interface is moving into the assistant</h2>
+        <p className="mt-3 leading-relaxed text-muted-foreground">
+          When we re-read the sites of the {TOOL_PROFILES.length} tools profiled here on December 6, 2026,{" "}
+          {ASSISTANT_ACCESS.length} of them described an MCP server or a Claude or ChatGPT connection. MCP, the Model Context
+          Protocol, is the open standard that lets an assistant call outside tools. It turns a monitoring product into
+          something you ask in a chat instead of something you log into.
+        </p>
+        <ul className="mt-5 space-y-2 text-sm leading-relaxed text-muted-foreground">
+          {ASSISTANT_ACCESS.map((tool) => (
+            <li key={tool.name} className="flex gap-2">
+              <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+              <span>
+                <strong className="text-foreground">{tool.name}:</strong> {tool.how}.
+              </span>
+            </li>
+          ))}
+          <li className="flex gap-2">
+            <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+            <span>
+              <strong className="text-foreground">Ripplewatch (ours):</strong> a remote MCP connector for Claude, ChatGPT and Cursor
+              that holds your deal history.
+            </span>
+          </li>
+        </ul>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          Outside this list, Clozd, which runs win/loss interviews, describes AI-assisted interviews and its own MCP. Pages that did
+          not describe an assistant connection: {ASSISTANT_NOT_FOUND.join(", ")}.
+        </p>
+
+        <h3 className="mt-10 text-lg font-semibold tracking-tight">What stays different once everyone is in the chat</h3>
+        <p className="mt-3 leading-relaxed text-muted-foreground">
+          When every tool can be reached from Claude, the connection stops being the point. Three things still separate them.
+        </p>
+        <ul className="mt-4 space-y-3 leading-relaxed text-muted-foreground">
+          <li>
+            <strong className="text-foreground">Memory.</strong> A chat reads a page once. A tool that checks it every day and keeps
+            what it saw can tell you what changed since last month. Ask any vendor how far back its history goes.
+          </li>
+          <li>
+            <strong className="text-foreground">Your deals.</strong> A connector that returns the same feed to everyone saves you a tab.
+            One that knows which competitors you lose to can say which move matters. In the coverage grid below, only{" "}
+            {COVERAGE_HEATMAP.filter((row) => row.name !== "Ripplewatch" && row.crmDealData).length} of the{" "}
+            {COVERAGE_HEATMAP.length - 1} other tools connect to deal data at all.
+          </li>
+          <li>
+            <strong className="text-foreground">Who starts the conversation.</strong> Most connectors wait to be asked. A digest or an
+            alert still earns its place for the things you would never think to ask about.
+          </li>
+        </ul>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          The limit of this list: we read each company&apos;s own description, not the product. A listed connection says it exists, not how
+          deep it goes, and we have not tested every one.
+        </p>
+      </section>
 
       <GuideLinks className="mx-auto mt-10 max-w-2xl" />
 
@@ -161,7 +227,7 @@ export default function MarketResearchPage() {
           (tools like Kompyte, Contify, Similarweb, Owler, and LinkedIn Sales Navigator), priced for
           teams with a real budget but not enterprise scale, custom quotes and a sales process included.
           And further down, a crowded new wave of cheap, AI-native monitoring tools has emerged in the
-          last two years.
+          last two years. Across all three tiers the newest feature is the same one: a way to ask from inside Claude or ChatGPT.
         </p>
       </section>
 
@@ -188,7 +254,7 @@ export default function MarketResearchPage() {
               Every signal scored against your own positioning, ICP, and actual lost-deal and churn
               history, not a generic severity scale. With Ripplewatch, there&apos;s no sales
               call and no onboarding project: connect your competitors and you&apos;re live in
-              minutes, at a fraction of what the tools below charge.
+              minutes, at a price you can see before you talk to anyone.
             </p>
           </div>
           {midMarket.map((tool) => (
@@ -218,7 +284,7 @@ export default function MarketResearchPage() {
       <section className="mt-16">
         <h2 className="text-lg font-medium text-muted-foreground">AI-native and lean</h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Further down market, a crowded new wave has emerged in the last two years, most under
+          Further down market, a crowded new wave has emerged in the last two years, most starting under
           $100/mo and leaning on AI generation instead of an analyst team: {AI_NATIVE_NAMES.join(", ")}.
         </p>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{LONG_TAIL_NOTE}</p>
