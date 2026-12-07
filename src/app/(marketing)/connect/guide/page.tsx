@@ -10,7 +10,7 @@ const description =
   "How to get the most from Ripplewatch: add your win/loss data, read the Momentum score, know which emails to expect, and what to ask your assistant.";
 
 export const metadata = {
-  title: "How to use Ripplewatch: win/loss data, momentum and what to ask",
+  title: { absolute: "How to Use Ripplewatch: Win/Loss Data and Momentum" },
   description,
   alternates: { canonical: "/connect/guide" },
   openGraph: { title: "How to use Ripplewatch | Ripplewatch", description, images: ["/opengraph-image"] },

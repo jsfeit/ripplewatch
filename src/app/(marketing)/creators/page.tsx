@@ -2,7 +2,7 @@ import { DollarSign, Megaphone, Zap } from "lucide-react";
 import { AffiliateApplicationForm } from "../affiliates/affiliate-application-form";
 
 const description =
-  "Write, film, or post about SaaS, indie hacking, or startup growth? Partner with Ripplewatch: 45% recurring commission for 6 months on every signup you send our way.";
+  "Write, film or post about SaaS or startup growth? Partner with Ripplewatch: 45% recurring commission for 6 months on every signup you send.";
 
 export const metadata = {
   title: "For creators",

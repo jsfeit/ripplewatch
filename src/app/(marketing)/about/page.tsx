@@ -6,7 +6,7 @@ const description =
   "Ripplewatch is built by Jeremy Feit, a product and growth operator who got tired of competitive intelligence tools that dump raw signals instead of judgment.";
 
 export const metadata = {
-  title: "About",
+  title: "About Ripplewatch, the AI Competitor Analyst",
   description,
   alternates: { canonical: "/about" },
   openGraph: { title: "About | Ripplewatch", description, images: ["/opengraph-image"] },

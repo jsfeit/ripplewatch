@@ -3,7 +3,7 @@ import { ContactForm } from "@/components/marketing/contact-form";
 const description = "Send Ripplewatch a question, ask for help with your account, or book a demo.";
 
 export const metadata = {
-  title: "Contact us",
+  title: "Contact Ripplewatch",
   description,
   alternates: { canonical: "/contact" },
   openGraph: { title: "Contact us | Ripplewatch", description },

@@ -7,7 +7,7 @@ const description =
   "Answers on pricing and cancellation, how Ripplewatch's relevance scoring works, data security, and getting started.";
 
 export const metadata = {
-  title: "FAQ",
+  title: "Ripplewatch FAQ: Pricing, Data and Setup",
   description,
   alternates: { canonical: "/faq" },
   openGraph: { title: "FAQ | Ripplewatch", description },

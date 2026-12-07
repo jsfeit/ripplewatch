@@ -67,6 +67,7 @@ export async function GET() {
     "",
     "## Free tools",
     "",
+    `- [Free competitor read](${SITE}/free-read): Name up to three competitors and get a read on who is heating up, in about a minute with no card.`,
     `- [Competitive Intelligence Maturity Quiz](${SITE}/competitive-intelligence-quiz): A 2-minute, 5-question self-assessment.`,
     "",
     "## Compare and alternatives",
