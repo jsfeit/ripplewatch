@@ -10,7 +10,7 @@ const description =
   "Connect Ripplewatch to Claude, ChatGPT, Claude Code or Cursor over MCP: the server URL, the steps for each, and what to ask first.";
 
 export const metadata = {
-  title: "Connect Ripplewatch to Claude, ChatGPT or Cursor (MCP setup)",
+  title: { absolute: "Connect Ripplewatch to Claude, ChatGPT or Cursor" },
   description,
   alternates: { canonical: "/connect/claude-and-chatgpt" },
   openGraph: { title: "Connect Ripplewatch to Claude, ChatGPT or Cursor | Ripplewatch", description, images: ["/opengraph-image"] },

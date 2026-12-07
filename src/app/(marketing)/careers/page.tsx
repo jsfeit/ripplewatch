@@ -5,7 +5,7 @@ const description =
   "We're a small team building AI-native competitive intelligence. If you don't see a fit, pitch us your own role.";
 
 export const metadata = {
-  title: "Careers",
+  title: "Careers at Ripplewatch",
   description,
   alternates: { canonical: "/careers" },
   openGraph: { title: "Careers | Ripplewatch", description, images: ["/opengraph-image"] },

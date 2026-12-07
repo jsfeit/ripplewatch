@@ -7,7 +7,7 @@ import { CONNECT_EXAMPLES, CONNECT_FEATURES, CONNECT_NAME, CONNECT_TAGLINE } fro
 import { CONNECT_BASE_FEE_USD, CONNECT_MIN_FUNDING_USD } from "@/lib/connect-pricing";
 
 const description =
-  "Your assistant answers once. Ripplewatch watches every day and scores each competitor's Momentum against your deals, in Claude and ChatGPT. $29/mo plus usage.";
+  "Your assistant answers once. Ripplewatch watches daily and scores each competitor's Momentum against your deals, in Claude and ChatGPT. $29/mo plus usage.";
 
 export const metadata = {
   title: "Competitive intelligence in Claude and ChatGPT",

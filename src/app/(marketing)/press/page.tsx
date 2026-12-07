@@ -3,10 +3,10 @@ import { Panel } from "@/components/ui/panel";
 import { CHATGPT_PLUGIN_URL } from "@/lib/connect";
 import { cn } from "@/lib/utils";
 
-const description = "Where Ripplewatch has been featured and covered.";
+const description = "Where Ripplewatch has been featured and covered in the press and by other publications.";
 
 export const metadata = {
-  title: "Press",
+  title: "Ripplewatch Press and Media",
   description,
   alternates: { canonical: "/press" },
   openGraph: { title: "Press | Ripplewatch", description, images: ["/opengraph-image"] },

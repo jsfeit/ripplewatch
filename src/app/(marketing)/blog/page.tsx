@@ -16,7 +16,7 @@ const SITE = "https://www.ripplewatch.ai";
 const description = "Notes on competitive intelligence, win/loss analysis, and building a Momentum score that actually means something.";
 
 export const metadata = {
-  title: "Blog",
+  title: "Competitive Intelligence Blog and Guides",
   description,
   alternates: {
     canonical: "/blog",

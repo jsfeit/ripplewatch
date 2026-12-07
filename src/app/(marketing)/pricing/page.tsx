@@ -8,7 +8,7 @@ const description =
   "Competitor Momentum, watched every day and scored against your deals, in Claude and ChatGPT. $29 a month plus usage you prepay for, published up front.";
 
 export const metadata = {
-  title: "Pricing",
+  title: "Pricing: $29/mo Plus Usage, $10 Free to Start",
   description,
   alternates: { canonical: "/pricing" },
   openGraph: { title: "Pricing | Ripplewatch", description },

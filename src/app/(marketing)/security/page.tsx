@@ -5,7 +5,7 @@ const description =
   "What Ripplewatch can see, what a connected AI assistant can and can't do, how your data is protected, and who handles it.";
 
 export const metadata = {
-  title: "Security",
+  title: "Ripplewatch Security and Data Handling",
   description,
   alternates: { canonical: "/security" },
   openGraph: { title: "Security | Ripplewatch", description, images: ["/opengraph-image"] },

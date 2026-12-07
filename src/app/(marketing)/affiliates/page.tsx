@@ -5,7 +5,7 @@ const description =
   "Partner with Ripplewatch: generous recurring commissions for anyone with an audience of B2B founders, marketers, or sales leaders.";
 
 export const metadata = {
-  title: "Affiliates",
+  title: "Ripplewatch Affiliate Program",
   description,
   alternates: { canonical: "/affiliates" },
   openGraph: { title: "Affiliates | Ripplewatch", description, images: ["/opengraph-image"] },

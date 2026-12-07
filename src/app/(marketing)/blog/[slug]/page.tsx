@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { fitTitle } from "@/lib/seo";
+import { blogSeoTitle, fitDescription, fitTitle } from "@/lib/seo";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -31,22 +31,24 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return {};
+  const seoTitle = blogSeoTitle(post.slug, post.title);
+  const seoDescription = fitDescription(post.description);
 
   return {
-    title: fitTitle(post.title),
-    description: post.description,
+    title: fitTitle(seoTitle),
+    description: seoDescription,
     alternates: { canonical: `/blog/${post.slug}` },
     // Per-post share card from ./og/route.tsx.
     openGraph: {
-      title: `${post.title} | Ripplewatch`,
-      description: post.description,
+      title: `${seoTitle} | Ripplewatch`,
+      description: seoDescription,
       type: "article",
       images: [`/blog/${post.slug}/og`],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${post.title} | Ripplewatch`,
-      description: post.description,
+      title: `${seoTitle} | Ripplewatch`,
+      description: seoDescription,
       images: [`/blog/${post.slug}/og`],
     },
   };

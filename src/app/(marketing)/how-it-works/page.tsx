@@ -8,7 +8,7 @@ import { cn, avatarColor } from "@/lib/utils";
 import Link from "next/link";
 
 const description =
-  "How Ripplewatch keeps watching after the chat ends: a raw competitor signal becomes a Momentum score, weighed against your deals and churn, in Claude or ChatGPT.";
+  "How Ripplewatch keeps watching after the chat ends: a competitor signal becomes a Momentum score, weighed against your deals, in Claude or ChatGPT.";
 
 export const metadata = {
   title: "How it works",
