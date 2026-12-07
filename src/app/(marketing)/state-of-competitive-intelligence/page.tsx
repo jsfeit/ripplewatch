@@ -3,6 +3,7 @@ import { fitTitle } from "@/lib/seo";
 import { ArrowRight, Check, Sparkles, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
+import { GuideLinks } from "@/components/marketing/guide-links";
 import { cn } from "@/lib/utils";
 import {
   TOOL_PROFILES,
@@ -18,6 +19,9 @@ const description =
 // Search snippet copy. The hero paragraph keeps the shorter `description` above.
 const metaDescription =
   "We compared 20+ competitive intelligence tools across three tiers, from enterprise leaders to lean AI-native ones. See what each delivers and what's missing.";
+
+// Re-checked hourly so the buying-guide links appear once those posts are published.
+export const revalidate = 3600;
 
 export const metadata = {
   title: fitTitle("Competitive Intelligence Tools 2026: Market Survey of 20+"),
@@ -143,6 +147,8 @@ export default function MarketResearchPage() {
           </Panel>
         );
       })()}
+
+      <GuideLinks className="mx-auto mt-10 max-w-2xl" />
 
       <section className="mt-20">
         <h2 className="text-2xl font-semibold tracking-tight">Three tiers of the market</h2>

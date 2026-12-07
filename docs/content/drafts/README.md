@@ -18,5 +18,7 @@ npx tsx --conditions react-server scripts/publish-draft.ts docs/content/drafts/<
 | `expand-competitor-analysis-101.md` | Replaces the body (289 words to about 740) | scheduled Tue 2026-10-27 |
 | `expand-weekly-ci-review.md` | Replaces the body (298 words to about 700) | scheduled Thu 2026-10-29 |
 | `expand-what-ci-software-automates.md` | Replaces the body (327 words to about 700) | scheduled Fri 2026-10-30 |
+| `best-competitive-intelligence-tools-for-startups.md` | New post. Roundup of tools grouped by job (watching, assistant-native, battlecards, win/loss, research) with a pick-by-stage section. About 1,170 words. Re-verify prices first, see `PREPUBLISH-roundup-posts.md` | drafted 2026-12-06, not published |
+| `klue-alternatives-for-small-teams.md` | New post. Klue alternatives by what you actually need, including what you give up. About 980 words. Re-verify prices first | drafted 2026-12-06, not published |
 
 After a post goes live: request indexing in Search Console for its URL. The sitemap and llms.txt update on their own.
