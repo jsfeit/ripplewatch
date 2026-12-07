@@ -1,7 +1,9 @@
 // Sourced from a survey of public pricing pages, product marketing, and
 // review aggregators compiled July 2026. PRICES and ASSISTANT ACCESS (below) were
-// re-read from each company's own site on December 6, 2026; the coverage grid and the
-// written summaries are still from July. Kept separate from marketing copy
+// re-read from each company's own site on December 6, 2026. The coverage grid is from July
+// with December additions: a cell is turned on when a company's own site affirmatively describes
+// that coverage (14 cells were added, none removed, because a homepage that does not mention a
+// feature is not proof the feature is absent). The written summaries are still from July. Kept separate from marketing copy
 // so it can be corrected independently if a competitor's product changes —
 // this is meant to stay factually accurate, not read as a pitch.
 
@@ -200,22 +202,22 @@ export type CoverageRow = {
 };
 
 export const COVERAGE_HEATMAP: CoverageRow[] = [
-  { name: "Ripplewatch", pricing: true, features: true, seoTraffic: false, hiring: true, reviews: false, social: false, fundingNews: true, crmDealData: true },
+  { name: "Ripplewatch", pricing: true, features: true, seoTraffic: false, hiring: true, reviews: true, social: true, fundingNews: true, crmDealData: true },
   { name: "Crayon", pricing: true, features: true, seoTraffic: false, hiring: true, reviews: true, social: true, fundingNews: true, crmDealData: true },
   { name: "Klue", pricing: true, features: true, seoTraffic: false, hiring: false, reviews: false, social: false, fundingNews: false, crmDealData: true },
   { name: "AlphaSense", pricing: false, features: false, seoTraffic: false, hiring: false, reviews: false, social: false, fundingNews: true, crmDealData: false },
-  { name: "Kompyte", pricing: true, features: true, seoTraffic: true, hiring: true, reviews: false, social: true, fundingNews: false, crmDealData: true },
-  { name: "Contify", pricing: true, features: true, seoTraffic: false, hiring: false, reviews: false, social: false, fundingNews: true, crmDealData: false },
+  { name: "Kompyte", pricing: true, features: true, seoTraffic: true, hiring: true, reviews: true, social: true, fundingNews: false, crmDealData: true },
+  { name: "Contify", pricing: true, features: true, seoTraffic: false, hiring: false, reviews: true, social: true, fundingNews: true, crmDealData: false },
   { name: "Similarweb", pricing: false, features: false, seoTraffic: true, hiring: false, reviews: false, social: false, fundingNews: false, crmDealData: false },
   { name: "Owler", pricing: false, features: false, seoTraffic: false, hiring: false, reviews: true, social: false, fundingNews: true, crmDealData: false },
   { name: "LinkedIn Sales Nav", pricing: false, features: false, seoTraffic: false, hiring: true, reviews: false, social: true, fundingNews: false, crmDealData: true },
-  { name: "Parano.ai", pricing: true, features: true, seoTraffic: false, hiring: true, reviews: true, social: false, fundingNews: true, crmDealData: false },
-  { name: "Compttr", pricing: false, features: false, seoTraffic: false, hiring: false, reviews: true, social: false, fundingNews: false, crmDealData: false },
-  { name: "Competely", pricing: true, features: true, seoTraffic: false, hiring: false, reviews: false, social: false, fundingNews: false, crmDealData: false },
+  { name: "Parano.ai", pricing: true, features: true, seoTraffic: false, hiring: true, reviews: true, social: true, fundingNews: true, crmDealData: false },
+  { name: "Compttr", pricing: true, features: false, seoTraffic: false, hiring: false, reviews: true, social: false, fundingNews: false, crmDealData: false },
+  { name: "Competely", pricing: true, features: true, seoTraffic: false, hiring: false, reviews: true, social: true, fundingNews: true, crmDealData: false },
   { name: "RivalSense", pricing: true, features: true, seoTraffic: false, hiring: true, reviews: false, social: true, fundingNews: true, crmDealData: false },
-  { name: "Caelian", pricing: true, features: true, seoTraffic: false, hiring: true, reviews: true, social: true, fundingNews: true, crmDealData: false },
+  { name: "Caelian", pricing: true, features: true, seoTraffic: true, hiring: true, reviews: true, social: true, fundingNews: true, crmDealData: false },
   { name: "Seeto", pricing: true, features: true, seoTraffic: true, hiring: false, reviews: false, social: false, fundingNews: false, crmDealData: false },
   { name: "Analook", pricing: true, features: false, seoTraffic: true, hiring: false, reviews: false, social: true, fundingNews: false, crmDealData: false },
-  { name: "Outmano", pricing: true, features: true, seoTraffic: true, hiring: true, reviews: true, social: false, fundingNews: true, crmDealData: false },
-  { name: "Steve", pricing: true, features: true, seoTraffic: false, hiring: false, reviews: true, social: true, fundingNews: false, crmDealData: true },
+  { name: "Outmano", pricing: true, features: true, seoTraffic: true, hiring: true, reviews: true, social: true, fundingNews: true, crmDealData: false },
+  { name: "Steve", pricing: true, features: true, seoTraffic: false, hiring: true, reviews: true, social: true, fundingNews: true, crmDealData: true },
 ];

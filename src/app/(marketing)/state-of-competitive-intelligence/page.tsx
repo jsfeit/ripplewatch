@@ -153,7 +153,7 @@ export default function MarketResearchPage() {
                 talking to sales.
               </li>
             </ul>
-            <p className="mt-3 text-xs text-muted-foreground">Prices and assistant access re-read from each company&apos;s own site on December 6, 2026. The coverage grid and tool summaries are from July 2026.</p>
+            <p className="mt-3 text-xs text-muted-foreground">Prices and assistant access re-read from each company&apos;s own site on December 6, 2026. The coverage grid is from July 2026 with December additions, and the tool summaries are from July.</p>
           </Panel>
         );
       })()}
@@ -348,7 +348,7 @@ export default function MarketResearchPage() {
       <section className="mt-16">
         <h2 className="text-2xl font-semibold tracking-tight">Data coverage, at a glance</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
-          What each tool actually tracks, compiled from public pricing and product pages.
+          What each tool actually tracks, compiled from public pricing and product pages in July 2026. In December 2026 we added 14 cells where a company&apos;s own site describes coverage the grid had missed, and removed none: a homepage that doesn&apos;t mention a feature isn&apos;t proof it&apos;s absent.
         </p>
         <p className="mt-4 text-xs text-muted-foreground sm:hidden">Swipe to see the full table →</p>
         <div className="mt-2 overflow-x-auto rounded-xl border border-border sm:mt-6">
