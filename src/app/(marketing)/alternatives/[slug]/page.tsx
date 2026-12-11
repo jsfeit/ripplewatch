@@ -28,8 +28,16 @@ export async function generateMetadata({
   const entry = getComparison(slug);
   if (!entry) return {};
 
-  const title = `${entry.name} alternative: self-serve, from $${CONNECT_BASE_FEE_USD}/mo`;
-  const description = `${aOrAn(entry.name) === "an" ? "An" : "A"} ${entry.name} alternative that lives in Claude and ChatGPT, scores each change against your deals, and publishes its price: $${CONNECT_BASE_FEE_USD}/month plus usage.`;
+  let title = `${entry.name} alternative: self-serve, from $${CONNECT_BASE_FEE_USD}/mo`;
+  let description = `${aOrAn(entry.name) === "an" ? "An" : "A"} ${entry.name} alternative that lives in Claude and ChatGPT, scores each change against your deals, and publishes its price: $${CONNECT_BASE_FEE_USD}/month plus usage.`;
+
+  // Outmano gets ~1,000 impressions a month for "outmano alternatives" and no clicks, so its snippet
+  // names the search term and the price gap. $79 is Outmano's own listed starting price, read on
+  // 2026-12-06; update this line when its pricing is re-checked.
+  if (entry.slug === "outmano") {
+    title = `Outmano alternatives: $${CONNECT_BASE_FEE_USD}/mo plus usage vs $79/mo`;
+    description = `Outmano lists from $79 a month for 5 competitors. Ripplewatch is $${CONNECT_BASE_FEE_USD} a month plus usage, works in Claude and ChatGPT, and scores changes against your deals.`;
+  }
 
   return {
     title: fitTitle(title),
