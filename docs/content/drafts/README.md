@@ -21,5 +21,8 @@ npx tsx --conditions react-server scripts/publish-draft.ts docs/content/drafts/<
 | `best-competitive-intelligence-tools-for-startups.md` | New post. Roundup of tools grouped by job (watching, assistant-native, battlecards, win/loss, research) with a pick-by-stage section. About 1,170 words. Re-verify prices first, see `PREPUBLISH-roundup-posts.md` | published 2026-12-06 |
 | `klue-alternatives-for-small-teams.md` | New post. Klue alternatives by what you actually need, including what you give up. About 980 words. Re-verify prices first | published 2026-12-06 |
 | `update-outmano-vs-ripplewatch.md` | Replaces the body of the live Outmano vs. Ripplewatch post (action `replace-body`): December 2026 prices, ChatGPT now connects to Outmano, our free read and $10 trial, no founder discount, claims we could not re-confirm removed. Not applied yet | drafted 2026-12-06 |
+| `industrylens-alternatives-and-pricing.md` | New post. IndustryLens plans and prices from its own pages (Dec 10, 2026), alternatives, how to choose. About 850 words. Drafted 2026-12-10, not published | draft |
+| `win-loss-analysis-without-software.md` | New post. Win/loss with a spreadsheet and one hour a month, and when a tool starts to pay. About 700 words. Not published | draft |
+| `track-competitors-in-claude-or-chatgpt.md` | New post. Three ways to track competitors from an assistant and five questions before connecting a tool. About 730 words. Not published | draft |
 
 After a post goes live: request indexing in Search Console for its URL. The sitemap and llms.txt update on their own.
