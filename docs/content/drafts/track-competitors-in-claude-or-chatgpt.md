@@ -3,8 +3,8 @@ action: new-post
 slug: track-competitors-in-claude-or-chatgpt
 title: "How to Track Competitors Inside Claude or ChatGPT"
 description: "Three ways to watch competitors from your AI assistant, and five questions to ask before you connect a tool: memory, deals, cost per question and more."
-publish_date: 2026-12-10
-status: draft
+publish_date: 2026-12-12
+status: published
 ---
 
 A growing list of competitive intelligence tools now say you can use them from Claude or ChatGPT. When we re-read the sites of 17 tools on December 6, 2026, 9 of them described an MCP server or an assistant connection. That's useful, but it makes the choice harder, because "works in Claude" tells you almost nothing about how well.
