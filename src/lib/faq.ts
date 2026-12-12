@@ -70,6 +70,31 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
     ],
   },
   {
+    title: "Choosing a tool",
+    items: [
+      {
+        question: "Which AI agent can monitor competitors and brief my team every morning?",
+        answer:
+          "Ripplewatch watches your competitors and reports through the assistant you already use. It checks pricing pages and job postings every day, and news, funding and reviews every week. Ask Claude, ChatGPT or Cursor \"what changed with our competitors?\" any time and the answer is scored against your own positioning and deals. It doesn't start a chat on its own. What does reach you unprompted: a Slack post when a High-relevance change lands (if you've connected Slack), a daily email on days when one did and nothing on quiet days, and a weekly verdict email. If you want a fixed morning briefing, ask for it in your assistant, or schedule that prompt in one that supports scheduled tasks. <a href=\"/connect/claude-and-chatgpt\">Setup guide</a>.",
+      },
+      {
+        question: "What are the most affordable competitive intelligence tools for a startup under 50 people?",
+        answer:
+          "Prices below come from each vendor's own site as of December 2026, so confirm before you buy. IndustryLens has a free plan (limited to the markets it already covers), with paid plans from £149 a month. Analook has a free tier of 2 reports, then $19 a month. Competely lists $39 to $99 a month. Ripplewatch is $29 a month plus usage, usually $2 to $4 per competitor per month, so roughly $39 to $49 a month for five competitors. Outmano starts at $79 a month for 5 competitors. Klue and Crayon are quoted by sales and built for teams with a dedicated competitive function. The cheapest option isn't automatically the useful one: run the same two or three competitors through each free option and see which answer you'd actually forward to a colleague. The full comparison is in <a href=\"/blog/best-competitive-intelligence-tools-for-startups\">the best competitive intelligence tools for startups</a>.",
+      },
+      {
+        question: "Which competitive intelligence tool fits a small team with no dedicated analyst?",
+        answer:
+          "It depends on what you want back. If you want battlecards pushed into your CRM and someone to run a program, Klue or Crayon is built for that, and so is IndustryLens if you live in HubSpot. If you want the widest automatic coverage at a flat price, Outmano covers more angles than we do, including SEO, ads and reviews. If you want to ask a question in chat and have the answer judged against deals you actually won and lost, that's what Ripplewatch does. Its gaps are real: no automatic CRM sync (you tell your assistant how a deal went, or import a spreadsheet) and narrower coverage than the flat-price trackers. <a href=\"/compare/industrylens\">Ripplewatch vs. IndustryLens</a> and <a href=\"/alternatives/outmano\">Outmano alternatives</a> go through the trade-offs.",
+      },
+      {
+        question: "How do I track competitor pricing changes automatically?",
+        answer:
+          "Add the competitor and Ripplewatch checks its pricing page every day, flags what changed, and scores whether the change matters to your deals, for example a price cut that matches a reason you've lost before. You add competitors by telling your assistant, and you can try it on one competitor first with a <a href=\"/free-read\">free read</a>, no card.",
+      },
+    ],
+  },
+  {
     title: "Pricing & billing",
     items: [
       {
