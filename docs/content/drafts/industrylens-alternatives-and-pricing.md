@@ -4,7 +4,7 @@ slug: industrylens-alternatives-and-pricing
 title: "IndustryLens Pricing and Alternatives, December 2026"
 description: "What IndustryLens costs on its own pricing page, what each plan includes, and when another tool fits better. Checked December 10, 2026."
 publish_date: 2026-12-10
-status: draft
+status: published
 ---
 
 If you searched for IndustryLens, you probably want two things: what it costs, and whether something else would suit you better. Here's both, read from its own site.

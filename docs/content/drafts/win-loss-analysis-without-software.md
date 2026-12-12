@@ -3,8 +3,8 @@ action: new-post
 slug: win-loss-analysis-without-software
 title: "Win/Loss Analysis Without Software: One Sheet, One Hour a Month"
 description: "A simple win/loss process you can run with a spreadsheet and your CRM: what to record, how to read it, and when a tool starts to earn its price."
-publish_date: 2026-12-10
-status: draft
+publish_date: 2026-12-08
+status: published
 ---
 
 Most small teams skip win/loss analysis because they assume it needs a tool, a program or a research budget. It doesn't. You can learn a lot from a spreadsheet and an hour a month, and you'll know what you actually need before you buy anything.
