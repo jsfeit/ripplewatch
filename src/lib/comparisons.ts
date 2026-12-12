@@ -281,18 +281,18 @@ export const COMPARISONS: ComparisonEntry[] = [
     name: "IndustryLens",
     domain: "industry-lens.com",
     tagline:
-      "Monitors a broad set of sources (pricing pages, changelogs, ads, reviews, social, hiring, news) for B2B SaaS competitors, delivering a weekly sourced intelligence briefing, with an MCP server for AI-tool workflows.",
+      "Tracks competitors' pricing, product, news and social (reviews on Pro, hiring and ads on Enterprise) for B2B software teams, with a weekly briefing, battlecards, a HubSpot app and an MCP server of about 40 tools. It has a free plan; paid plans list at £149, £299 and from £999 a month.",
     whatTheyDoWell:
-      "Linking every claim back to its source is a real trust-building choice, and the MCP server integration for querying live inside Claude or Cursor is a specific, checkable, relatively novel feature among tools like this.",
-    theirMechanism: "broad, sourced monitoring delivered as a weekly briefing",
+      "A published price ladder that starts at free, battlecards for companies it already covers, a HubSpot app that shows win/loss by competitor, and a large MCP server that works in Claude, ChatGPT, Cursor and more are all real, checkable strengths. It is a broader product than a weekly digest.",
+    theirMechanism: "broad monitoring delivered as a weekly briefing, battlecards, a CRM card and an MCP server",
     differentiator:
-      "A sourced weekly briefing is trustworthy, but the prioritization inside it is breadth-first and generic: every account reading the same briefing sees the same emphasis. Ripplewatch scores each finding against your own positioning and win/loss history, so the same event can rank differently for two different companies.",
-    bestFor: "Teams who want every claim in a briefing linked back to its source",
-    howPrioritized: "Breadth-first briefing, same emphasis for every account",
+      "IndustryLens covers more sources and offers more tools than we do, and its HubSpot app reports win/loss by competitor. Ripplewatch's approach is narrower: you tell your assistant how deals went, and each competitor move is scored against that history, so the same event can rank differently for two companies. We have not tested IndustryLens, and its pages do not say whether findings are weighted by your own deals.",
+    bestFor: "Teams that want wide source coverage, a free tier, HubSpot integration and a large MCP toolset",
+    howPrioritized: "Weekly briefing and battlecards; win/loss by competitor in HubSpot",
     switchGain:
-      "Instead of a weekly briefing where every account sees the same breadth-first emphasis, findings are scored against your own positioning and win/loss history, so the same event can rank differently for two different companies.",
+      "A lower platform fee ($29 a month plus usage you prepay, from $50) than IndustryLens's paid plans, a free competitor read and $10 of trial credit with no card, and scoring of each finding against your own deal history. The trade-off is narrower coverage and no automatic CRM sync.",
     switchConsider:
-      "IndustryLens's sourced weekly briefing and MCP server integration are genuinely useful if a once-a-week, fully-cited format is what your team actually wants to read.",
+      "IndustryLens is a strong fit if you use HubSpot, want a free plan to start, or want reviews, compare views and a wide MCP toolset. Its prices were read from its own pricing page on December 10, 2026; confirm before you decide.",
   },
   {
     slug: "rivalwatch",
