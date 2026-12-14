@@ -53,3 +53,6 @@ supabase/.temp/
 /chatgpt-plugin/dist/
 /chatgpt-plugin/.reviewer-credentials.local
 /docs/directory-listings/.reviewer-credentials.local
+
+# Prospect lists (emails): keep local, never commit
+docs/outreach/*.csv
