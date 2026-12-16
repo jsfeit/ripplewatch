@@ -49,6 +49,15 @@ Your angles, pick the one that fits the page:
 | [The 7 Best Competitive Intelligence Tools for SaaS Founders](https://blog.kompense.com/competitive-intelligence-tools/) | Kompense (lists itself first) | Low | Skip | skip |
 | [11 Competitor Monitoring Tools to Trial in 2026](https://www.alpha-sense.com/blog/product/competitor-monitoring-tools/) | AlphaSense (competitor) | Low | Skip | skip |
 | [Competitive Intelligence Tools: Enhance Market Strategy Analysis](https://www.cision.com/resources/insights/competitive-intelligence-tools/) | Cision (Marcelo Javelly) | Low | Price and fit. Kompyte is its only competitor-tracking example; the page mainly sells CisionOne | todo |
+| [23 Best Competitor Monitoring Tools in 2026 (By Category)](https://octolens.com/blog/best-competitor-monitoring-tools) | Octolens (social-listening vendor, lists itself first) | Medium | Price and fit. Its "All-in-one for small teams" section only has Competitors.app and Owler. Scraped, no Ripplewatch mention | todo |
+| [Top Competitive Intelligence Tools and Platforms](https://builtin.com/articles/competitive-intelligence-tools) | Built In (Jeff Rumage, reviewed by Ellen Glover) | Medium | MCP guide. Editorial list of big names; its how-to-choose section names Claude and ChatGPT integration as a criterion. Scraped, no mention | todo |
+| [Best Competitive Intelligence Tools in 2026, by Use Case](https://delve.news/post/best-competitive-intelligence-tools-2026/) | Delve (comms vendor) | Low | Price and fit. Its small-team FAQ answer is Klue, Crayon, Kompyte and Clozd. Not scraped | todo |
+| [10 Best Competitive Intelligence Software Platforms for 2026](https://pipeline.zoominfo.com/sales/competitive-intelligence-software) | ZoomInfo | Low | Price and fit. Large publisher that lists itself first | todo |
+| [10 Best Competitive Intelligence Software and Tools for B2B Teams](https://oppora.ai/blog/competitive-intelligence-software/) | Oppora | Low | Price and fit. Not scraped | todo |
+| [10 Competitor Monitoring Tools to Win More Deals in 2026](https://www.roverlead.com/blog/competitor-monitoring-tools) | Roverlead | Low | Price and fit. Not scraped | todo |
+| [Best Competitive Intelligence Tools for Small Business 2026](https://myintelbrief.com/blog/best-competitive-intelligence-software-small-business) | MyIntelBrief (competitor) | Low | Skip | skip |
+| Growigami (URL not captured; ChatGPT cited it for Competely in the 2026-11-19 probe) | Growigami | Low | Price and fit. Find the page first | todo |
+| [Competitors App](https://competitors.app/) | Competitors App (direct competitor, $19 to $29/mo). ChatGPT's "lightweight all-in-one" pick in the 2026-11-19 probe | Low | Skip. Watch it | skip |
 
 ## 2. "Crayon / Klue alternatives" pages
 
@@ -73,6 +82,13 @@ Your angles, pick the one that fits the page:
 | [Top 5 Klue Competitors & Alternatives](https://salesmotion.io/klue-alternatives) | Salesmotion (adjacent vendor, $85/mo, MCP) | Low | Skip | skip |
 | [Kompyte Alternative: LinkedIn Competitor Tracking](https://www.getcam.io/alternatives/kompyte-alternative/) | CAM (competitor) | Low | Skip | skip |
 | [Kompyte Alternative: Competitive Intelligence](https://myintelbrief.com/blog/kompyte-alternative) | MyIntelBrief (competitor, local businesses) | Low | Skip | skip |
+| [Kompyte Alternatives: Which CI Tool Fits Your Team](https://letterdrop.com/blog/kompyte-alternatives) | Letterdrop (adjacent vendor) | Low | Price and fit. Not scraped | todo |
+| [Klue Alternatives and Competitors](https://www.rfp.wiki/market-competitive-intelligence-platforms/klue/alternatives-and-competitors) | RFP.wiki | Low | Price and fit. Shortlist site, check how vendors get added | todo |
+| [Crayon Alternatives and Competitors in 2026](https://keystoneiq.ai/blog/crayon-alternatives-2026) | KeystoneIQ (excerpt pitches "self-serve", likely a competitor) | Low | Skip unless it turns out not to be one | skip |
+| [Kompyte Alternatives: Two Owners, No Public Roadmap](https://calven.ai/resources/comparisons/kompyte-alternatives) | Calven (direct competitor, from $99/mo) | Low | Skip. Watch it; it scores "ChatGPT or Claude (DIY)" as an option | skip |
+| [7 Best Crayon Alternatives in 2026](https://battlecard.northr.ai/blog/crayon-alternatives-2026) | Battlecard by Northr (competitor) | Low | Skip | skip |
+| [Crayon Alternative: Kompense vs Crayon](https://app.kompense.com/vs/crayon) | Kompense (competitor, from $79/mo) | Low | Skip | skip |
+| [Top Crayon & Klue Alternatives for Startups](https://guide.hiresteve.ai/guides/top-crayon-klue-alternatives-for-startups) | Steve (competitor) | Low | Skip | skip |
 
 ## 3. How-to guides on tracking competitor pricing
 
@@ -97,6 +113,12 @@ Your angles, pick the one that fits the page:
 | [How to Track Competitor Pricing Changes Without Checking 30 Pages a Week](https://keystoneiq.ai/blog/how-to-track-competitor-pricing-changes-without-checking-30-pages-a-week) | KeystoneIQ (check whether it's a competitor) | Low | Pricing study. Not scraped | todo |
 | [Pricing Intelligence: How to Track Competitor Price Changes](https://blog.kompense.com/pricing-intelligence-track-competitor-price-changes/) | Kompense | Low | Pricing study. Same owner as the existing Kompense row | todo |
 | [How to Find and Track Competitor Pricing](https://ciradar.com/blog/insights/how-to-find-and-track-competitor-pricing/) | CI Radar (competitor) | Low | Skip | skip |
+| [SaaS Website Statistics 2026: Homepage, Pricing and Trials](https://www.octoagency.io/blog/saas-website-statistics/) | Octo Agency (Veljko Nikolic) | High | Pricing study. Their own count is 25 well-known brands (24 publish a price); yours is the early-stage side. Answers "do SaaS companies publish prices" directly. Scraped, no mention | todo |
+| [SaaS Pricing Statistics 2026](https://saasgoodies.com/saas-pricing-statistics/) | SaaSGoodies (Lasha Kvaratskhelia) | Medium | Pricing study. Cites 45% publish prices, 55% don't, with no early-stage figure. Scraped, no mention | todo |
+| [Should I Display Our SaaS Pricing on the Homepage?](https://www.getmonetizely.com/blogs/should-i-display-our-saas-pricing-on-the-homepage) | Monetizely | Low | Pricing study. Dated May 2025, page metadata says noindex. Scraped, no mention | todo |
+| [Most Companies Still Track Competitors the Old Way](https://www.inc.com/larry-alton/most-companies-still-track-competitors-the-old-way-thats-becoming-a-serious-liability/91380995) | Inc. (Larry Alton) | Low | Pricing study or price and fit. Columnist piece, not scraped | todo |
+| [How to Track Competitor Pricing Changes](https://rivalflag.com/blog/how-to-track-competitor-pricing-changes) | RivalFlag (likely competitor by name, not scraped) | Low | Skip | skip |
+| [Changeflow](https://changeflow.com/) | Changeflow (page monitor, $99/mo). ChatGPT named it in 2 answers in the 2026-11-19 probe | Low | Skip. Watch it | skip |
 
 ## 4. MCP and Claude pages
 
@@ -125,6 +147,10 @@ Your angles, pick the one that fits the page:
 | [Contend](https://contend.so/) | Contend (direct competitor, MCP). Named by ChatGPT in the probe | Low | Skip. Watch it | skip |
 | [Linkeddit MCP Connector](https://linkeddit.com/mcp) | Linkeddit (direct competitor, MCP) | Low | Skip. Watch it | skip |
 | [Crayon Launches First Competitive Intelligence MCP Server](https://www.crayon.co/blog/crayon-launches-first-competitive-intelligence-mcp-server) | Crayon (direct competitor, MCP). ChatGPT cited Crayon in two probe answers | Low | Skip. Watch it | skip |
+| [How to use Claude Cowork as a Competitive Intelligence System](https://departmentofproduct.substack.com/p/how-to-use-claude-cowork-as-a-competitive) | Department of Product (Rich Holmes) | Medium | MCP guide. Feb 2026, mostly paywalled; the free part has Cowork visit competitor pricing pages each run, so there's no history between runs | todo |
+| [Best MCP Connectors for Founders & Operators (2026)](https://tendem.ai/blog/best-mcp-connectors-for-founders-and-operators) | Tendem (Toloka) | Medium | MCP guide. Lists 10 connectors for business users with no competitor-tracking slot; ends with its own product. Scraped, no mention | todo |
+| [PeerPanda MCP](https://getpeerpanda.com/) | PeerPanda (direct competitor, MCP). ChatGPT's second MCP pick in the 2026-11-19 probe | Low | Skip. Watch it | skip |
+| [RivalSweeper MCP](https://www.rivalsweeper.com/landing/mcp-competitive-intelligence) | RivalSweeper (eCommerce CI with MCP) | Low | Skip. Different buyer | skip |
 
 ## 5. Directories (submit yourself; copy is in `directory-listings.md`)
 
@@ -141,6 +167,11 @@ Your angles, pick the one that fits the page:
 | [Competitive Intelligence Claude Code Skill](https://mcpmarket.com/tools/skills/competitive-intelligence-1) | mcpmarket | Medium | Same directory as the existing mcpmarket row | todo |
 | [Competitive and Market Intelligence Platforms](https://www.gartner.com/reviews/market/competitive-and-market-intelligence-platforms) | Gartner Peer Insights | Low | Same vendor profile as the existing Gartner row | todo |
 | APIs.io MCP (URL not captured; ChatGPT cited it for Crayon's MCP endpoint) | APIs.io | Medium | Find the page, then submit the MCP server | todo |
+| [Ripplewatch launch listing](https://www.nicheloom.com/launches/14931/) | Nicheloom | High | Already lists Ripplewatch; ranks for the query "Ripplewatch" | listed |
+| [Remote MCP Servers: Connectors for Claude, ChatGPT](https://glama.ai/mcp/connectors) | Glama | High | Submit the MCP server. Ranks for "competitor tracking ChatGPT MCP connector" | todo |
+| [Competitive Digital Intelligence MCP Server](https://mcp.so/servers/competitive-digital-intelligence-mcp) | mcp.so | Medium | Submit the MCP server | todo |
+| [Compete Competitive Intelligence MCP Server](https://www.claudemcp.org/mcp/registry/io-github-niyonzimabryan-compete-769d67cc9b54.html) | claudemcp.org (mirrors the official MCP registry) | Medium | Publish to the official MCP registry and this picks it up | todo |
+| [Top 10 Klue Alternatives & Competitors](https://www.g2.com/products/klue/competitors/alternatives) | G2 | Medium | Create a G2 profile so you can show up on alternatives pages | todo |
 
 ## 6. Reddit and communities (answer the question, disclose you built it, no link-drop)
 
@@ -159,6 +190,9 @@ Your angles, pick the one that fits the page:
 | [Working on a AI Win-Loss analysis tool](https://www.reddit.com/r/SalesOperations/comments/1p557jr/working_on_a_ai_winloss_analysis_tool_will_this/) | r/SalesOperations | Low | Win/loss logging in chat. Thread not read | todo |
 | [I made a tool to monitor your competitor](https://www.reddit.com/r/SaaS/comments/1w2lra8/i_made_a_tool_to_monitor_your_competitortry_this/) | r/SaaS (founder promo) | Low | Skip | skip |
 | [Built a €29/mo competitive intelligence tool for startups](https://www.reddit.com/r/SaaS/comments/1tdfbqi/built_a_29mo_competitive_intelligence_tool_for/) | r/SaaS (competitor's own post, same headline price) | Low | Skip. Worth reading | skip |
+| [(B2B SaaS) How do you monitor competition](https://www.reddit.com/r/ProductMarketing/comments/1ogj00h/b2b_saas_how_do_you_monitor_competition/) | r/ProductMarketing | High | Price and fit. Not readable by the scraper, so read it first | todo |
+| [I analyzed 500+ SaaS pricing pages](https://www.reddit.com/r/SaaS/comments/1mecli3/i_analyzed_500_saas_pricing_pages_heres_why_most/) | r/SaaS | Medium | Pricing study, as data. Thread not read | todo |
+| [Best free MCP servers you use with ChatGPT / Claude](https://www.reddit.com/r/mcp/comments/1sw27db/what_are_the_best_free_mcp_servers_youre_actually/) | r/mcp | Low | MCP guide. You aren't free, so only if the thread allows paid picks. Not read | todo |
 
 ## 7. Win/loss pages
 
@@ -182,6 +216,7 @@ Your angles, pick the one that fits the page:
 | [How AI Streamlines Win-Loss Analysis for GTM Leaders](https://www.highspot.com/blog/win-loss-analysis/) | Highspot (Laura Valerio) | Low | Win/loss logging in chat. Enterprise revenue platform, unlikely to list you | todo |
 | [AI-Powered Win-Loss Analysis Software](https://www.avoma.com/revenue-intelligence/win-loss-analysis-software) | Avoma. ChatGPT's small-team pick in the 2026-11-04 probe | Low | Vendor product page, so there's nothing to get listed on. Worth knowing as the answer you're up against | todo |
 | [Clozd](https://www.clozd.com/) | Clozd. ChatGPT cited it in the 2026-11-04 probe | Low | Vendor home page for buyer-interview research. Different method, so nothing to pitch yet | todo |
+| [Best AI Win/Loss Analysis Software in 2026](https://www.deeto.com/blog-post/best-ai-win-loss-analysis-software) | Deeto | Low | Win/loss logging in chat. Vendor list, not scraped | todo |
 
 ## Suggested order
 1. Directories (section 5). Free, fast, and AI assistants and search both read them.

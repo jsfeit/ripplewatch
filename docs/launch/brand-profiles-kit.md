@@ -14,6 +14,17 @@ Everything here is copy to paste. Nothing has been submitted anywhere. Creating 
 - X handle you want (check `@ripplewatch` is free) and a support email to show publicly.
 - One or two real screenshots (the Momentum card in Claude works well). I can export one from the site if you prefer.
 
+## Confirmed by Jeremy (2026-12-07)
+
+- Founded: May 2026
+- HQ: San Francisco, CA
+- Legal name: Ripplewatch (list it as is)
+- Employees: fewer than 10 (use "1 to 10")
+- Funding: bootstrapped
+- X handle: ripplewatchai (@ripplewatchai)
+- Screenshots: use the ones already in hand (Claude exports from the site if needed)
+- Public support email: hello@ripplewatch.ai (confirmed by Jeremy 2026-12-13)
+
 ## Shared facts (all verified on the site)
 
 - Name: Ripplewatch. URL: https://www.ripplewatch.ai
