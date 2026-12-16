@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { SEAT_LIMIT, seatLimitLabel } from "@/lib/tier-limits";
 import { sendInviteEmail } from "@/lib/resend";
+import { isDisposableEmail, DISPOSABLE_EMAIL_MESSAGE } from "@/lib/disposable-email";
 import { recordAudit } from "@/lib/audit";
 
 // Members + pending invites for the caller's own account, so Settings can
@@ -83,6 +84,7 @@ export async function POST(request: Request) {
   if (!email || !email.includes("@")) {
     return NextResponse.json({ error: "A valid email is required." }, { status: 400 });
   }
+  if (isDisposableEmail(email)) return NextResponse.json({ error: DISPOSABLE_EMAIL_MESSAGE }, { status: 400 });
 
   const admin = createAdminClient();
   const [{ count: memberCount }, { count: pendingCount }] = await Promise.all([

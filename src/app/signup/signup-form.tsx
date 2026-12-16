@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase/client";
+import { checkSignupEmail } from "@/lib/check-signup-email";
 import { TIERS } from "@/lib/tiers";
 
 export function SignupForm() {
@@ -37,6 +38,13 @@ export function SignupForm() {
     e.preventDefault();
     setLoading(true);
     setError("");
+
+    const emailProblem = await checkSignupEmail(email);
+    if (emailProblem) {
+      setError(emailProblem);
+      setLoading(false);
+      return;
+    }
 
     const supabase = createClient();
     const { data, error } = await supabase.auth.signUp({

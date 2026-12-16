@@ -7,6 +7,7 @@ import { generateFreeRead, type FreeRead } from "@/lib/anthropic";
 import { countUnattributedLlmCalls } from "@/lib/usage";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { notifyLead } from "@/lib/lead-alerts";
+import { isDisposableEmail } from "@/lib/disposable-email";
 import { sendCampaignEmail } from "@/lib/resend";
 
 // The deeper free read: up to three competitors, read against what the visitor sells, ranked
@@ -26,12 +27,6 @@ const SNAPSHOT_DAILY_LLM_CAP = 300;
 const SNAPSHOT_DAILY_RESEARCH_CAP = 100;
 const SNAPSHOT_DAILY_ACTIVITY_CAP = 250;
 const MAX_COMPETITORS = 3;
-
-// Throwaway inboxes. Free mail like gmail is allowed: plenty of one-person companies use it.
-const DISPOSABLE = new Set([
-  "mailinator.com", "guerrillamail.com", "10minutemail.com", "tempmail.com", "temp-mail.org", "yopmail.com",
-  "trashmail.com", "sharklasers.com", "getnada.com", "throwawaymail.com", "dispostable.com", "maildrop.cc",
-]);
 
 function escapeHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -139,7 +134,7 @@ export async function POST(request: Request) {
   const utmMedium = str(body?.utm_medium, 100);
   const utmCampaign = str(body?.utm_campaign, 100);
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || DISPOSABLE.has(email.split("@")[1])) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || isDisposableEmail(email)) {
     return NextResponse.json({ error: "Enter the email you'd like the read sent to." }, { status: 400 });
   }
   if (positioning.length < 3) {

@@ -10,6 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 import { trackEvent } from "@/lib/analytics";
 import { readStoredUtm } from "@/components/utm-capture";
 import { GoogleButton, OrDivider } from "@/components/auth/google-button";
+import { checkSignupEmail } from "@/lib/check-signup-email";
 import { CONNECT_BASE_FEE_USD, CONNECT_DEFAULT_RELOAD_USD, CONNECT_TRIAL_CREDIT_USD } from "@/lib/connect-pricing";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -182,6 +183,12 @@ export function ConnectPurchase({
     setError("");
 
     if (!initiallySignedIn) {
+      const emailProblem = await checkSignupEmail(email.trim());
+      if (emailProblem) {
+        setError(emailProblem);
+        setStatus("idle");
+        return;
+      }
       // Saved before signUp so it survives the reload an email-confirmation
       // link causes.
       sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ companyName: companyName.trim() } satisfies Draft));
