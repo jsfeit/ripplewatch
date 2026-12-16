@@ -1165,7 +1165,7 @@ export function registerRipplewatchTools(server: McpServer) {
           .array(
             z.object({
               competitor_name: z.string().min(1).describe("The tracked competitor that was mentioned."),
-              quote: z.string().min(1).max(500).describe("A short verbatim snippet from the call where they came up, or a one-sentence summary if the call tool only returns summaries."),
+              quote: z.string().min(1).max(500).describe("A short verbatim snippet from the call where they came up, or a one-sentence summary when only a summary exists."),
               occurred_on: z.string().optional().describe("Date of the call, YYYY-MM-DD, if known."),
             })
           )
