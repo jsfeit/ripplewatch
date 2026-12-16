@@ -23,6 +23,7 @@ import { fetchGithubCommitVelocity } from "@/lib/github-data";
 import { fetchBuzzMentions, countHNMentions } from "@/lib/reddit-hn-data";
 import { captureScreenshot } from "@/lib/screenshot";
 import { MANUAL_NOTE_PREFIX } from "@/lib/manual-data";
+import { dropOwnContent } from "@/lib/news-own-content";
 
 type Competitor = Database["public"]["Tables"]["competitors"]["Row"];
 type Signal = Database["public"]["Tables"]["signals"]["Row"];
@@ -1590,11 +1591,14 @@ async function dedupeByCanonicalEvent<T extends { title: string; description?: s
 // (a company called "Square" vs. "Union Square Ventures"). One batched LLM
 // call per competitor per check, so cost stays bounded regardless of how
 // many headlines came back.
-async function filterHeadlinesForCompetitor<T extends { title: string; description?: string | null }>(
+async function filterHeadlinesForCompetitor<T extends { title: string; description?: string | null; source?: string | null }>(
   supabase: AdminClient,
   competitor: Competitor,
-  headlines: T[]
+  allHeadlines: T[]
 ): Promise<(T & { classifiedType: "news" | "funding"; classifiedSentiment: SignalSentiment })[]> {
+  // The competitor's own blog and research posts add clutter, not signal (see news-own-content.ts). Dropped before the
+  // model call so they aren't classified or scored either.
+  const headlines = dropOwnContent(allHeadlines, competitor.name, competitor.domain);
   if (headlines.length === 0) return [];
   const classified = await filterRelevantHeadlines(
     competitor.name,
