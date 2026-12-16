@@ -2,6 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/types";
 import { CONNECT_TRIAL_CREDIT_USD, usdToMicros } from "@/lib/connect-pricing";
+import { isDisposableEmail } from "@/lib/disposable-email";
 import { applyToWallet } from "@/lib/wallet-ledger";
 
 type Admin = SupabaseClient<Database>;
@@ -30,18 +31,14 @@ export function trialEmailKey(email: string): string | null {
   return `${local}@${domain}`;
 }
 
-// Addresses that cost nothing to make in bulk. Not a complete list, just the common throwaway services.
-const THROWAWAY_DOMAINS = new Set([
-  "mailinator.com", "guerrillamail.com", "guerrillamail.net", "10minutemail.com", "tempmail.com", "temp-mail.org",
-  "yopmail.com", "trashmail.com", "sharklasers.com", "getnada.com", "dispostable.com", "maildrop.cc", "throwawaymail.com",
-  "fakeinbox.com", "mailnesia.com", "mintemail.com", "spamgourmet.com", "tempr.email", "moakt.com", "emailondeck.com",
-]);
 // Reserved example domains, which never belong to a real person.
 const RESERVED_DOMAIN = /(^|\.)example\.(com|org|net)$|\.(test|invalid|localhost|example)$/i;
 
+// Addresses that cost nothing to make in bulk: the shared disposable-domain list (also used at signup, so the two can't
+// drift apart; a 20-domain copy here once let a throwaway address claim a trial) plus reserved example domains.
 export function isThrowawayEmail(email: string): boolean {
   const domain = email.trim().toLowerCase().split("@")[1] ?? "";
-  return THROWAWAY_DOMAINS.has(domain) || RESERVED_DOMAIN.test(domain);
+  return isDisposableEmail(email) || RESERVED_DOMAIN.test(domain);
 }
 
 export type TrialAccount = {
