@@ -2,6 +2,7 @@ import { NextResponse, after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { notifyLead } from "@/lib/lead-alerts";
+import { isDisposableEmail, DISPOSABLE_EMAIL_MESSAGE } from "@/lib/disposable-email";
 
 // Creates the account for someone buying Ripplewatch Connect. Unlike the
 // dashboard onboarding this asks for nothing but a company name: competitors
@@ -20,6 +21,8 @@ export async function POST(request: Request) {
 
   const { data: existing } = await supabase.from("profiles").select("account_id").eq("id", user.id).single();
   if (existing?.account_id) return NextResponse.json({ ok: true, accountId: existing.account_id });
+
+  if (isDisposableEmail(user.email)) return NextResponse.json({ error: DISPOSABLE_EMAIL_MESSAGE }, { status: 400 });
 
   const body = await request.json().catch(() => null);
   const companyName = typeof body?.companyName === "string" ? body.companyName.trim().slice(0, 120) : "";

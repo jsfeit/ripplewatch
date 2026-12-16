@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { isDisposableEmail, DISPOSABLE_EMAIL_MESSAGE } from "@/lib/disposable-email";
 import { notifyLead } from "@/lib/lead-alerts";
 
 // Shared lead-capture endpoint — not tied to any one funnel. Currently fed
@@ -37,6 +38,7 @@ export async function POST(request: Request) {
   if (!isValid) {
     return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
   }
+  if (isDisposableEmail(email)) return NextResponse.json({ error: DISPOSABLE_EMAIL_MESSAGE }, { status: 400 });
 
   const supabase = createAdminClient();
   const { error } = await supabase.from("leads").insert({

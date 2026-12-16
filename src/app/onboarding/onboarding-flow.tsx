@@ -36,6 +36,7 @@ import { createClient } from "@/lib/supabase/client";
 import { TIERS } from "@/lib/tiers";
 import { COMPETITOR_LIMIT } from "@/lib/tier-limits";
 import { UTM_STORAGE_KEY } from "@/components/utm-capture";
+import { checkSignupEmail } from "@/lib/check-signup-email";
 import { REFERRAL_STORAGE_KEY } from "@/components/referral-capture";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -438,6 +439,12 @@ export function OnboardingFlow({
       churnReasons,
       tier: finalPlan,
     };
+    const emailProblem = await checkSignupEmail(email.trim());
+    if (emailProblem) {
+      setSubmitError(emailProblem);
+      setSubmitting(false);
+      return;
+    }
     sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
 
     const supabase = createClient();

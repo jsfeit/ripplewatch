@@ -5,6 +5,7 @@ import { sendWelcomeEmail } from "@/lib/resend";
 import { discoverCompetitorUrls } from "@/lib/scraping";
 import { suggestCompetitorCategories, researchCompanyContext } from "@/lib/anthropic";
 import { enqueueCrawlForAccount } from "@/lib/crawl";
+import { isDisposableEmail, DISPOSABLE_EMAIL_MESSAGE } from "@/lib/disposable-email";
 import { COMPETITOR_LIMIT } from "@/lib/tier-limits";
 
 type CompetitorInput = { name: string; domain: string };
@@ -35,6 +36,8 @@ export async function POST(request: Request) {
   if (existingProfile?.account_id) {
     return NextResponse.json({ ok: true, accountId: existingProfile.account_id });
   }
+
+  if (isDisposableEmail(user.email)) return NextResponse.json({ error: DISPOSABLE_EMAIL_MESSAGE }, { status: 400 });
 
   const body = await request.json().catch(() => null);
   if (!body) {
