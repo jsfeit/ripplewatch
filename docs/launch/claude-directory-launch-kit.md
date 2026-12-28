@@ -51,7 +51,7 @@ Check each community's self-promotion rules first. r/ClaudeAI limits promotion t
 > things like "which competitor is heating up?" or "what changed this week?" It watches pricing pages and job boards daily,
 > press and reviews weekly, and scores each competitor against your own won and lost deals.
 >
-> It's $29 a month plus usage you prepay for (watching three competitors has run us roughly 35 to 55 cents a day), and there's a
+> It's $29 a month plus usage you prepay for (on our own accounts, watching three competitors has run roughly 35 to 55 cents a day; re-check before posting), and there's a
 > free trial credit with no card. Getting it into the directory took one rejection: our tool descriptions told the model what to
 > call first, and the reviewers flagged that. If you're building a connector, I wrote up what we changed.
 >
@@ -63,7 +63,7 @@ Check each community's self-promotion rules first. r/ClaudeAI limits promotion t
 >
 > It remembers your won and lost deals, watches competitors' pricing, hiring and news, and gives each one a Momentum score
 > (Heating up, Steady, Cooling, Gone quiet) judged against your own history. There's a free read on the site that runs it on
-> your company without signing up, and a trial credit if you connect it. It's an MCP server (OAuth, dynamic client
+> your company (just an email, no account), and a trial credit if you connect it. It's an MCP server (OAuth, dynamic client
 > registration). The part I'd most like feedback on is how it behaves with a brand new account that has no history yet.
 
 ## 4. Email to Anthropic (send to directory@anthropic.com)
