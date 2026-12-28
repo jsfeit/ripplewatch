@@ -54,7 +54,7 @@ export function OnboardingEntry({
         <h1 className="text-2xl font-semibold tracking-tight">Get {CONNECT_NAME}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {fromAssistant
-            ? "Create your account and pay, then go back to your assistant and press Connect again. It takes about two minutes."
+            ? "Start with $10 of free credit, no card. Create your account, then go back to your assistant and press Connect again. It takes about two minutes."
             : "Use Ripplewatch inside Claude, ChatGPT or Cursor. Start with $10 of free credit, no card. After that it's a flat monthly platform fee plus usage you prepay for, so you only pay for what you use."}
         </p>
       </div>
