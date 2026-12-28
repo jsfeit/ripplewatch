@@ -6,7 +6,7 @@ import { ArrowLeft, CheckCircle2, Circle, Copy, Check, Loader2, ArrowRight, Exte
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { CHATGPT_PLUGIN_URL, CONNECT_MCP_URL, CURSOR_INSTALL_URL } from "@/lib/connect";
+import { CHATGPT_PLUGIN_URL, CLAUDE_DIRECTORY_URL, CONNECT_MCP_URL, CURSOR_INSTALL_URL } from "@/lib/connect";
 import { timeAgo } from "@/lib/date";
 import { ONBOARDING_VALUE } from "@/lib/onboarding-value";
 import { FirstPromptPicker } from "@/components/app/first-questions";
@@ -178,6 +178,13 @@ export function McpConnectStep({
           </TabsList>
 
           <TabsContent value="claude" className="mt-4">
+            <OpenLink href={CLAUDE_DIRECTORY_URL} label="Open Ripplewatch in Claude" />
+            <p className="mb-4 text-sm text-muted-foreground">
+              Add Ripplewatch from the page that opens, then sign in to Ripplewatch and approve when it asks.
+            </p>
+            <details className="rounded-md border border-border px-3 py-2 text-sm">
+              <summary className="cursor-pointer font-medium">Add it by hand instead</summary>
+              <div className="mt-3">
             <OpenLink href="https://claude.ai/settings/connectors" label="Open Claude connector settings" />
             <Steps
               url={CONNECT_MCP_URL}
@@ -190,6 +197,8 @@ export function McpConnectStep({
               ]}
               note="Already added this once and it's not prompting you to sign in? Remove the existing connector first, then add it fresh. Editing an existing one can reuse a stale login."
             />
+              </div>
+            </details>
             <details className="mt-4 rounded-md border border-border p-3 text-sm">
               <summary className="cursor-pointer font-medium">Can&apos;t add a custom connector? Ask your admin</summary>
               <div className="mt-3 space-y-2">

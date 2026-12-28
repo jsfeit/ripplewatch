@@ -11,7 +11,7 @@ import { IntegrationConnector } from "@/components/app/integration-connector";
 import { SlackDigestSchedule } from "@/components/app/slack-digest-schedule";
 import { ConnectNotifications } from "@/components/app/connect-notifications";
 import { CONNECT_BASE_FEE_USD, CONNECT_DEFAULT_RELOAD_USD } from "@/lib/connect-pricing";
-import { CONNECT_MCP_URL, CONNECT_NAME, CURSOR_INSTALL_URL, CHATGPT_PLUGIN_URL } from "@/lib/connect";
+import { CONNECT_MCP_URL, CONNECT_NAME, CURSOR_INSTALL_URL, CHATGPT_PLUGIN_URL, CLAUDE_DIRECTORY_URL } from "@/lib/connect";
 import { timeAgo } from "@/lib/date";
 import { cn } from "@/lib/utils";
 import { setupProgress } from "@/lib/connect-setup";
@@ -217,9 +217,9 @@ export function ConnectPanel({
               {[
                 {
                   name: "Claude",
-                  how: "Settings, then Connectors, then Add custom connector. Paste the URL above.",
-                  href: "https://claude.ai/settings/connectors",
-                  label: "Open Claude connectors",
+                  how: "Add Ripplewatch from Claude's directory, or use Settings, then Connectors, then Add custom connector and paste the URL above.",
+                  href: CLAUDE_DIRECTORY_URL,
+                  label: "Open Ripplewatch in Claude",
                 },
                 {
                   name: "ChatGPT",

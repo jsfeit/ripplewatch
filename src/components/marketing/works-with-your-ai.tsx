@@ -1,6 +1,6 @@
 import { Link2, MessagesSquare, PlugZap } from "lucide-react";
 import { Panel } from "@/components/ui/panel";
-import { CHATGPT_PLUGIN_URL } from "@/lib/connect";
+import { CHATGPT_PLUGIN_URL, CLAUDE_DIRECTORY_URL } from "@/lib/connect";
 
 const POINTS = [
   {
@@ -49,14 +49,23 @@ export function WorksWithYourAI() {
             https://www.ripplewatch.ai/api/mcp
           </code>
           <p className="mt-3 text-xs text-muted-foreground">
-            The connector URL for Claude and other assistants. In ChatGPT,{" "}
+            The connector URL for other assistants. In Claude,{" "}
+            <a
+              href={CLAUDE_DIRECTORY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-foreground"
+            >
+              add Ripplewatch from the Claude directory
+            </a>
+            . In ChatGPT,{" "}
             <a
               href={CHATGPT_PLUGIN_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-foreground"
             >
-              add Ripplewatch from the plugin directory
+              add it from the plugin directory
             </a>
             .
           </p>

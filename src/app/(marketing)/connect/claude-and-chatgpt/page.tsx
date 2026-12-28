@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { DemoVideo } from "@/components/marketing/demo-video";
 import { JsonLd, breadcrumbs } from "@/components/marketing/json-ld";
 import { buttonVariants } from "@/components/ui/button";
-import { CHATGPT_PLUGIN_URL, CONNECT_EXAMPLES, CONNECT_MCP_URL, CONNECT_NAME } from "@/lib/connect";
+import { CHATGPT_PLUGIN_URL, CLAUDE_DIRECTORY_URL, CONNECT_EXAMPLES, CONNECT_MCP_URL, CONNECT_NAME } from "@/lib/connect";
 import { CONNECT_BASE_FEE_USD, CONNECT_MIN_FUNDING_USD } from "@/lib/connect-pricing";
 
 const description =
@@ -41,8 +41,7 @@ const HOW_TO = {
   totalTime: "PT2M",
   tool: [{ "@type": "HowToTool", name: `MCP server URL: ${CONNECT_MCP_URL}` }],
   step: [
-    { "@type": "HowToStep", name: "Open Connectors in Claude", text: "In Claude, go to Settings, then Connectors, then Add custom connector." },
-    { "@type": "HowToStep", name: "Add the server URL", text: `Name it Ripplewatch and paste ${CONNECT_MCP_URL}.` },
+    { "@type": "HowToStep", name: "Add Ripplewatch from the Claude directory", text: `Open ${CLAUDE_DIRECTORY_URL} and add it. To add it by hand instead, go to Settings, then Connectors, then Add custom connector, name it Ripplewatch and paste ${CONNECT_MCP_URL}.` },
     { "@type": "HowToStep", name: "Sign in and approve", text: "Sign in to Ripplewatch and approve the connection when it asks." },
     { "@type": "HowToStep", name: "Ask your first question", text: "Ask what changed with your competitors this week, or ask it to start with Ripplewatch." },
   ],
@@ -108,6 +107,24 @@ export default function ConnectGuidePage() {
 
       <h2 id="claude" className="mt-12 text-xl font-semibold tracking-tight">Claude</h2>
       <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-muted-foreground">
+        <li>
+          Open{" "}
+          <a
+            href={CLAUDE_DIRECTORY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-foreground"
+          >
+            Ripplewatch in Claude&apos;s directory
+          </a>{" "}
+          and add it.
+        </li>
+        <li>Sign in to Ripplewatch and approve the connection when it asks.</li>
+      </ol>
+      <p className="mt-4 leading-relaxed text-muted-foreground">
+        If you&apos;d rather add it by hand, or your workspace needs an admin to allow it, this is the manual route:
+      </p>
+      <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-muted-foreground">
         <li>In Claude, go to Settings, then Connectors, then Add custom connector.</li>
         <li>Name it Ripplewatch and paste the server URL above.</li>
         <li>Sign in to Ripplewatch and approve the connection when it asks.</li>
