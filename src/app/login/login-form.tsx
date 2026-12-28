@@ -65,8 +65,8 @@ export function LoginForm() {
         <h1 className="text-lg font-semibold">{fromAssistant ? "Connect Ripplewatch" : "Log in"}</h1>
         {fromAssistant ? (
           <p className="text-sm text-muted-foreground">
-            Log in to approve the connection from your AI assistant. New here? Ripplewatch is {"$"}29 a month plus
-            usage you prepay for, and setup takes a couple of minutes.
+            Log in to approve the connection from your AI assistant. New here? Start with {"$"}10 of free credit, no
+            card. After that it&apos;s {"$"}29 a month plus usage you prepay for. Setup takes a couple of minutes.
           </p>
         ) : null}
       </CardHeader>
