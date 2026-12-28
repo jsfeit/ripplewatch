@@ -81,4 +81,4 @@ Check each community's self-promotion rules first. r/ClaudeAI limits promotion t
 > Happy to share anything that helps. We rewrote all 25 tool descriptions after the earlier note, and I can send a summary of the
 > change if it's useful to others building connectors.
 >
-> Jeremy Feit, Ripplewatch (hello@ripplewatch.ai)
+> Jeremy Feit, Ripplewatch (jeremy@ripplewatch.ai)
