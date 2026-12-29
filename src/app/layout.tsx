@@ -5,6 +5,7 @@ import { ThemeProvider } from "next-themes";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CookieConsent } from "@/components/cookie-consent";
+import { CtaClickTracker } from "@/components/cta-click-tracker";
 import { UtmCapture } from "@/components/utm-capture";
 import { ReferralCapture } from "@/components/referral-capture";
 import { PromoBanner } from "@/components/marketing/promo-banner";
@@ -70,6 +71,7 @@ export default async function RootLayout({
           <Analytics />
           <SpeedInsights />
           <CookieConsent />
+        <CtaClickTracker />
           <script
             type="application/ld+json"
             // Sitewide Organization markup — one static block, safe to inline
