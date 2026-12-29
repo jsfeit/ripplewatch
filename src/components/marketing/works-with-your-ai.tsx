@@ -6,7 +6,7 @@ const POINTS = [
   {
     icon: MessagesSquare,
     title: "Lives where you already work",
-    body: "Claude, ChatGPT, Cursor or any assistant that supports remote MCP. Ask in the chat you already have open. No new tab, no new login, no dashboard to remember.",
+    body: "Claude, ChatGPT, Cursor or any assistant that supports remote MCP. Ask in the chat you already have open.",
   },
   {
     icon: Link2,
@@ -26,11 +26,10 @@ export function WorksWithYourAI() {
       <div className="mx-auto max-w-6xl px-6 py-20">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-semibold tracking-tight text-balance">
-            Nothing new to open. Just the AI you already pay for.
+            It works inside the AI you already pay for
           </h2>
           <p className="mt-3 text-muted-foreground">
-            Competitive intel usually means another tool to check. Ripplewatch brings it to the assistant your team
-            already talks to all day.
+            Most competitor tools want your team to log in somewhere new. Ripplewatch answers in the assistant they already have open.
           </p>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-3">

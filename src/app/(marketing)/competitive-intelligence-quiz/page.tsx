@@ -46,7 +46,7 @@ export default function CompetitiveIntelligenceQuizPage() {
         </dl>
       </div>
       <p className="mt-10 text-center text-sm text-muted-foreground">
-        Want to try the real thing? It&apos;s $29 a month, refundable for 30 days.{" "}
+        Want to try the real thing? Start with $10 of free credit, no card. After that it&apos;s $29 a month plus usage.{" "}
         <Link href="/pricing" className="font-medium text-primary hover:underline">
           See pricing
         </Link>

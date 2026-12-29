@@ -24,8 +24,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       },
       {
         question: "How is this different from other competitive intelligence tools?",
-        answer:
-          "Most tools tell you what changed and stop there, leaving you to figure out whether it matters. Ripplewatch scores every signal against your specific business context using a fixed, ordered rubric: the same signal can be High relevance for one company and Low for another, because it's judged against what actually affects that business, not a generic severity scale.",
+        answer: "Most tools tell you what changed and leave the rest to you. Ripplewatch also judges whether it matters to your business, using the same ordered rules every time. A price cut can rate High for one company and Low for another.",
       },
       {
         question: "What data sources does it monitor?",
@@ -45,7 +44,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "What is Momentum?",
         answer:
-          "A single directional score (Heating up, Steady, or Cooling) for each competitor, built from what we already track: hiring velocity, pricing activity, product and feature changes, press and funding coverage weighted by whether it's actually good or bad news for them, how our own relevance scoring is trending, and your win/loss record against them, plus GitHub commit activity if you're tracking an open-source competitor and add their repo. Each input carries more or less weight depending on how consistently we've actually had real data for that specific competitor, so one stale signal can't swing the score the way a well-populated one can. It's meant to answer \"is this competitor getting more or less dangerous\" at a glance, without you having to read six separate trend charts. Because it is a trend (the last 30 days against the 30 before), a competitor you just added shows \"Not enough history yet\" for about a month. Until then your assistant tells you what the first check found, such as how active they are and where they stand today.",
+          "A single directional score (Heating up, Steady, or Cooling) for each competitor, built from what we already track: hiring velocity, pricing activity, product and feature changes, press and funding coverage weighted by whether it's actually good or bad news for them, how our own relevance scoring is trending, and your win/loss record against them, plus GitHub commit activity if you're tracking an open-source competitor and add their repo. Each input carries more or less weight depending on how consistently we've actually had real data for that specific competitor, so one stale signal can't swing the score the way a well-populated one can. It's meant to answer \"is this competitor getting more or less dangerous\" at a glance, without reading a stack of trend charts. Because it is a trend (the last 30 days against the 30 before), a competitor you just added shows \"Not enough history yet\" for about a month. Until then your assistant tells you what the first check found, such as how active they are and where they stand today.",
       },
       {
         question: "How do I get win/loss data into Ripplewatch?",
@@ -60,7 +59,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "Can I use Ripplewatch from Claude, ChatGPT, or another AI assistant?",
         answer:
-          'Yes, with Ripplewatch, through our MCP server (see <a href="/docs/api">the docs</a>). It works with assistants that support remote MCP servers over HTTP, including Claude (web, desktop, and Claude Code) and developer tools like Cursor. ChatGPT can add custom MCP servers from its Plugins page, but it depends on your plan and workspace: OpenAI currently lists full support for Business, Enterprise and Edu, with more limited read access on some other plans, and an admin may need to enable it. Gemini supports MCP in Gemini CLI, but we haven\'t confirmed support in the Gemini app. You connect by signing in and approving, or with an API key for developer tools. <a href="/connect/claude-and-chatgpt">Step-by-step setup</a>.',
+          'Yes, through our MCP server (see <a href="/docs/api">the docs</a>). It works with assistants that support remote MCP servers over HTTP, including Claude (web, desktop, and Claude Code) and developer tools like Cursor. ChatGPT can add custom MCP servers from its Plugins page, but it depends on your plan and workspace: OpenAI currently lists full support for Business, Enterprise and Edu, with more limited read access on some other plans, and an admin may need to enable it. Gemini supports MCP in Gemini CLI, but we haven\'t confirmed support in the Gemini app. You connect by signing in and approving, or with an API key for developer tools. <a href="/connect/claude-and-chatgpt">Step-by-step setup</a>.',
       },
       {
         question: "What can an AI assistant do with my Ripplewatch account?",
@@ -129,8 +128,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       },
       {
         question: "Why isn't there a permanent free tier?",
-        answer:
-          "Because the value you're getting isn't a static dashboard, it's a live AI model reading and scoring every signal against your specific business context. Every pricing change, job posting, and news mention we surface has actually been analyzed by Claude in real time, and that analysis has a real cost to us on every account. So the free part is a one-time $10 credit that covers a real trial, and after that the product pays for itself, with a 30-day money-back guarantee on the subscription.",
+        answer: "Every price change, job post and news item gets read by an AI model against your business, and that costs us real money on every account, every day. So the free part is a one-time $10 credit, enough to try it on your own competitors. After that it's paid, with a 30-day money-back guarantee on the subscription.",
       },
       {
         question: "Do you have a referral program?",
@@ -203,7 +201,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "Where can I read more about the competitive intelligence market?",
         answer:
-          'We put together a full survey of the CI landscape, how 14 different tools approach monitoring, what they cover, and where the gaps are, in our <a href="/state-of-competitive-intelligence">State of Competitive Intelligence</a> report.',
+          'We put together a full survey of the CI landscape, how 17 other tools approach monitoring, what they cover, and where the gaps are, in our <a href="/state-of-competitive-intelligence">State of Competitive Intelligence</a> report.',
       },
     ],
   },
