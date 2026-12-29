@@ -294,7 +294,7 @@ export default function MarketResearchPage() {
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           None of the tools above are review platforms, and none of the review sites are monitoring
           tools, so they&apos;re not really competing with each other. G2, Gartner Peer Insights,
-          Capterra, and TrustRadius aggregate buyer ratings and are genuinely useful for a first-pass
+          Capterra, and TrustRadius aggregate buyer ratings and are useful for a first-pass
           shortlist of vendors in this category. They don&apos;t track what a specific competitor
           changes day to day, and they can&apos;t tell you why your company specifically is losing
           deals, since a review is a snapshot of general sentiment, not a live feed. We wrote about

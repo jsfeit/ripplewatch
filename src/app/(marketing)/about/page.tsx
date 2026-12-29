@@ -50,7 +50,7 @@ export default function AboutPage() {
         <p>
           Throughout my career, I&apos;ve always kept tabs on competitors. Changes in pricing, job
           postings, strategy, website copy, new product launches, or whatever signals I could find.
-          It&apos;s just something I&apos;ve done at every company, because it&apos;s genuinely useful.
+          It&apos;s just something I&apos;ve done at every company, because it&apos;s useful.
         </p>
         <p>
           The problem was it was always ad-hoc. A spreadsheet here, a Slack reminder there, checking
