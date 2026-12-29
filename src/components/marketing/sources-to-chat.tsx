@@ -83,7 +83,7 @@ export function SourcesToChat() {
         </div>
 
         <div
-          className="flex shrink-0 items-center justify-center md:self-center"
+          className="hidden shrink-0 items-center justify-center md:flex md:self-center"
           aria-hidden
         >
           <span className="flex size-9 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -92,7 +92,8 @@ export function SourcesToChat() {
           </span>
         </div>
 
-        <Panel className="flex flex-1 flex-col p-4 shadow-sm">
+        {/* On a phone the example answer comes before the list, so it is on the first scroll. */}
+        <Panel className="order-first flex flex-1 flex-col p-4 shadow-sm md:order-none">
           <div className="flex items-center gap-2 border-b border-border pb-3 text-xs text-muted-foreground">
             <span className="size-2 rounded-full bg-primary" />
             Claude, with Ripplewatch connected

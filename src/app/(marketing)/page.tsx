@@ -10,7 +10,7 @@ import { WorksWithYourAI } from "@/components/marketing/works-with-your-ai";
 import { ExampleChats } from "@/components/marketing/example-chats";
 import { cn, avatarColor } from "@/lib/utils";
 import { CONNECT_NAME } from "@/lib/connect";
-import { CONNECT_BASE_FEE_USD, CONNECT_DEFAULT_RELOAD_USD } from "@/lib/connect-pricing";
+import { CONNECT_BASE_FEE_USD, CONNECT_DEFAULT_RELOAD_USD, CONNECT_TRIAL_CREDIT_USD } from "@/lib/connect-pricing";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -97,14 +97,12 @@ export default function HomePage() {
             Now inside Claude and ChatGPT
           </span>
           <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            Your assistant answers once.
-            <br />
-            <span className="text-primary">Ripplewatch watches every day.</span>
+            Know which competitor is heating up.
+            <span className="block text-balance text-primary">Just ask Claude or ChatGPT.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground text-balance">
-            It keeps your deals and your churn, checks every competitor&apos;s pricing, hiring, press and product
-            changes against them, and gives each competitor a Momentum score: Heating up, Steady or Cooling. Ask in
-            Claude or ChatGPT. Nothing new to log into.
+            Ripplewatch checks competitors&apos; pricing and job pages daily, press and reviews weekly, and scores each
+            one against the deals you&apos;ve won and lost.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href="/onboarding?path=connect" className={buttonVariants({ size: "lg" })}>
@@ -117,7 +115,7 @@ export default function HomePage() {
           </div>
           <p className="mt-5 text-sm text-muted-foreground">
             {/* One string, so a line break can't swallow the space after a price. */}
-            {`$10 of free credit, no card. To keep going: $${CONNECT_BASE_FEE_USD}/month plus a $${CONNECT_DEFAULT_RELOAD_USD} starting balance, and if it's not for you, email us within 30 days and we'll refund the $${CONNECT_BASE_FEE_USD} and any balance you haven't used.`}{" "}
+            {`$${CONNECT_TRIAL_CREDIT_USD} of free credit, no card. After that, $${CONNECT_BASE_FEE_USD}/month plus a $${CONNECT_DEFAULT_RELOAD_USD} usage balance.`}{" "}
             <Link href="/pricing" className="font-medium text-primary hover:underline">
               See pricing
             </Link>
