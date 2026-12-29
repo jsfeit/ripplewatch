@@ -4,7 +4,7 @@ import { DemoVideo } from "@/components/marketing/demo-video";
 import { JsonLd, breadcrumbs } from "@/components/marketing/json-ld";
 import { buttonVariants } from "@/components/ui/button";
 import { CHATGPT_PLUGIN_URL, CLAUDE_DIRECTORY_URL, CONNECT_EXAMPLES, CONNECT_MCP_URL, CONNECT_NAME } from "@/lib/connect";
-import { CONNECT_BASE_FEE_USD, CONNECT_MIN_FUNDING_USD } from "@/lib/connect-pricing";
+import { CONNECT_BASE_FEE_USD, CONNECT_MIN_FUNDING_USD, CONNECT_TRIAL_CREDIT_USD } from "@/lib/connect-pricing";
 
 const description =
   "Connect Ripplewatch to Claude, ChatGPT, Claude Code or Cursor over MCP: the server URL, the steps for each, and what to ask first.";
@@ -91,7 +91,7 @@ export default function ConnectGuidePage() {
       <h2 className="mt-12 text-xl font-semibold tracking-tight">What you need</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
         <li>
-          A {CONNECT_NAME} account: ${CONNECT_BASE_FEE_USD} a month plus usage you prepay for, starting at $
+          A {CONNECT_NAME} account. It starts with ${CONNECT_TRIAL_CREDIT_USD} of free credit and no card, then costs ${CONNECT_BASE_FEE_USD} a month plus usage you prepay for, from $
           {CONNECT_MIN_FUNDING_USD}.{" "}
           <Link href="/onboarding?path=connect" className="text-primary hover:underline">
             Get started

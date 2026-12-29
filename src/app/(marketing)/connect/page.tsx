@@ -4,7 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { JsonLd, breadcrumbs } from "@/components/marketing/json-ld";
 import { QuickAnswers } from "@/components/marketing/quick-answers";
 import { CONNECT_EXAMPLES, CONNECT_FEATURES, CONNECT_NAME, CONNECT_TAGLINE } from "@/lib/connect";
-import { CONNECT_BASE_FEE_USD, CONNECT_MIN_FUNDING_USD } from "@/lib/connect-pricing";
+import { CONNECT_BASE_FEE_USD, CONNECT_MIN_FUNDING_USD, CONNECT_TRIAL_CREDIT_USD } from "@/lib/connect-pricing";
 
 const description =
   "Your assistant answers once. Ripplewatch watches daily and scores each competitor's Momentum against your deals, in Claude and ChatGPT. $29/mo plus usage.";
@@ -76,7 +76,7 @@ export default function ConnectPage() {
           </Link>
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
-          ${CONNECT_BASE_FEE_USD}/month plus usage you prepay for.{" "}
+          Start with ${CONNECT_TRIAL_CREDIT_USD} of free credit, no card. After that, ${CONNECT_BASE_FEE_USD}/month plus usage you prepay for.{" "}
           <Link href="/connect/claude-and-chatgpt" className="font-medium text-primary hover:underline">
             How to connect it
           </Link>

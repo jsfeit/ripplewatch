@@ -238,9 +238,8 @@ export default function MarketResearchPage() {
         </div>
         <p className="mt-3 max-w-2xl leading-relaxed text-foreground">
           Ripplewatch is built for the SMB and early-stage teams the mid-market tier below was never
-          priced for: transparent pricing and, via Ripplewatch, self-serve setup with no
-          minimum contract or sales call, while still scoring every signal against your own context
-          instead of just surfacing raw changes.
+          priced for. The price is on the site, you set it up yourself with no sales call or minimum
+          contract, and each change is scored against your own business.
         </p>
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <div className="rounded-xl border border-primary/40 bg-card p-5 shadow-sm shadow-primary/10">

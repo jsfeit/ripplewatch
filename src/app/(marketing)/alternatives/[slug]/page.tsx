@@ -209,7 +209,7 @@ export default async function AlternativePage({ params }: { params: Promise<{ sl
             </li>
           </ul>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            Ripplewatch is built around all three, and if it&apos;s not for you the $29 comes back within 30
+            Ripplewatch does all of these. If it turns out not to be for you, the $29 comes back within 30
             days.
           </p>
         </div>

@@ -33,7 +33,7 @@ export default function CreatorsPage() {
         </div>
         <div className="rounded-xl border border-border bg-secondary/30 p-5">
           <Megaphone className="size-5 text-primary" />
-          <h2 className="mt-3 text-sm font-semibold">A real fit, not a filler ad</h2>
+          <h2 className="mt-3 text-sm font-semibold">Your audience has this problem</h2>
           <p className="mt-1.5 text-sm text-muted-foreground">
             Ripplewatch is built for exactly the people you already talk to: founders who need to know what
             their competitors are doing, without checking five tabs a day.

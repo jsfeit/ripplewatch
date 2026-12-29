@@ -35,16 +35,16 @@ export default function AffiliatesPage() {
           <Users className="size-5 text-primary" />
           <h2 className="mt-3 text-sm font-semibold">A product worth recommending</h2>
           <p className="mt-1.5 text-sm text-muted-foreground">
-            Every signal we surface is actually scored against a company&apos;s own positioning and history, not
-            just dumped in a feed. The kind of thing you can put your name behind.
+            It scores competitor changes against a company&apos;s own positioning and deal history instead of
+            dumping them in a feed. You can recommend it with a straight face.
           </p>
         </div>
         <div className="rounded-xl border border-border bg-secondary/30 p-5">
           <Zap className="size-5 text-primary" />
           <h2 className="mt-3 text-sm font-semibold">Direct access, not a portal</h2>
           <p className="mt-1.5 text-sm text-muted-foreground">
-            No self-serve affiliate network middleman. You work directly with our team: real answers, real
-            creative assets, real conversations about what&apos;s converting.
+            There&apos;s no affiliate network in the middle. You talk to us, we send what you need, and we
+            tell you what&apos;s converting.
           </p>
         </div>
       </div>

@@ -42,28 +42,28 @@ const STAGES = [
     accentText: "text-chart-1",
     accentBg: "bg-chart-1/10",
     title: "1. You give us context, not just competitor names",
-    body: "Most tools ask “who are your competitors?” and stop there. You tell us your positioning, your ICP, and, critically, the actual reasons deals were lost or customers churned, in a quick form, or just by telling your assistant as it comes up. Nobody has to carve time out of their real job to compile that up front.",
+    body: "A list of competitor names isn't much to go on. So tell us what you sell, who buys it, and why you've actually lost deals or customers. There's a short form, or you can just mention things to your assistant as they come up. Nobody has to sit down and write it all out first.",
   },
   {
     icon: Sparkles,
     accentText: "text-chart-2",
     accentBg: "bg-chart-2/10",
     title: "2. Every signal gets scored against that context",
-    body: "A pricing change, a job posting, a bad review: none of it means anything in isolation. We look every day, keep what we saw so we know what changed, and check it against your context profile. You get a relevance verdict, High, Medium, or Low, with the reasoning spelled out, so you're not the one deciding if it's worth a Slack message.",
+    body: "A price change or a bad review doesn't mean much by itself. We check every day, keep what we saw, and compare what's new with what you told us. Each change comes back rated High, Medium or Low, with the reason, so you aren't left deciding whether it's worth a Slack message.",
   },
   {
     icon: TrendingUp,
     accentText: "text-chart-3",
     accentBg: "bg-chart-3/10",
     title: "3. It rolls up into one Momentum score",
-    body: "Hiring, pricing activity, product changes, press and funding, review sentiment, and more, synthesized into a single Heating up, Steady, or Cooling read per competitor. You don't add up six trend lines between customer calls; we already did.",
+    body: "Hiring, pricing, product changes, press, reviews and the rest go into one read per competitor: Heating up, Steady or Cooling. Nobody has time to add up six trend lines between customer calls.",
   },
   {
     icon: Send,
     accentText: "text-chart-4",
     accentBg: "bg-chart-4/10",
     title: "4. You find out where it actually matters",
-    body: "Ask Claude, ChatGPT or Cursor what changed, or get scored updates in Slack the moment there's something worth acting on, no new tab, no dashboard to remember to open. Whoever used to half-own this as a side of their job gets to go back to their actual job.",
+    body: "Ask Claude, ChatGPT or Cursor what changed. With Slack connected, the important ones show up on their own. Whoever was doing this on the side gets those hours back.",
   },
 ];
 
@@ -71,22 +71,22 @@ const BUILT_FOR = [
   {
     icon: Clock,
     title: "No new tool to check",
-    body: "Nothing new to log into. Ask from Claude, ChatGPT or Cursor, or get it in Slack, exactly where you already spend your day.",
+    body: "You ask from Claude, ChatGPT or Cursor, or read it in Slack. No new login.",
   },
   {
     icon: Users,
     title: "No fractional hire",
-    body: "Most small teams bolt this onto part of someone's job, a founder, a marketer, a rep, checking competitor sites between everything else. Ripplewatch takes that slice off their plate.",
+    body: "At most small companies a founder or a marketer checks competitor sites in the gaps between everything else. That's the job Ripplewatch takes over.",
   },
   {
     icon: Wallet,
     title: "No analyst budget",
-    body: "Enterprise CI platforms price for teams with a dedicated function. Ripplewatch is priced for a company where tracking competitors is nobody's full-time job.",
+    body: "The big platforms are priced for companies with a person, or a team, doing this full time. Ripplewatch is for the ones without.",
   },
   {
     icon: Eye,
-    title: "Nothing falls through the cracks",
-    body: "Every tracked competitor gets checked every day, whether or not anyone remembered to look. No blind spot from a busy week or someone being on PTO.",
+    title: "Busy weeks are covered",
+    body: "Every competitor you track gets checked daily, including the week you're on vacation.",
   },
 ];
 
@@ -126,11 +126,10 @@ export default function HowItWorksPage() {
           Lives in Claude, ChatGPT, or Slack
         </span>
         <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance">
-          Not another tool to check. The answer, where you already are.
+          Ask about your competitors in the chat you already use.
         </h1>
         <p className="mt-4 text-muted-foreground">
-          No new tab, no dashboard to remember to open. Ask Claude, ChatGPT or Cursor what your competitors are doing, or get
-          it in Slack, and here&apos;s exactly how a raw signal turns into that answer.
+          Here&apos;s how a price change or a job post turns into an answer you can use, in Claude, ChatGPT, Cursor or Slack.
         </p>
       </div>
 
@@ -242,9 +241,9 @@ export default function HowItWorksPage() {
       </div>
 
       <div className="mt-20 text-center">
-        <h2 className="text-2xl font-semibold tracking-tight">Ready to stop checking another tab?</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Try it on your own competitors</h2>
         <p className="mt-3 text-muted-foreground">
-          Connect Ripplewatch to Claude, ChatGPT or Cursor and ask your first question in minutes.
+          Connect Ripplewatch to Claude, ChatGPT or Cursor and ask your first question. Setup takes a few minutes.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link href="/onboarding?path=connect" className={buttonVariants({ size: "lg" })}>
