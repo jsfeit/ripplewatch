@@ -119,7 +119,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "Can I cancel anytime?",
         answer:
-          "Yes. Cancel whenever you want from Settings; it takes effect at the end of your current billing period, and there's no penalty or lock-in. And if you're within 30 days of any charge, email us and we'll give you a full refund, no questions asked.",
+          "Yes. Cancel whenever you want from Settings; it takes effect at the end of your current billing period, and there's no penalty or lock-in. Within 30 days of a charge, email us and we'll refund the $29 platform fee and any balance you haven't used. Balance already used isn't refundable.",
       },
       {
         question: "Do you offer a free trial?",
