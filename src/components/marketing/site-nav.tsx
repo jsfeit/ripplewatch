@@ -16,8 +16,8 @@ const LINKS = [
 export function SiteNav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  // The button goes straight to signup from anywhere on the site.
-  const getStartedHref = "/signup";
+  // Straight to the free-trial form. /signup asks for a password first and never mentions the trial.
+  const getStartedHref = "/onboarding?path=connect";
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur">
@@ -42,8 +42,8 @@ export function SiteNav() {
           >
             Sign in
           </Link>
-          <Link href={getStartedHref} className={cn(buttonVariants(), "hidden sm:inline-flex")}>
-            Sign up
+          <Link href={getStartedHref} className={buttonVariants()}>
+            Start free
           </Link>
           <button
             type="button"
@@ -81,7 +81,7 @@ export function SiteNav() {
             className={cn(buttonVariants(), "mt-2 w-full")}
             onClick={() => setOpen(false)}
           >
-            Sign up
+            Start free
           </Link>
         </nav>
       ) : null}
