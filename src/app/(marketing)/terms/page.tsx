@@ -13,7 +13,7 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalDoc title="Terms of Service" updated="September 1, 2026">
+    <LegalDoc title="Terms of Service" updated="December 29, 2026">
       <p className="text-muted-foreground">
         These terms govern your use of ripplewatch.ai and the Ripplewatch application (&ldquo;Ripplewatch,&rdquo; &ldquo;we,&rdquo;
         &ldquo;us&rdquo;). By creating an account or using the service, you agree to them. If you are agreeing on
@@ -45,7 +45,10 @@ export default function TermsPage() {
           checkout. Subscriptions renew automatically each billing period unless canceled.
         </p>
         <ul>
-          <li>You can request a full refund on any charge within 30 days of that charge; just email us.</li>
+          <li>
+              Within 30 days of a charge you can ask us to refund the platform fee and any unused balance; just email
+              us. Balance already used is not refundable.
+            </li>
           <li>
             After that 30-day window, you can cancel at any time. Cancellation stops future billing, but
             takes effect at the end of your current billing period; we do not issue partial refunds for
