@@ -117,9 +117,9 @@ export function CookieConsent() {
       )}
 
       {hydrated && consent === null && (
-        <div className="fixed inset-x-0 bottom-0 z-50 border-t bg-background/95 p-4 backdrop-blur supports-backdrop-filter:bg-background/80">
-          <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-3 sm:flex-row">
-            <p className="text-sm text-muted-foreground">
+        <div className="fixed inset-x-0 bottom-0 z-50 border-t bg-background/95 p-3 backdrop-blur sm:p-4 supports-backdrop-filter:bg-background/80">
+          <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
+            <p className="text-xs text-muted-foreground sm:text-sm">
               We use cookies for analytics to understand how people use Ripplewatch. See our{" "}
               <a href="/privacy" className="underline hover:text-foreground">
                 Privacy Policy

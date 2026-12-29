@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { fitTitle } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, Check, X } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { Check, X } from "lucide-react";
 import { AlertCard } from "@/components/app/alert-card";
 import { MOCK_SIGNALS, MOCK_COMPETITORS } from "@/lib/mock-data";
 import { COMPARISONS, getComparison } from "@/lib/comparisons";
 import { QuizCta } from "@/components/marketing/quiz-cta";
+import { TrialCta } from "@/components/marketing/trial-cta";
 import { GuideLinks } from "@/components/marketing/guide-links";
 import { TIERS } from "@/lib/tiers";
 import { CONNECT_BASE_FEE_USD, CONNECT_MIN_FUNDING_USD } from "@/lib/connect-pricing";
@@ -136,6 +136,9 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           <span className="text-primary">We tell you if {entry.name} is becoming a real threat.</span>
         </h1>
         <p className="mt-4 text-muted-foreground">{entry.tagline}</p>
+        <div className="mt-6">
+          <TrialCta />
+        </div>
       </div>
 
       <div className="mt-16 grid gap-8 rounded-2xl border border-border bg-secondary/30 p-8 sm:grid-cols-2">
@@ -242,10 +245,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
       <GuideLinks className="mx-auto mt-16 max-w-2xl" />
 
       <div className="mt-20 space-y-3 text-center">
-        <Link href="/pricing" className={buttonVariants({ size: "lg" })}>
-          Get started
-          <ArrowRight className="size-4" />
-        </Link>
+        <TrialCta />
         <QuizCta variant="inline" />
         <p className="text-sm text-muted-foreground">
           Weighing a switch?{" "}

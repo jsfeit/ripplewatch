@@ -430,8 +430,8 @@ export function FreeReadTool() {
       </p>
       <p className="text-center text-sm text-muted-foreground">
         Rather skip this?{" "}
-        <Link href="/signup" className="font-medium text-primary underline-offset-4 hover:underline">
-          Sign up and set up your account
+        <Link href="/onboarding?path=connect" className="font-medium text-primary underline-offset-4 hover:underline">
+          Start free with $10 of credit
         </Link>
       </p>
     </form>

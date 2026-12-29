@@ -115,7 +115,7 @@ export function LoginForm() {
           </Button>
           <p className="text-center text-sm text-muted-foreground">
             No account?{" "}
-            <Link href={fromAssistant ? "/onboarding?src=assistant" : "/signup"} className="text-primary hover:underline">
+            <Link href={fromAssistant ? "/onboarding?src=assistant" : "/onboarding?path=connect"} className="text-primary hover:underline">
               Sign up
             </Link>
           </p>
