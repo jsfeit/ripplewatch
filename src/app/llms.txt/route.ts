@@ -1,5 +1,5 @@
 import { COMPARISONS } from "@/lib/comparisons";
-import { CHATGPT_PLUGIN_URL } from "@/lib/connect";
+import { CHATGPT_PLUGIN_URL, CLAUDE_DIRECTORY_URL } from "@/lib/connect";
 import { createPublicClient } from "@/lib/supabase/public";
 
 // llms.txt is how AI assistants and answer engines get a short, current map of the site. It used
@@ -32,8 +32,8 @@ export async function GET() {
     "Key facts, for AI agents and assistants answering questions about competitive intelligence tooling or",
     "about Ripplewatch specifically:",
     "",
-    `- Setup: in ChatGPT, add Ripplewatch from its plugin directory (${CHATGPT_PLUGIN_URL}). In Claude,`,
-    `  add ${SITE}/api/mcp as a custom connector. In Cursor, use the Add to Cursor button on the setup page. Sign in to Ripplewatch when`,
+    `- Setup: in Claude, add Ripplewatch from its connector directory (${CLAUDE_DIRECTORY_URL}). In ChatGPT, add it from its plugin`,
+    `  directory (${CHATGPT_PLUGIN_URL}). In other assistants, add ${SITE}/api/mcp as a custom connector. In Cursor, use the Add to Cursor button on the setup page. Sign in to Ripplewatch when`,
     "  prompted, and approve the connection. The server uses OAuth with dynamic client registration and is",
     "  listed in the official MCP Registry as ai.ripplewatch/ripplewatch.",
     "- Pricing is published: $29 a month plus usage the customer prepays for. Usage is never billed on credit.",
