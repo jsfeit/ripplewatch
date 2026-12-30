@@ -21,6 +21,7 @@ export type ComparisonEntry = {
   howPrioritized: string;
   switchGain: string;
   switchConsider: string;
+  connectsToAssistants?: boolean;
 };
 
 export const COMPARISONS: ComparisonEntry[] = [
@@ -34,11 +35,11 @@ export const COMPARISONS: ComparisonEntry[] = [
       "Caelian's priority framework is useful triage: a P0/P1/P2 threshold that suppresses everything below it from the daily brief, so a CEO gets one glance at what's actually urgent instead of a full feed. It also leans predictive: hiring velocity and regulatory filings are treated as leading indicators rather than waiting for a launch or a press release to confirm a move.",
     theirMechanism: "a P0/P1/P2 priority framework",
     differentiator:
-      "The priority level itself is generic severity: the same kind of signal gets the same P0/P1/P2 rating regardless of whose business is reading it. Ripplewatch's relevance score is computed against your specific positioning, ICP, and the actual reasons your deals were lost or customers churned. The same signal can be High for one company and Low for another, because it's scored against what matters to that business, not a general urgency scale.",
+      "Caelian ranks signals P0 to P2 for a daily brief. Its site doesn't describe using your won and lost deals to set that ranking. Ripplewatch scores each finding against your positioning, ideal customer and the reasons deals were actually won or lost.",
     bestFor: "CEOs who want a single daily glance, not a feed to monitor",
-    howPrioritized: "Generic P0/P1/P2 severity, same for every company",
+    howPrioritized: "P0/P1/P2 priority levels",
     switchGain:
-      "You get relevance computed against your own positioning instead of a general P0/P1/P2 severity scale, so a signal isn't automatically urgent for you just because it was urgent for someone else's business. Every score also comes with the reasoning attached, not just a priority label.",
+      "Relevance is computed against your own positioning and deal history, and every score comes with its reasoning.",
     switchConsider:
       "Caelian's predictive lean, treating hiring and filings as leading indicators before a launch confirms them, is a genuine feature Ripplewatch doesn't try to replicate. If that predictive angle is what you value most, weigh it against personalized scoring before switching.",
   },
@@ -52,11 +53,11 @@ export const COMPARISONS: ComparisonEntry[] = [
       "Auto-updating battlecards are an useful default: sales teams get maintained competitive collateral without a PM manually refreshing slides every quarter. The CRM tie-in (Salesforce/HubSpot) that ties win/loss outcomes back to a specific competitor is a real integration strength, and Semrush's backing brings SEO/traffic data most standalone tools don't have.",
     theirMechanism: "daily scraping feeding auto-generated, always-current battlecards",
     differentiator:
-      "A battlecard is the same battlecard for every rep and every deal: thorough, but it doesn't rank which of today's changes actually matters right now versus which is background noise. Ripplewatch scores each finding against your specific positioning and real win/loss history, so a pricing change that's dangerous for one company can be irrelevant for another.",
+      "Kompyte keeps battlecards current and reports win/loss through your sales tools. Ripplewatch is a smaller, self-serve alternative: it uses your won and lost deals to score each competitor move, and answers in your AI assistant without a battlecard program to run.",
     bestFor: "Sales teams who need auto-updating battlecards synced to their CRM",
-    howPrioritized: "One battlecard for every rep and every deal",
+    howPrioritized: "Daily summaries, battlecards and win/loss reporting",
     switchGain:
-      "Every finding arrives pre-scored for your specific positioning and win/loss history, instead of a battlecard that reads the same for every rep on every deal, and you ask for it from inside Claude or another MCP assistant. You stop being the one who has to judge which of today's updates is actually urgent.",
+      "Findings arrive scored against your positioning and win/loss history, and you ask about them from inside Claude or another MCP assistant.",
     switchConsider:
       "If your team leans on CRM-tied battlecards and Semrush's SEO/traffic data as part of a broader sales-enablement motion, that combination isn't something switching to Ripplewatch replaces outright.",
   },
@@ -70,9 +71,9 @@ export const COMPARISONS: ComparisonEntry[] = [
       "The sheer breadth of curated source coverage (news, filings, job boards, review sites) is a real advantage for research-heavy analyst teams who need to answer open-ended questions, not just watch for alerts. Its \"Ask Athena\" assistant lets you query that corpus directly instead of digging through a feed yourself.",
     theirMechanism: "a curated multi-source corpus plus a natural-language Q&A layer",
     differentiator:
-      "Contify is built to answer whatever you ask it, which is powerful, but it means the underlying prioritization is breadth-based, not scored against your specific win/loss reasons. Ripplewatch flips that: every finding already comes with a relevance score computed against your positioning and ICP, so you're not the one deciding what to ask about.",
+      "Contify is built for research across a very large set of sources, with feeds tailored to your priorities. Its site doesn't describe scoring findings against your own won and lost deals, which is what Ripplewatch is built around.",
     bestFor: "Analyst teams doing open-ended research across a huge curated corpus",
-    howPrioritized: "Breadth-based; you ask, it answers",
+    howPrioritized: "Tailored feeds and on-demand AI answers",
     switchGain:
       "Instead of deciding what to ask a research assistant, you get findings that already arrive with a relevance score attached, computed against your positioning and ICP. Less digging, less framing your own queries.",
     switchConsider:
@@ -89,6 +90,7 @@ export const COMPARISONS: ComparisonEntry[] = [
     theirMechanism: "modeled website traffic and channel-mix analytics",
     differentiator:
       "Similarweb tells you how much traffic a competitor gets and where it's from, but it doesn't tell you whether a specific pricing change, hire, or funding round matters to your deals. Ripplewatch is built around scored, actionable findings tied to your own positioning and win/loss history, not traffic analytics.",
+    connectsToAssistants: true,
     bestFor: "Understanding a competitor's traffic and channel mix specifically",
     howPrioritized: "Not scored, traffic and channel analytics only",
     switchGain:
@@ -119,18 +121,19 @@ export const COMPARISONS: ComparisonEntry[] = [
     name: "Parano.ai",
     domain: "parano.ai",
     tagline:
-      "An AI competitive-intelligence tool delivering weekly synthesized summaries of pricing, product, messaging, reviews, hiring, and funding via email, Slack, or Teams.",
+      "An AI competitive-intelligence tool covering pricing, product, hiring, ads, reviews and messaging, with daily or weekly digests, alerts you describe yourself, battlecards and an MCP server.",
     whatTheyDoWell:
-      "Bundling broad signal coverage into one weekly digest is a sensible default for a team that doesn't want to build monitoring themselves: it's a reasonable way to stay roughly current without checking multiple sources.",
-    theirMechanism: "a weekly AI-synthesized digest across several signal types",
+      "Coverage is broad and it reaches you where you work: digests by email, Slack or Teams, alerts when something you described happens, and weekly insights measured against your own positioning.",
+    theirMechanism: "continuous multi-signal tracking with digests, alerts and battlecards",
     differentiator:
-      "A weekly digest bundles everything into one message without ranking it: there's no way to tell which item in this week's summary is the one that actually matters to a deal you're in right now. Ripplewatch scores each individual finding for relevance as it happens, rather than batching everything into a single weekly read.",
-    bestFor: "Teams who want one broad weekly summary and don't mind reading past the noise",
-    howPrioritized: "Everything bundled into one weekly digest, unranked",
+      "Parano.ai covers more kinds of signal than we do and weighs them against your positioning, but its site doesn't describe weighting them by the deals you've won and lost. Ripplewatch scores each finding against that history, which you log by telling your assistant how a deal went.",
+    connectsToAssistants: true,
+    bestFor: "Teams who want broad coverage with digests, alerts and battlecards",
+    howPrioritized: "Importance ratings and insights measured against your positioning",
     switchGain:
-      "Findings get scored and delivered as they happen instead of batched into one weekly digest, so the one item that actually matters to a live deal doesn't have to wait for Friday's summary or get lost among the rest.",
+      "Each competitor move gets scored against the deals you have actually won and lost, so the same change can rank differently for your company than for another with similar positioning.",
     switchConsider:
-      "If a once-a-week cadence is enough for your team and you like having everything in one message, that simplicity is a real tradeoff against Ripplewatch's continuous, individually scored updates.",
+      "Parano.ai offers battlecards, ad tracking and a feature comparison matrix that Ripplewatch doesn't. If you need those, it is the stronger fit.",
   },
   {
     slug: "compttr",
@@ -155,54 +158,56 @@ export const COMPARISONS: ComparisonEntry[] = [
     name: "Competely",
     domain: "competely.ai",
     tagline:
-      "Enter a competitor's URL and get an AI-generated, source-linked comparison table covering 100+ data points in minutes, with ongoing monitoring emails after.",
+      "An AI competitor analysis with a source-linked table of 100+ data points, followed by Competitive Briefs on what changed (every two weeks or weekly, by plan) and a Claude and ChatGPT plugin.",
     whatTheyDoWell:
       "Generating a sourced comparison table (every claim linked back to where it came from) in minutes rather than hours of manual research is a fast way to get oriented on a new competitor.",
-    theirMechanism: "an AI-generated, source-linked feature/pricing comparison table",
+    theirMechanism: "a source-linked comparison table plus recurring briefs on changes",
     differentiator:
-      "A comparison table is a snapshot of features and pricing as they stand today, useful for onboarding onto a new competitor, but not a relevance-ranked feed of what changed and why it matters to your specific deals. Ripplewatch is built for the ongoing question, not the one-time snapshot.",
-    bestFor: "Getting oriented fast on a brand-new competitor",
-    howPrioritized: "Feature/pricing snapshot, not relevance-ranked",
+      "Competely keeps watching after the first analysis and sends briefs with sources, but its site doesn't describe weighting changes by your won and lost deals. Ripplewatch checks pricing and job pages daily and scores each finding against that history.",
+    connectsToAssistants: true,
+    bestFor: "A detailed side-by-side analysis followed by regular briefs",
+    howPrioritized: "Recurring briefs on what changed",
     switchGain:
-      "Instead of a one-time, source-linked snapshot of features and pricing, you get an ongoing, relevance-ranked feed of what changes after that first snapshot, and why it matters to your specific deals.",
+      "You get daily checks on pricing and job pages, with each finding scored against why you actually win and lose.",
     switchConsider:
-      "If you mainly need the fast initial-orientation table Competely generates in minutes, that one-time research step is still worth doing first, even if Ripplewatch becomes the ongoing monitor afterward.",
+      "If you want a 100-point side-by-side table of your product against competitors, Competely does that and Ripplewatch doesn't.",
   },
   {
     slug: "seeto",
     name: "Seeto",
     domain: "seeto.ai",
     tagline:
-      "A one-time competitive analysis tool: from one URL, it profiles up to 15 competitors across features, pricing, SEO, and positioning, with battlecard and ad-intelligence add-ons.",
+      "Competitor analysis from your website: pricing, features, SEO and positioning for up to 15 competitors, with battlecards, ad intelligence, and scheduled runs on its Pro plan.",
     whatTheyDoWell:
-      "Covering up to 15 competitors from a single starting URL is a fast way to get broad first-pass coverage when you don't yet know exactly who you're up against.",
-    theirMechanism: "a one-time, wide-competitor-set analysis from a single URL",
+      "It gives broad coverage fast from a single starting point, keeps a source link with each fact, and on Pro can rerun on a schedule and compare with the previous run.",
+    theirMechanism: "report-based analysis, with scheduled reruns and comparison on Pro",
     differentiator:
-      "It's a one-time analysis rather than continuous monitoring, so it can't tell you what changed after the report was generated. Ripplewatch tracks a focused competitor set continuously and scores each new finding for relevance, rather than producing a single point-in-time snapshot.",
-    bestFor: "Broad first-pass coverage across up to 15 competitors from one URL",
-    howPrioritized: "One-time report, not continuously scored",
+      "Seeto produces a wide report you can rerun and compare, but its site doesn't describe scoring changes against your own won and lost deals. Ripplewatch watches a focused competitor list, checking pricing and job pages daily, and scores each finding against that history.",
+    bestFor: "Broad first-pass coverage of up to 15 competitors",
+    howPrioritized: "Reports and run-to-run comparison",
     switchGain:
-      "You trade a one-time report for continuous monitoring of a focused competitor set, so you find out what changed after the report, not just what was true the day it ran.",
+      "Instead of rerunning a report and reading the differences yourself, you get findings as they're picked up, each scored against your positioning and deal history.",
     switchConsider:
-      "If you don't know yet who your real competitors are, Seeto's wide first-pass sweep is a reasonable way to narrow that list before committing to ongoing tracking with Ripplewatch.",
+      "If you want SEO, ad intelligence or investor reports, or don't yet know who your competitors are, Seeto covers ground Ripplewatch doesn't.",
   },
   {
     slug: "analook",
-    name: "Analook",
-    domain: "analook.com",
+    name: "AnyRival",
+    domain: "anyrival.com",
     tagline:
-      "A fast, cheap AI \"teardown\" tool combining 15+ signals (SEO, social, Product Hunt, GitHub, Wayback Machine history, pricing) into a single strategic verdict, with an MCP server for use inside Claude or Cursor.",
+      "Formerly Analook. Evidence-backed competitor reports and growth plans covering traffic, keywords, pricing and positioning, with weekly Autopilot monitoring on subscription and an MCP server for Claude, Cursor and other tools.",
     whatTheyDoWell:
-      "The low price point and speed (a single report in about 60 seconds) make it an accessible first look at a competitor, and the MCP server integration is a smart distribution choice for technical teams already working inside AI tools.",
-    theirMechanism: "a one-time, multi-signal AI teardown and verdict",
+      "A first verdict arrives in about a minute, claims carry their evidence, and you can buy a single report or subscribe to have competitors rechecked.",
+    theirMechanism: "multi-signal reports and growth plans, with Autopilot rechecks",
     differentiator:
-      "It's a snapshot verdict generated once, not an ongoing monitor: there's no way to know what changed after the teardown ran. Ripplewatch continuously tracks your competitors and scores every new finding against your positioning, rather than producing a single verdict at one point in time.",
-    bestFor: "A cheap, fast first look at a single competitor, especially for technical teams already in Claude or Cursor",
-    howPrioritized: "One-time verdict, not an ongoing score",
+      "AnyRival is aimed at growth: why a competitor is growing and what to do about it. Its site doesn't describe scoring changes against your own won and lost deals. Ripplewatch is built around that history.",
+    connectsToAssistants: true,
+    bestFor: "Founders and growth leads who want a report and a 30-day growth plan",
+    howPrioritized: "Verdicts and recommended next moves",
     switchGain:
-      "A single verdict generated once becomes an ongoing monitor: you find out what changed after the teardown ran, scored against your own positioning instead of a generic strategic verdict.",
+      "Findings are scored against the deals you've won and lost, with pricing and job pages checked daily.",
     switchConsider:
-      "If speed and price are the priority for a one-off look, and you're already working inside an MCP-connected AI tool, Analook's teardown is a low-cost way to get oriented before committing to continuous tracking.",
+      "If you want traffic and keyword data or a growth plan, AnyRival does that and Ripplewatch doesn't.",
   },
   {
     slug: "outmano",
@@ -215,6 +220,7 @@ export const COMPARISONS: ComparisonEntry[] = [
     theirMechanism: "ten-angle tracking feeding a weekly AI action plan, battlecards and a read-only MCP server",
     differentiator:
       "Outmano compares competitor pricing against your own plans and learns which of its suggestions you turn down, but its homepage doesn't describe using your won and lost deals. Ripplewatch scores every finding against your positioning and the deals you have actually won and lost, which you log by telling your assistant how a deal went. The same competitor move can score High for one company and Low for another.",
+    connectsToAssistants: true,
     bestFor: "SaaS teams who want broad per-competitor coverage, including SEO and ads, and a weekly action plan at a flat monthly price",
     howPrioritized: "A weekly ranked action plan; compared against your own product, with no deal history described",
     switchGain:
@@ -232,9 +238,9 @@ export const COMPARISONS: ComparisonEntry[] = [
       "Capturing competitive intel from what reps actually hear in real deals, not just external scraping, is a distinct mechanism worth crediting; it surfaces the kind of detail (an objection, a specific competitor claim in a live deal) that pure automation misses.",
     theirMechanism: "rep-sourced field intel combined with LLM research, searchable from Slack",
     differentiator:
-      "Rep-sourced intel is a real strength for capturing what happens inside deals, but it doesn't independently score external signals (a competitor's pricing change, a funding round, a hiring spike) the way Ripplewatch does. The two mechanisms are complementary more than substitutes: one captures what your team hears, the other scores what's happening outside your deals.",
+      "Playwise HQ is strong on what happens inside deals: rep-submitted intel, battlecards and win/loss themes. Ripplewatch watches what's happening outside them, checking competitor pricing and job pages daily and scoring each change against your deal history.",
     bestFor: "Sales teams who want rep-sourced field intel alongside AI research",
-    howPrioritized: "Rep-logged intel; external signals aren't independently scored",
+    howPrioritized: "Battlecards and win/loss themes from your team's input",
     switchGain:
       "You add independent scoring of external signals, like a pricing change or a hiring spike, that rep-sourced intel alone doesn't cover, since it depends on your team happening to hear about it in a live deal.",
     switchConsider:
@@ -250,13 +256,13 @@ export const COMPARISONS: ComparisonEntry[] = [
       "The hybrid AI-plus-human-analyst model is a genuine differentiator versus fully-automated tools: a person reviewing what the AI surfaces can catch context that pure automation misses, especially for less structured signals.",
     theirMechanism: "AI monitoring reviewed and curated by human analysts",
     differentiator:
-      "Human curation adds real judgment, but also cost and lag compared to fully-automated scoring, and it isn't tuned to your specific positioning or ICP: the analyst is applying general judgment, not your company's own definition of what matters. Ripplewatch's relevance score is computed against your own positioning and win/loss history specifically, and updates as fast as the underlying signal does.",
+      "WatchMyCompetitor pairs AI monitoring with human analysts who verify and prioritize updates, and you book a demo to get it. Ripplewatch is self-serve with a published price, and scores each finding automatically against your positioning and win/loss history.",
     bestFor: "Teams who want a human analyst's judgment layered on top of AI monitoring",
-    howPrioritized: "Human-analyst judgment, not tuned to your ICP",
+    howPrioritized: "AI monitoring, verified and prioritized by human analysts",
     switchGain:
-      "You get scoring computed against your own positioning and win/loss history that updates as fast as the underlying signal does, without the added cost and lag of a human-curation step, and you ask for it from inside Claude or another MCP assistant.",
+      "You can sign up yourself at a published price, and findings are scored against your own deal history.",
     switchConsider:
-      "If human judgment on less-structured signals is worth the added cost and lag to you, WatchMyCompetitor's analyst layer is a genuine tradeoff to weigh against faster, fully-automated scoring.",
+      "If you want people checking and interpreting what the software finds, WatchMyCompetitor's analyst layer is something Ripplewatch doesn't offer.",
   },
   {
     slug: "competitors-app",
@@ -268,11 +274,11 @@ export const COMPARISONS: ComparisonEntry[] = [
       "Actually signing up for a competitor's trials and newsletters to see their real lifecycle marketing emails is a clever, distinct mechanism that most tools on this list don't do: it's real visibility into how a competitor nurtures its own leads.",
     theirMechanism: "marketing-channel monitoring, including subscribing to competitors' own email flows",
     differentiator:
-      "It's strong on marketing-channel visibility specifically, but that's channel monitoring, not relevance-scored competitive intelligence tied to why deals are actually won or lost. Ripplewatch scores every finding, marketing moves included, against your specific positioning and real win/loss reasons, not just channel activity.",
+      "It's strong on marketing channels, including emails, social and SEO, with AI summaries. Its site doesn't describe scoring changes against why you win or lose deals, which is what Ripplewatch does.",
     bestFor: "Deep visibility into a competitor's marketing channels and lifecycle emails",
-    howPrioritized: "Channel activity tracked, not relevance-scored",
+    howPrioritized: "Channel alerts and AI summaries",
     switchGain:
-      "Every finding, marketing moves included, gets scored against your specific positioning and real win/loss reasons, instead of being reported as channel activity with no relevance judgment attached.",
+      "Findings are scored against your positioning and the reasons you actually win and lose.",
     switchConsider:
       "Competitors App's trick of actually subscribing to a competitor's own trials and newsletters is a clever way to see their lifecycle marketing that switching to Ripplewatch wouldn't replicate on its own.",
   },
@@ -287,6 +293,7 @@ export const COMPARISONS: ComparisonEntry[] = [
     theirMechanism: "broad monitoring delivered as a weekly briefing, battlecards, a CRM card and an MCP server",
     differentiator:
       "IndustryLens covers more sources and offers more tools than we do, and its HubSpot app reports win/loss by competitor. Ripplewatch's approach is narrower: you tell your assistant how deals went, and each competitor move is scored against that history, so the same event can rank differently for two companies. We have not tested IndustryLens, and its pages do not say whether findings are weighted by your own deals.",
+    connectsToAssistants: true,
     bestFor: "Teams that want wide source coverage, a free tier, HubSpot integration and a large MCP toolset",
     howPrioritized: "Weekly briefing and battlecards; win/loss by competitor in HubSpot",
     switchGain:
@@ -323,6 +330,7 @@ export const COMPARISONS: ComparisonEntry[] = [
     theirMechanism: "large-scale source monitoring with human analyst curation, built for enterprise and regulatory intelligence",
     differentiator:
       "Valona is built for large-enterprise engagements: regulatory and market intelligence at a scale and price point that assumes a dedicated analyst relationship, not a self-serve tool a smaller team signs up for directly. Ripplewatch's relevance scoring is built to be self-serve from day one, tuned to your own positioning without an analyst engagement in between.",
+    connectsToAssistants: true,
     bestFor: "Large enterprises needing regulatory and market intelligence at scale, especially in chemicals",
     howPrioritized: "Enterprise analyst engagement, not self-serve scoring",
     switchGain:
@@ -341,6 +349,7 @@ export const COMPARISONS: ComparisonEntry[] = [
     theirMechanism: "a continuously-running Compete Agent feeding deal-specific insight to reps, plus a separate verified buyer-interview product",
     differentiator:
       "Klue is built and priced for large enterprise sales organizations: pricing isn't published, deals are customized and sold through a sales cycle, and the buyer-interview product assumes a dedicated CI or enablement function running it. Ripplewatch is self-serve with published pricing from day one, built for a team that wants to start monitoring competitors this afternoon, not after a multi-week evaluation.",
+    connectsToAssistants: true,
     bestFor: "Large enterprise sales orgs that want verified buyer win-loss interviews alongside monitoring",
     howPrioritized: "Deal-specific insight pushed to reps; no published self-serve pricing or scoring tier",
     switchGain:
@@ -353,16 +362,17 @@ export const COMPARISONS: ComparisonEntry[] = [
     name: "Crayon",
     domain: "crayon.co",
     tagline:
-      "An enterprise competitive-intelligence platform combining automated competitor monitoring with battlecards deployed into Salesforce and Slack, plus Sparks, an AI feature that runs scheduled passes over competitor news, social activity, and PR.",
+      "A competitive-intelligence platform for sales teams that gathers internal and external competitive context, with battlecards, deal-specific Deal Battlecards, Salesforce and Slack delivery, and an MCP connection.",
     whatTheyDoWell:
       "Deploying battlecards straight into Salesforce and Slack, where reps already work, is a practical distribution choice, and Sparks' scheduled passes over news, social, and PR give broad, automated coverage without a person doing that scanning manually.",
-    theirMechanism: "automated monitoring paired with Salesforce/Slack-deployed battlecards and scheduled AI passes over public sources",
+    theirMechanism: "competitor monitoring feeding battlecards, including one per open deal",
     differentiator:
-      "Crayon, like Klue, doesn't publish pricing: deals are customized, sold through a sales cycle, and priced for teams that need dedicated implementation support, not a self-serve signup. Ripplewatch publishes its pricing and scores every finding against your specific positioning and win/loss history from the first day, without an enterprise sales process in between, and it works inside Claude and other AI assistants over MCP instead of asking your team to adopt another tool.",
+      "Crayon goes further than we do on sales enablement, including a battlecard tailored to each open deal. It's sold through a demo. Ripplewatch is for small teams who want to sign up today at a published price and ask their assistant which competitor moves matter.",
+    connectsToAssistants: true,
     bestFor: "Enterprise sales teams who want automated battlecards live in Salesforce and Slack",
-    howPrioritized: "Scheduled AI passes over public sources; no published self-serve pricing or personalized scoring",
+    howPrioritized: "High-priority insights and deal-specific battlecards",
     switchGain:
-      "You get transparent, self-serve pricing and relevance scoring tied to your own positioning and win/loss history, without an enterprise sales cycle or custom-quoted contract first, and the answers arrive inside Claude or another MCP assistant instead of a separate tool.",
+      "You get a published price, self-serve signup and scoring against your win/loss history, with no sales process first.",
     switchConsider:
       "If your team is already at the scale where dedicated implementation support and a Salesforce-embedded battlecard workflow matter more than self-serve simplicity, Crayon's enterprise-focused build is a real fit worth the sales conversation.",
   },
@@ -376,11 +386,12 @@ export const COMPARISONS: ComparisonEntry[] = [
       "AI search over a massive curated corpus of financial filings, expert-call transcripts (through its Tegus acquisition), and analyst reports is a real, deep capability for research-heavy work: due diligence, market sizing, thesis validation. SuperAnalyst and Deep Research turn a broad question into a cited, synthesized answer instead of a pile of documents to read yourself.",
     theirMechanism: "AI search and synthesis across a licensed corpus of financial documents and expert-call transcripts",
     differentiator:
-      "AlphaSense is a research tool you query when you have a question, not a system that watches your specific competitors and tells you when something changes. It doesn't score findings against your own positioning or win/loss history, and pricing isn't published, sold through a sales process aimed at financial services and enterprise research teams. Ripplewatch runs continuously against a defined competitor list and scores every finding against your business specifically, at self-serve pricing from day one.",
+      "AlphaSense is a research platform over financial and business documents, with an always-on agent, SuperAnalyst. It's built for large research teams. Ripplewatch does a narrower job: it watches your named competitors and scores changes against your won and lost deals, self-serve.",
+    connectsToAssistants: true,
     bestFor: "Financial services and large-enterprise research teams doing deep due diligence and market analysis",
-    howPrioritized: "Relevance ranking within a search query; no continuous per-competitor monitoring or personalized scoring",
+    howPrioritized: "Search, research and agent workflows over its document library",
     switchGain:
-      "You get continuous monitoring of a defined competitor list with every finding scored against your own positioning and win/loss history, instead of a research tool you have to remember to go query, at self-serve pricing instead of an enterprise sales process.",
+      "You get monitoring of a short competitor list, scored against your positioning and win/loss history, at a published self-serve price.",
     switchConsider:
       "AlphaSense's depth of licensed financial documents and expert-call transcripts is real infrastructure Ripplewatch doesn't attempt to replicate; if your work is financial research or due diligence rather than ongoing competitor tracking, that depth is the actual point.",
   },
@@ -394,11 +405,12 @@ export const COMPARISONS: ComparisonEntry[] = [
       "Actually talking to buyers, whether through a live 30-minute call or an AI-led interview, surfaces context a CRM close-reason dropdown never captures: the real hesitations, the competitor that almost won, the moment the deal turned. That's a different and deeper source of signal than internally-logged reasons.",
     theirMechanism: "live or AI-led buyer interviews, structured into dashboards after each deal closes",
     differentiator:
-      "Clozd's insight comes from a dedicated interview after the fact, requiring the buyer's time and cooperation, and pricing isn't published, sold through a quote process. Ripplewatch consolidates the win/loss reasons your team already logs in your CRM, continuously, and ties them into the same scoring that tracks competitor pricing, hiring, and news, at self-serve pricing from day one.",
+      "Clozd's insight comes from interviewing buyers, which goes deeper than logged reasons. Ripplewatch does a different job: it takes the win/loss reasons you tell your assistant or import, and uses them to score competitor pricing, hiring and news.",
+    connectsToAssistants: true,
     bestFor: "Revenue teams that want structured, interview-based buyer feedback after every deal",
-    howPrioritized: "Deal-by-deal interview insight; no continuous competitor monitoring or automated relevance scoring",
+    howPrioritized: "Buyer interview analysis",
     switchGain:
-      "Your existing CRM win/loss reasons feed directly into the same relevance-scored system tracking competitor pricing, hiring, and news, continuously and at self-serve pricing, instead of a separate interview process that depends on buyer availability.",
+      "The win/loss reasons you already have, imported or told to your assistant, feed the same scoring that tracks competitor pricing, hiring and news.",
     switchConsider:
       "A real buyer interview, especially Clozd's live, human-conducted calls, surfaces detail a CRM dropdown reason never will; if that depth of qualitative feedback is what you need most, it's a different tool than Ripplewatch, not a straight substitute.",
   },
