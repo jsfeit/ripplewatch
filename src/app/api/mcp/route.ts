@@ -6,7 +6,7 @@ import { looksLikeApiKey } from "@/lib/api-keys";
 import { authenticateOAuthAccessToken, bearerChallenge } from "@/lib/mcp-oauth";
 import { canUseMcp } from "@/lib/tier-limits";
 import { registerRipplewatchTools } from "@/lib/mcp-tools";
-import { renameAliasedCalls } from "@/lib/mcp-tool-aliases";
+import { renameAliasedCalls, TOOL_ALIASES } from "@/lib/mcp-tool-aliases";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { touchConnection } from "@/lib/mcp-attribution";
 
@@ -112,6 +112,9 @@ async function withCurrentToolNames(req: Request): Promise<Request> {
   if (renamed === null) return req;
   const headers = new Headers(req.headers);
   headers.delete("content-length");
+  // Newer clients repeat the tool name in this header, and the server rejects a call where the two differ.
+  const named = headers.get("mcp-name");
+  if (named && Object.hasOwn(TOOL_ALIASES, named)) headers.set("mcp-name", TOOL_ALIASES[named]);
   return new Request(req.url, { method: "POST", headers, body: renamed, signal: req.signal });
 }
 
