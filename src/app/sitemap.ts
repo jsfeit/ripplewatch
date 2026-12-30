@@ -12,9 +12,9 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { data } = await createPublicClient().from("blog_posts").select("slug").order("published_at", { ascending: false });
+  const { data } = await createPublicClient().from("blog_posts").select("slug, published_at, updated_at").order("published_at", { ascending: false });
   const posts = data ?? [];
-  const routes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
+  const routes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; lastModified?: string }[] = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
     { path: "/connect", priority: 0.9, changeFrequency: "weekly" },
     { path: "/connect/claude-and-chatgpt", priority: 0.8, changeFrequency: "monthly" },
@@ -49,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...posts.map((p) => ({
       path: `/blog/${p.slug}`,
+      lastModified: p.updated_at ?? p.published_at,
       priority: 0.6,
       changeFrequency: "monthly" as const,
     })),
@@ -56,7 +57,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return routes.map((route) => ({
     url: `${APP_URL}${route.path}`,
-    lastModified: new Date(),
+    // Only where we know it. Stamping every page "now" on each request teaches crawlers to ignore the date.
+    ...(route.lastModified ? { lastModified: new Date(route.lastModified) } : {}),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
