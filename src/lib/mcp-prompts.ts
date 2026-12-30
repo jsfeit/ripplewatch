@@ -25,7 +25,7 @@ export const MCP_PROMPTS: McpPromptDef[] = [
     name: "get-started",
     title: "Ripplewatch: Get started",
     description: "A guided first run: what's been found on your competitors and what to try first.",
-    text: () => "I'm new to Ripplewatch. Use start_here and walk me through getting set up, one step at a time.",
+    text: () => "I'm new to Ripplewatch. Use get_started and walk me through getting set up, one step at a time.",
   },
   {
     name: "weekly-briefing",
@@ -125,6 +125,6 @@ export const MCP_PROMPTS: McpPromptDef[] = [
     title: "Ripplewatch: How to get the most out of it",
     description: "Explains win/loss data, Momentum, the emails you'll get, and what to ask.",
     text: () =>
-      "Use how_to_use to explain how I get the most out of Ripplewatch: how to get my win/loss data in, what momentum means, what I'll receive daily, weekly and monthly, how to see recent changes, and what to ask. Start with the overview and ask what I want to go deeper on.",
+      "Use get_product_help to explain how I get the most out of Ripplewatch: how to get my win/loss data in, what momentum means, what I'll receive daily, weekly and monthly, how to see recent changes, and what to ask. Start with the overview and ask what I want to go deeper on.",
   },
 ];

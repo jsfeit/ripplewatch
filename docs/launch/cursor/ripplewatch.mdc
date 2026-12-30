@@ -12,8 +12,8 @@ Use the Ripplewatch MCP server when the user asks about their competitors, their
 - Questions about what competitors changed or who matters most right now: call `get_briefing` first.
 - One competitor: call `get_competitor`. To compare every competitor, call `get_momentum`.
 - Whether a competitor's move is likely hurting deals: call `get_deal_impact`.
-- A judgment call the tools above don't answer directly ("what is our biggest exposure right now"): call `ask`. It uses more compute than the read tools, so prefer those for simple lookups.
-- If the user seems new or unsure where to start: call `start_here`.
+- A judgment call the tools above don't answer directly ("what is our biggest exposure right now"): call `ask_about_competitors`. It uses more compute than the read tools, so prefer those for simple lookups.
+- If the user seems new or unsure where to start: call `get_started`.
 
 ## How to use the answers
 

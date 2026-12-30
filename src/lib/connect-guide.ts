@@ -1,5 +1,5 @@
 // The "how to get the most out of Ripplewatch" guide, written once. The
-// assistant's how_to_use tool, the /connect/guide page and the setup checklist
+// assistant's get_product_help tool, the /connect/guide page and the setup checklist
 // all read this, so what a customer hears in chat matches what's on the page.
 // Facts here must match the product: the win/loss threshold is
 // MIN_REASONS_FOR_TRENDS in next-best-action.ts, the notification list is

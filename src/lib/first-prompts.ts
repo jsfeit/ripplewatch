@@ -2,7 +2,7 @@ import { ATTACH_PROMPT } from "@/lib/customer-metrics";
 import type { Audience } from "@/lib/sales-motion";
 
 // What to suggest asking first. One place, so the connect step, the finish screen, the Settings first-look
-// card, the onboarding emails and the assistant's own start_here all say the same thing, and all of it is
+// card, the onboarding emails and the assistant's own get_started all say the same thing, and all of it is
 // written for this company: its name, the competitors it named, whether it sells to businesses, consumers or
 // both, and what data it has given so far.
 //
@@ -207,7 +207,7 @@ export function firstQuestions(ctx: PromptContext): string[] {
   return [lead, changed, `${USING}should we respond to ${c}'s pricing?`, startHere];
 }
 
-// What the assistant's own start_here hands back, and what the Settings card and onboarding emails show.
+// What the assistant's own get_started hands back, and what the Settings card and onboarding emails show.
 // Plain questions, without the "Using Ripplewatch:" the assistant gets. Deterministic on purpose: it has to
 // be instant and identical between the assistant and the web app. Here the data is known, so a question that
 // needs deals or churn is only included once they exist, and a step to add them is included until then.

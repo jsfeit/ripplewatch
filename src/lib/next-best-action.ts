@@ -20,7 +20,7 @@ export type NextActionTool =
   | "add_context_note"
   | "get_deal_impact"
   | "log_customer_feedback"
-  | "ask";
+  | "ask_about_competitors";
 
 export type NextAction = {
   id: string;
@@ -227,7 +227,7 @@ export async function computeNextBestActions(supabase: Client, accountId: string
   if (quiet && candidates.length === 0) {
     candidates.push({
       id: `quiet-${quiet.competitor.id}`,
-      tool: "ask",
+      tool: "ask_about_competitors",
       headline: `Ask me what ${quiet.competitor.name}'s silence could mean.`,
       why: `${quiet.competitor.name} has gone quiet, which often comes before a repositioning or launch.`,
       payoff: "I'll read their last moves against your positioning and say what to watch for.",
