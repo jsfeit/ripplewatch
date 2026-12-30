@@ -28,7 +28,8 @@ export async function generateMetadata({
   const entry = getComparison(slug);
   if (!entry) return {};
 
-  let title = `${entry.name} alternative: self-serve, from $${CONNECT_BASE_FEE_USD}/mo`;
+  // Plural because that is what people type ("seeto.ai alternatives"), per Search Console, 2026-12-30.
+  let title = `${entry.name} alternatives: self-serve, from $${CONNECT_BASE_FEE_USD}/mo`;
   let description = `${aOrAn(entry.name) === "an" ? "An" : "A"} ${entry.name} alternative that lives in Claude and ChatGPT, scores each change against your deals, and publishes its price: $${CONNECT_BASE_FEE_USD}/month plus usage.`;
 
   // Outmano gets ~1,000 impressions a month for "outmano alternatives" and no clicks, so its snippet
