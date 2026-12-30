@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalDoc title="Privacy Policy" updated="October 26, 2026">
+    <LegalDoc title="Privacy Policy" updated="December 30, 2026">
       <p className="text-muted-foreground">
         This policy explains what information Ripplewatch (&ldquo;Ripplewatch,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) collects through
         ripplewatch.ai and the Ripplewatch application, how we use it, and who we share it with. It&apos;s
@@ -80,6 +80,7 @@ export default function PrivacyPage() {
           <li><strong>Resend</strong>: transactional email delivery (scored updates, invites).</li>
           <li><strong>Sentry</strong>: error tracking, so we can catch and fix problems.</li>
           <li><strong>Google</strong>: only if you choose &quot;Continue with Google&quot; to sign up or log in. Google tells us your name and email address so we can create your account. We don&apos;t ask for, and can&apos;t see, your Gmail, Drive, contacts or calendar.</li>
+          <li><strong>Google Analytics</strong>: only if you accept cookies, it sets cookies and records the pages you visit, where you came from and actions such as signing up, so we can see how the site is used.</li>
           <li><strong>Apollo</strong>: on our public marketing pages only, and only if you accept cookies, it identifies the company behind a visit so we know which businesses are interested. It does not identify individual visitors.</li>
           <li><strong>Slack, HubSpot, Gong, Zoom</strong>: only if and when you connect them yourself.</li>
         </ul>

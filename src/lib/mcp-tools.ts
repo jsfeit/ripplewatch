@@ -221,11 +221,11 @@ export function registerRipplewatchTools(server: McpServer) {
   }
 
   server.registerTool(
-    "how_to_use",
+    "get_product_help",
     {
       title: "How to use Ripplewatch",
       description:
-        "Explanations of how Ripplewatch works: getting win/loss data in, what Momentum means, which emails and notifications arrive, seeing recent changes, example questions and team use. Useful for questions about the product itself. Without a topic it returns the list of topics; with a topic it returns that explanation.",
+        "Product help. Explanations of how Ripplewatch works: getting win/loss data in, what Momentum means, which emails and notifications arrive, seeing recent changes, example questions and team use. Useful for questions about the product itself. Without a topic it returns the list of topics; with a topic it returns that explanation.",
       inputSchema: z.object({
         topic: z
           .enum(GUIDE_TOPICS.map((t) => t.id) as [GuideTopicId, ...GuideTopicId[]])
@@ -251,11 +251,11 @@ export function registerRipplewatchTools(server: McpServer) {
   );
 
   server.registerTool(
-    "start_here",
+    "get_started",
     {
       title: "Welcome and first steps",
       description:
-        "Onboarding view for a new user or a question about what Ripplewatch can do. Returns the company name, whether the first competitor check has finished, early findings, example prompts for the tracked competitors and one suggested next step. Read-only, no parameters.",
+        "First-run overview of this account, for a new user or a question about what Ripplewatch can do. For how a feature works, use get_product_help instead. Returns the company name, whether the first competitor check has finished, early findings, example prompts for the tracked competitors and one suggested next step. Read-only, no parameters.",
       inputSchema: z.object({}),
       annotations: READ_ONLY,
     },
@@ -375,7 +375,7 @@ export function registerRipplewatchTools(server: McpServer) {
   );
 
   server.registerTool(
-    "ask",
+    "ask_about_competitors",
     {
       title: "Ask about your competitors",
       description:
@@ -493,7 +493,7 @@ export function registerRipplewatchTools(server: McpServer) {
     {
       title: "Save any numbers about the business",
       description:
-        "Saves aggregate business metrics over time (rates, counts, averages, never individual customers), for example approval rate, activation rate or win rate by cohort, so they can be compared with competitor moves. One row per metric, segment and period. Sending a period again updates it.",
+        "Saves other business metrics over time. Monthly customer counts, cancellations, churn and revenue belong in log_customer_metrics. Saves aggregate business metrics over time (rates, counts, averages, never individual customers), for example approval rate, activation rate or win rate by cohort, so they can be compared with competitor moves. One row per metric, segment and period. Sending a period again updates it.",
       inputSchema: z.object({
         rows: z
           .array(
@@ -566,7 +566,7 @@ export function registerRipplewatchTools(server: McpServer) {
     {
       title: "What data would sharpen this",
       description:
-        "What data the account already holds (deals or churn, customer feedback, product notes, custom numbers), how fresh and complete each is, what adding more would unlock, and which kinds of competitor activity have preceded this customer's losses. Useful for questions about getting more out of Ripplewatch. Read-only, no parameters.",
+        "Full inventory of the data the account holds. For just one suggestion, use get_next_step. Covers what data the account already holds (deals or churn, customer feedback, product notes, custom numbers), how fresh and complete each is, what adding more would unlock, and which kinds of competitor activity have preceded this customer's losses. Useful for questions about getting more out of Ripplewatch. Read-only, no parameters.",
       inputSchema: z.object({}),
       annotations: READ_ONLY,
     },
@@ -832,7 +832,7 @@ export function registerRipplewatchTools(server: McpServer) {
     {
       title: "Best next step",
       description:
-        "One suggestion for information the user could add to make future answers more specific, with the reason. Changes nothing. Read-only, no parameters.",
+        "One single next suggestion for information to add, with the reason. For the full inventory of what is held and missing, use get_data_plan. Changes nothing. Read-only, no parameters.",
       inputSchema: z.object({}),
       annotations: READ_ONLY,
     },

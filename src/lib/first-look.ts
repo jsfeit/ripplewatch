@@ -30,7 +30,7 @@ export function buildStarterPrompts(ctx: PromptContext, has: { deals: boolean; c
 // What a new customer needs to see in their first few minutes: that the
 // product is already working on their competitors (crawl progress), the best
 // early findings once there are any, and prompts to try. Shared by the MCP
-// start_here tool and the Settings "first look" card so both say the same
+// get_started tool and the Settings "first look" card so both say the same
 // thing.
 export async function loadFirstLook(supabase: Client, accountId: string): Promise<FirstLook> {
   const [{ data: account }, { data: competitors }, { data: run }, next, { count: winLossCount }, { count: churnMonths }] = await Promise.all([

@@ -1,5 +1,5 @@
 // "For the best results": the few habits that make Ripplewatch noticeably better, written once. The finish screen,
-// the Settings Connect tab, the guide page and the assistant's how_to_use tool all read this, and the welcome email
+// the Settings Connect tab, the guide page and the assistant's get_product_help tool all read this, and the welcome email
 // links to it, so a customer hears the same thing everywhere.
 //
 // Every line has to be true of the product today. If one stops being true (the Claude menu path, the permission

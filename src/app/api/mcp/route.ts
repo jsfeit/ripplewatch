@@ -6,6 +6,7 @@ import { looksLikeApiKey } from "@/lib/api-keys";
 import { authenticateOAuthAccessToken, bearerChallenge } from "@/lib/mcp-oauth";
 import { canUseMcp } from "@/lib/tier-limits";
 import { registerRipplewatchTools } from "@/lib/mcp-tools";
+import { renameAliasedCalls } from "@/lib/mcp-tool-aliases";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { touchConnection } from "@/lib/mcp-attribution";
 
@@ -105,8 +106,17 @@ const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Max-Age": "86400",
 };
 
+async function withCurrentToolNames(req: Request): Promise<Request> {
+  if (req.method !== "POST") return req;
+  const renamed = renameAliasedCalls(await req.clone().text());
+  if (renamed === null) return req;
+  const headers = new Headers(req.headers);
+  headers.delete("content-length");
+  return new Request(req.url, { method: "POST", headers, body: renamed, signal: req.signal });
+}
+
 async function handle(req: Request): Promise<Response> {
-  const res = await handleRequest(req);
+  const res = await handleRequest(await withCurrentToolNames(req));
   const headers = new Headers(res.headers);
   for (const [key, value] of Object.entries(CORS_HEADERS)) headers.set(key, value);
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
